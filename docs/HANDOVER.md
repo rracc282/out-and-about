@@ -308,3 +308,10 @@ answer · 77 in English, as a notification: Thursday (weekend) and Sunday (week)
 - **Owner, 1 Dec:** "up to 40", not "always 40": each day shows only collected events that match the person's
   interests (moods), best 40 if more; everything else is behind "+ N outside your interests" under the day
   (Explore). Search looks through everything. Party-vs-curated question parked (strict rule kept). Approved to go live 1 Dec.
+
+## Owner decisions, 1 Dec 2026
+- Batch 11 live (merged PR #1): "up to 40" matching events per day, "+ N outside your interests" link, search covers all.
+- Decision 2: rule "culture beats nightlife" does not apply to people who ticked Parties (branch `batch-12`, not live yet).
+- Decision 3: items 43 + 76 → **full version**: friend answers In / Maybe / Out on the invite page, answers show on
+  the plan in My plans, and everyone In or Maybe gets a reminder the day before. Answers must be stored online (Supabase).
+- Merging to main is done by the owner (PR + "Merge pull request"); this session's push to main is blocked.
