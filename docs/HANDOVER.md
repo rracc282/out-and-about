@@ -324,3 +324,16 @@ answer · 77 in English, as a notification: Thursday (weekend) and Sunday (week)
 - Spacing: owner wants an 8-pt grid review of the WHOLE app (16 px edges, 24 px between sections, no empty gaps,
   everything aligned to one left edge).
 - AMR (Sud des Alpes, Rue des Alpes 10): add its own programme as a direct source (owner lives next to it).
+
+## Batch 13 (PR #3) · setup redesign, 1 Dec
+- Three steps (You / Interests / Practical) with a tappable progress bar (not on first run).
+- Interests in groups (MGROUPS): Culture (concerts; classical, ballet & opera; theatre; stand-up; cinema; exhibitions;
+  talks), People (meeting people, networking, language exchanges, board games, dating), Going out (nightclubs &
+  parties, food & drink, festivals, markets), Active & creative (playing sports, watching sports, outdoors, yoga &
+  dance classes, arts & crafts). Explore type filters use the same words (tags-based).
+- Never show me offers only Kids & family and Running clubs; older saved Never choices still apply and still show.
+  An interest and a Never on the same thing cancel each other.
+- Budget per event: Free only / Up to CHF 50 / Up to CHF 100 / Any price (hides clear over-limit prices; unknown stays).
+- "few listings yet" on Networking and Watching sports → TODO sources: Servette FC, Genève-Servette HC, ZSC, FCZ
+  fixtures; networking Meetup groups (step 4, with AMR).
+- Old "Theatre & dance" users also get "Classical, ballet & opera" (prof.m13 migration). PREFS_V=3.
