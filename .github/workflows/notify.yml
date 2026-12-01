@@ -1,7 +1,9 @@
 name: Notifications
 on:
   schedule:
-    - cron: "5 6-18 * * *"   # hourly; the script decides: reminders at 09:00, Monday "New this week" at 12:00, one daily tip at a random hour
+    # GitHub skips many scheduled runs, so ask often, at odd minutes; the script sends each kind once, on the first run in its window
+    - cron: "23 5-18 * * *"
+    - cron: "53 5-18 * * *"
   workflow_dispatch:
     inputs:
       kind:
@@ -10,6 +12,9 @@ on:
       message:
         description: "Text for kind=message (sent to every device)"
         default: ""
+permissions:
+  contents: write
+concurrency: { group: notify, cancel-in-progress: false }
 jobs:
   notify:
     runs-on: ubuntu-latest
@@ -30,3 +35,10 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           VAPID_PUBLIC_KEY: BBTVEmUtIJUCFM6sUR-hZLQiHAqvoat4Qb3JBid-bEPR4aFrn_UY0zjOHhOfpKRxVoISXcg_kRaj46J1X2jgU1E
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      - name: Remember what was sent
+        if: always()
+        run: |
+          git config user.name "out-and-about-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/notify-sent.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "Notifications sent $(date +%F)" && git pull --rebase -q && git push -q)

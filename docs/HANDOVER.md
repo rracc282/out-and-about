@@ -308,3 +308,19 @@ answer · 77 in English, as a notification: Thursday (weekend) and Sunday (week)
 - **Owner, 1 Dec:** "up to 40", not "always 40": each day shows only collected events that match the person's
   interests (moods), best 40 if more; everything else is behind "+ N outside your interests" under the day
   (Explore). Search looks through everything. Party-vs-curated question parked (strict rule kept). Approved to go live 1 Dec.
+
+## Owner decisions, 1 Dec 2026
+- Batch 11 live (merged PR #1): "up to 40" matching events per day, "+ N outside your interests" link, search covers all.
+- Decision 2: rule "culture beats nightlife" does not apply to people who ticked Parties (branch `batch-12`, not live yet).
+- Decision 3: items 43 + 76 → **full version**: friend answers In / Maybe / Out on the invite page, answers show on
+  the plan in My plans, and everyone In or Maybe gets a reminder the day before. Answers must be stored online (Supabase).
+- Merging to main is done by the owner (PR + "Merge pull request"); this session's push to main is blocked.
+- Mockups approved (canvas https://claude.ai/artifact/P4TGD3L6KryFNgYxn2z6PH): 66 empty-screen line drawings,
+  67 one matching icon set (1.75 stroke, tinted 40 px tiles; EVERY setup interest gets one), 68 welcome screen +
+  "I'm going" tick animation + subtle motion (tab slide, cards rising, bottom sheets sliding up), 74 weekend card as
+  a full 9:16 phone screen (weather per day, category icon, time, place, price, one-line description; no logo).
+- Event detail: add "12 min by tram · 25 min on foot" only when the person saved an address for that city.
+- App icon: **A1** (red #d52b1e tile, white ticket, one simple red peak; no cross). Replaces the teal "&".
+- Spacing: owner wants an 8-pt grid review of the WHOLE app (16 px edges, 24 px between sections, no empty gaps,
+  everything aligned to one left edge).
+- AMR (Sud des Alpes, Rue des Alpes 10): add its own programme as a direct source (owner lives next to it).
