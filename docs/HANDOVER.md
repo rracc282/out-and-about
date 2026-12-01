@@ -337,3 +337,7 @@ answer · 77 in English, as a notification: Thursday (weekend) and Sunday (week)
 - "few listings yet" on Networking and Watching sports → TODO sources: Servette FC, Genève-Servette HC, ZSC, FCZ
   fixtures; networking Meetup groups (step 4, with AMR).
 - Old "Theatre & dance" users also get "Classical, ballet & opera" (prof.m13 migration). PREFS_V=3.
+- Follow-up (same PR): Never show me = general things only (Kids & family, Late nights after 23:00, Far away 45+ min,
+  Religious & spiritual, Politics & activism); old Never choices that are now interests are removed and that interest
+  left unticked (prof.m14). Interests shown as 4 collapsible groups with a summary of what's picked. Dog question
+  starts unanswered. Address: home city field, "+ Add an address in <other city>".

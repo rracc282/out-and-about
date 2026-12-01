@@ -485,7 +485,7 @@ body.city-both .pick .pcity{display:inline}
 #onb .opts.g3{grid-template-columns:repeat(3,minmax(0,1fr))}#onb .opts.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 #onb .opts.g2 button,#onb .opts.g3 button,#onb .opts.g4 button{min-height:44px;padding:8px 10px;border-radius:12px;line-height:1.25;text-align:center}
 #onb .opts.g2>button:last-child:nth-child(odd){grid-column:1/-1}
-#onb .onb-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 4px;padding:0}
+#onb .onb-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 16px;padding:0}
 #onb .onb-steps li>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:100%;border:0;border-top:3px solid var(--line);background:none;padding:8px 0 0;font:inherit;font-size:12.5px;color:var(--muted);text-align:left;cursor:pointer}
 #onb .onb-steps li[aria-current] >*{border-top-color:var(--p);color:var(--ink);font-weight:600}
 #onb .onb-steps b{font-variant-numeric:tabular-nums}
@@ -494,6 +494,14 @@ body.city-both .pick .pcity{display:inline}
 #onb .onb-nav{display:flex;gap:8px;margin-top:8px}#onb .onb-nav .go,#onb .onb-nav .next{flex:1}
 #onb .next{padding:12px;border:0;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}#onb .next:disabled{opacity:.4}
 #onb .back{padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+#onb .onb-grp{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
+#onb .onb-grp .opts{padding:0 10px 10px;margin:0}
+#onb .onb-gh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#onb .onb-gh span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+#onb .onb-gh small{font-size:12.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onb .onb-cnt{flex:0 0 auto;min-width:24px;height:24px;border-radius:12px;background:var(--p);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#onb .onb-cnt:empty{background:none}
+#onb .onb-link{display:block;margin:0 0 8px;padding:10px 0;border:0;background:none;color:var(--lake);font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;text-align:left}
 #onb .onb-g{margin:12px 0 8px;font-size:13px;font-weight:700;opacity:.85}
 #onb .opts button{border:1px solid var(--line,#ccc);background:transparent;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;color:inherit}
 #onb .opts button[aria-pressed="true"]{background:#DA291C;border-color:#DA291C;color:#fff}
@@ -2841,7 +2849,7 @@ function openSetup(){if(document.getElementById("onb"))return;
   let home=S.home||null,wkWho=P0.legacy&&!must?null:P0.wk.who,weWho=P0.legacy&&!must?null:P0.we.who;
   const M=new Set(P0.legacy&&first?[]:[...new Set([].concat(P0.we.moods||[],P0.wk.moods||[]))]);let dating=wantsDating();
   /* Batch 12 · 19 languages, 22 budget, 71 dog */
-  const LG=new Set((P0.langs&&P0.langs.length?P0.langs:["en","fr","de"]));let budget={low:"b50"}[P0.budget]||P0.budget||"any",dogOwn=!!P0.dogOwner;
+  const LG=new Set((P0.langs&&P0.langs.length?P0.langs:["en","fr","de"]));let budget={low:"b50"}[P0.budget]||P0.budget||"any",dogOwn=P0.dogOwner===undefined?null:!!P0.dogOwner;
   const blank=first||(P0.legacy&&!must);const N=new Set(blank||P0.legacy?[]:(P0.never||[])),E=new Set(blank?[]:(P0.eves||[1,2,3,4]));let touched=false;const who0=[P0.wk.who,P0.we.who].join();
   const MO=(O?O.MOODS:[]),NV=(O?O.NEVER:[]),WH=[["solo","Solo"],["partner","With partner"],["friends","With friends"]];
   const d=document.createElement("div");d.id="onb";
@@ -2850,7 +2858,7 @@ function openSetup(){if(document.getElementById("onb"))return;
   const row=(name,val)=>WH.map(([k,n])=>'<button data-who="'+name+'~'+k+'" aria-pressed="'+(val===k)+'">'+n+'</button>').join("");
   /* Batch 13 · three short steps instead of one long page */
   const CONFL={talks:"talks",party:"clubs",sportswatch:"sports",classical:"classical",language:"meetups",networking:"meetups"};
-  let step=1;const NVS=(O&&O.NEVER_SHOWN)||NV.map(x=>x[0]);const NVL=NV.filter(([k])=>NVS.includes(k)||N.has(k));const THIN=(O&&O.THIN)||{};
+  let step=1,openG=first?0:-1,showOther=false;const NVS=(O&&O.NEVER_SHOWN)||NV.map(x=>x[0]);const NVL=NV.filter(([k])=>NVS.includes(k)||N.has(k));const THIN=(O&&O.THIN)||{};
   const stepOk=n=>n===1?!!(home&&wkWho&&weWho):n===2?M.size>0:LG.size>0;
   const need=n=>n===1?(!home?'Pick your city':'Tell us who you usually go out with'):n===2?'Pick at least one thing you enjoy':'Pick at least one language';
   const btn=(attr,on,label,extra)=>'<button '+attr+' aria-pressed="'+on+'">'+label+(extra||'')+'</button>';
@@ -2861,17 +2869,21 @@ function openSetup(){if(document.getElementById("onb"))return;
     if(step===1)body=
       '<p>Where are you based?</p><div class="opts g2">'+[["ge","Geneva"],["zh","Zurich"]].map(([k,n])=>btn('data-home="'+k+'"',home===k,n)).join("")+'</div>'+
       '<p>On <b>weekday evenings</b> I usually go out…</p><div class="opts g3">'+row("wk",wkWho)+'</div>'+
-      '<p>At <b>weekends</b> I usually go out…</p><div class="opts g3">'+row("we",weWho)+'</div>'+
+      '<p>At <b>weekends</b> I usually go out…</p><div class="opts g3">'+row("we",weWho)+'</div><p class="onb-note">This sets who your ready-made plans are for. You can switch it any time in Plan.</p>'+
       '<p>Which weekday evenings are you usually free?</p><div class="opts g4">'+[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"]].map(([k,n])=>btn('data-eve="'+k+'"',E.has(k),n)).join("")+'</div><p class="onb-note">Friday to Sunday count as the weekend.</p>';
     if(step===2)body=
       '<p>Pick as many as you like. Anything you don\'t pick still shows up, tucked behind “+ more”.</p>'+
-      ((O&&O.MGROUPS)||[["",MO]]).map(([g,list],gi)=>'<p class="onb-g">'+g+'</p><div class="opts g2">'+list.map(([k,n])=>btn('data-mood="'+k+'"',M.has(k),n,THIN[k]?'<small>few listings yet</small>':'')).join("")+(gi===1?btn('data-dating',dating,'Dating & singles'):'')+'</div>').join("")+
+      ((O&&O.MGROUPS)||[["",MO]]).map(([g,list],gi)=>{const picked=list.filter(([k])=>M.has(k)).map(x=>x[1]).concat(gi===1&&dating?["Dating & singles"]:[]);const op=openG===gi;
+        return '<div class="onb-grp'+(op?' open':'')+'"><button class="onb-gh" data-grp="'+gi+'" aria-expanded="'+op+'"><span><b>'+g+'</b><small>'+(picked.length?esc(picked.join(", ")):'Nothing picked')+'</small></span><span class="onb-cnt">'+(picked.length||'')+'</span></button>'+
+          (op?'<div class="opts g2">'+list.map(([k,n])=>btn('data-mood="'+k+'"',M.has(k),n,THIN[k]?'<small>few listings yet</small>':'')).join("")+(gi===1?btn('data-dating',dating,'Dating & singles'):'')+'</div>':'')+'</div>'}).join("")+
       '<p class="onb-g">Never show me</p><div class="opts g2">'+NVL.map(([k,n])=>btn('data-never="'+k+'"',N.has(k),n)).join("")+'</div><p class="onb-note">Hidden everywhere, even on quiet days.</p>';
     if(step===3)body=
       '<p>Talks, shows, tours and meetups in which languages?</p><div class="opts g3">'+[["en","English"],["fr","French"],["de","German"]].map(([k,n])=>btn('data-lang="'+k+'"',LG.has(k),n)).join("")+'</div><p class="onb-note">Music, markets and exhibitions show whatever you pick. Language exchanges count as English.</p>'+
       '<p>Budget per event</p><div class="opts g2">'+[["free","Free only"],["b50","Up to CHF 50"],["b100","Up to CHF 100"],["any","Any price"]].map(([k,n])=>btn('data-budget="'+k+'"',budget===k,n)).join("")+'</div><p class="onb-note">Pricier events are hidden; anything already in your plans stays.</p>'+
-      '<p>Do you have a dog?</p><div class="opts g2">'+btn('data-dogown="1"',dogOwn,"Yes")+btn('data-dogown="0"',!dogOwn,"No")+'</div>'+
-      '<p>Home address (optional), so travel times start from your door</p><input id="addr-ge" autocomplete="off" data-city="ge" placeholder="Geneva: street and number" value="'+esc(ag)+'"><div class="addrsug" id="sug-ge"></div><div class="addrok" id="ok-ge">'+addrState("ge")+'</div><input id="addr-zh" autocomplete="off" data-city="zh" placeholder="Zurich: street and number" value="'+esc(az)+'"><div class="addrsug" id="sug-zh"></div><div class="addrok" id="ok-zh">'+addrState("zh")+'</div><p class="onb-note">Your address stays private to your account.</p>';
+      '<p>Do you have a dog?</p><div class="opts g2">'+btn('data-dogown="1"',dogOwn===true,"Yes")+btn('data-dogown="0"',dogOwn===false,"No")+'</div>'+
+      '<p>Home address (optional), so travel times start from your door</p>'+(()=>{const hc=home||"ge",oc=hc==="ge"?"zh":"ge",nm={ge:"Geneva",zh:"Zurich"},val={ge:ag,zh:az};
+        const f=c=>'<input id="addr-'+c+'" autocomplete="off" data-city="'+c+'" placeholder="'+nm[c]+': street and number" value="'+esc(val[c])+'"><div class="addrsug" id="sug-'+c+'"></div><div class="addrok" id="ok-'+c+'">'+addrState(c)+'</div>';
+        return f(hc)+(showOther||val[oc]?f(oc):'<input type="hidden" id="addr-'+oc+'" value=""><button class="onb-link" data-addother>+ Add an address in '+nm[oc]+'</button>')})()+'<p class="onb-note">Your address stays private to your account.</p>';
     const last=step===3,okNow=stepOk(step);
     const hidden=step===3?'':'<input type="hidden" id="addr-ge" value="'+esc(ag)+'"><input type="hidden" id="addr-zh" value="'+esc(az)+'">';
     d.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="Set up Out & About">'+(first||must?'':'<button class="onb-x" data-close aria-label="Close">×</button>')+
@@ -2889,6 +2901,8 @@ function openSetup(){if(document.getElementById("onb"))return;
        bump S.updated either: that would make this device look newest and overwrite the account on sync. */
     if(must&&t.closest(".go")&&ok()&&snap()===s0){window.__prefsMust=false;markPrefs();try{localStorage.setItem("sorties-state",JSON.stringify(S))}catch(e){}d.remove();return}
     if(t.closest("[data-close]")){d.remove();return}
+    if(b=t.closest("[data-grp]")){const g=+b.dataset.grp;openG=openG===g?-1:g;draw();return}
+    if(t.closest("[data-addother]")){showOther=true;draw();const o=d.querySelector("#addr-"+(home==="zh"?"ge":"zh"));if(o)o.focus();return}
     if(t.closest("[data-next]")&&stepOk(step)){step++;draw();d.scrollTop=0;return}
     if(t.closest("[data-back]")){step--;draw();d.scrollTop=0;return}
     if(b=t.closest("[data-step]")){const n=+b.dataset.step;if(n<step||[1,2,3].slice(0,n-1).every(stepOk)){step=n;draw();d.scrollTop=0}return}
@@ -2902,10 +2916,10 @@ function openSetup(){if(document.getElementById("onb"))return;
     if(b=t.closest("[data-budget]")){budget=b.dataset.budget;draw();return}
     if(b=t.closest("[data-dogown]")){dogOwn=b.dataset.dogown==="1";draw();return}
     if(t.closest(".go")&&ok()){const moods=[...M];
-      const keepSep=!touched&&!P0.legacy;const changed=touched||[wkWho,weWho].join()!==who0||JSON.stringify([[...LG].sort(),budget,dogOwn])!==JSON.stringify([[...(P0.langs&&P0.langs.length?P0.langs:["en","fr","de"])].sort(),{low:"b50"}[P0.budget]||P0.budget||"any",!!P0.dogOwner]);
+      const keepSep=!touched&&!P0.legacy;const changed=touched||[wkWho,weWho].join()!==who0||JSON.stringify([[...LG].sort(),budget,dogOwn===true])!==JSON.stringify([[...(P0.langs&&P0.langs.length?P0.langs:["en","fr","de"])].sort(),{low:"b50"}[P0.budget]||P0.budget||"any",!!P0.dogOwner]);
       /* a tapped interest is added to (or removed from) both weekday and weekend lists, instead of merging the two */
       const sep=k=>{const base=(P0[k].moods||[]).filter(x=>M.has(x));moods.forEach(x=>{if(!M0.has(x)&&!base.includes(x))base.push(x)});return base.length?base:moods.slice()};
-      S.home=home;S.prof={we:{who:weWho,moods:keepSep?P0.we.moods.slice():P0.legacy?moods.slice():sep("we")},wk:{who:wkWho,moods:keepSep?P0.wk.moods.slice():P0.legacy?moods.slice():sep("wk")},never:[...N],eves:[...E].sort(),dog:dogOwn,dogOwner:dogOwn,langs:[...LG].sort(),budget};
+      S.home=home;S.prof={we:{who:weWho,moods:keepSep?P0.we.moods.slice():P0.legacy?moods.slice():sep("we")},wk:{who:wkWho,moods:keepSep?P0.wk.moods.slice():P0.legacy?moods.slice():sep("wk")},never:[...N],eves:[...E].sort(),dog:dogOwn===true,dogOwner:dogOwn===true,langs:[...LG].sort(),budget};
       const MC={meet:"rencontre",games:"rencontre",language:"rencontre",creative:"creatif",markets:"marche",festivals:"fete",party:"fete",food:"fete",concerts:"culture",talks:"culture",classical:"culture",theatre:"culture",comedy:"culture",networking:"rencontre",sportsplay:"corps",sportswatch:"corps",film:"culture",exhibitions:"culture",outdoors:"chien",yoga:"corps"};
       S.likes=[...new Set(moods.map(k=>MC[k]).filter(Boolean))].concat(dating?["dating"]:[]);S.dating=dating;
       const [ag,az]=keep();saveAddr(ag,az);try{localStorage.setItem("oa-home",home)}catch(e){}
@@ -3347,13 +3361,16 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   /* interests that have few listings for now (sources still to add), flagged in setup */
   const THIN={sportswatch:1,networking:1};
   const MLBL=Object.fromEntries(MOODS);
-  const NEVER=[["meetups","Meetups, mixers & language exchanges"],["clubs","Nightclubs & late parties"],["talks","Talks & lectures"],["sports","Watching sports"],["running","Running clubs & group runs"],["classical","Classical music"],["kids","Kids & family"]];
+  const NEVER=[["meetups","Meetups, mixers & language exchanges"],["clubs","Nightclubs & late parties"],["talks","Talks & lectures"],["sports","Watching sports"],["running","Running clubs & group runs"],["classical","Classical music"],["kids","Kids & family"],
+    ["late","Late nights (after 23:00)"],["far","Far away (45+ min)"],["religious","Religious & spiritual"],["politics","Politics & activism"]];
   /* Batch 13 · only these are offered in setup; the others are interests now. Older saved choices still work and still show, so they can be undone. */
-  const NEVER_SHOWN=["kids","running"];
+  const NEVER_SHOWN=["kids","late","far","religious","politics"];
   const WHO=[["partner","With my partner"],["solo","Solo"],["friends","With friends"]];
   const DEF={we:{who:"partner",moods:["markets","concerts","festivals","outdoors"]},wk:{who:"solo",moods:["meet","games","creative"]},never:["talks","sports"],eves:[1,2,3,4],dog:true};
   const LIKE2MOOD={rencontre:["meet"],creatif:["creative"],marche:["markets"],fete:["festivals"],culture:["concerts","exhibitions","theatre","classical"],chien:["outdoors"],corps:["outdoors","yoga"]};
   function prof(){if(S.prof&&!S.prof.m13){const f=x=>{if(x&&x.moods&&x.moods.includes("theatre")&&!x.moods.includes("classical"))x.moods.push("classical")};f(S.prof.we);f(S.prof.wk);S.prof.m13=1}
+    if(S.prof&&!S.prof.m14){const OV={talks:["talks"],clubs:["party"],classical:["classical"],sports:["sportswatch"],meetups:["language","networking"]};const nv=S.prof.never||[];
+      const drop=nv.filter(k=>OV[k]);if(drop.length){S.prof.never=nv.filter(k=>!OV[k]);const rm=[].concat(...drop.map(k=>OV[k]));[S.prof.we,S.prof.wk].forEach(x=>{if(x&&x.moods)x.moods=x.moods.filter(m=>!rm.includes(m))})}S.prof.m14=1}
     if(!S.prof){const L=S.likes||[];const p=JSON.parse(JSON.stringify(DEF));p.legacy=true;
       const x=[...new Set([].concat(...L.map(k=>LIKE2MOOD[k]||[])))];if(x.length){p.wk.moods=x.slice();p.we.moods=x.slice()}
       return p}return S.prof}
@@ -3378,7 +3395,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     language:/language|tandem|lingo|conversation|french practice|pratique .french|english practice|sprach/i,
     food:/food|wine|vin\b|tasting|d[ée]gustation|brunch|dinner|cook|street food|beer|bi[èe]re|cocktail/i,
     party:/party|soir[ée]e|club\b|dj set|clubbing|techno|house music|disco|karaoke/i};
-  const NRX={kids:/\b(?:kids|enfants?|children|kinder|for families|en famille|family[- ]friendly|famili[ae]l|b[ée]b[ée]s?|toddlers?)\b/i,sports:/football|soccer|hockey|league|\bmatch\b|ravens|\bvs\.?\b|championship|meisterschaft/i,
+  const NRX={religious:/\bmesse\b|\bmass\b|worship|church service|\bculte\b|gottesdienst|pri[èe]re|prayer|bible|satsang|kirtan|sermon|p[èe]lerinage|pilgrim|eucharist|liturg|\bcatéchisme|evangel|[ée]vang[ée]l/i,politics:/politi|manif\b|manifestation|demonstration|\bprotest|\brally\b|gr[èe]ve|\bstrike\b|activis|militant|votation|referendum|r[ée]f[ée]rendum|campaign launch|parti socialiste|\bUDC\b|\bSVP\b|\bPLR\b|\bFDP\b/i,kids:/\b(?:kids|enfants?|children|kinder|for families|en famille|family[- ]friendly|famili[ae]l|b[ée]b[ée]s?|toddlers?)\b/i,sports:/football|soccer|hockey|league|\bmatch\b|ravens|\bvs\.?\b|championship|meisterschaft/i,
     talks:/\b(?:a talk|talk by|talks? (?:on|about|with)|lecture by|public lecture|lecture on|panel discussion|webinar|vortrag|round ?table)\b/i,clubs:/club night|\btechno\b|clubbing|\brave\b|after.?party/i,running:/running(?! of )|\b(?:run|runs|runners?|run club|group run|social run|laufgruppe|lauftreff|jogging|joggen|course [àa] pied|\d+ ?k ?run|parkrun|hash house harriers|tempo run|long run)\b|\bhash\b/i,classical:/orchestr|symphon|recital|philharm|quartet|sonata|opera\b|op[ée]ra/i};
   function txt(e){if(e._ptx==null){let k="";try{k=gloss(e).replace(/<[^>]+>/g,"")}catch(x){}e._ptx=(e.title+" "+(e.titleOrig||"")+" "+(e.titleEn||"")+" "+k+" "+String(e.desc||"").slice(0,220)).toLowerCase();e._pk=k.split(" · ")[0]}return e._ptx}
   function tags(e){if(e._ptg)return e._ptg;if(e.hike)return e._ptg=new Set(["outdoors"]);const t=txt(e),c=e.cat||[],s=new Set();
@@ -3698,7 +3715,9 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     const n=(pr.replace(/\d+[.,]\d+/g,m=>String(Math.round(parseFloat(m.replace(",",".")))) ).match(/\d{1,4}/g)||[]).map(Number).filter(x=>x<2000);return n.length?Math.min(...n):null}
   function budgetBlocked(e){const b=({low:"b50"})[prof().budget]||prof().budget;if(!b||b==="any"||goingSet.has(e.id))return false;const m=priceMin(e);if(m==null)return false;
     return b==="free"?m>0:b==="b50"?m>50:b==="b100"?m>100:false}
-  const _never0=never;never=function(e){return _never0(e)||langBlocked(e)||budgetBlocked(e)};
+  function generalNever(e){const N=prof().never||[];if(!N.length)return false;
+    return (N.includes("late")&&((interval(e)||{}).s>=23*60))||(N.includes("far")&&(!isLocal(e)||!!e.fr))}
+  const _never0=never;never=function(e){return _never0(e)||generalNever(e)||langBlocked(e)||budgetBlocked(e)};
   window.OA={NEVER_SHOWN,THIN,MOODS,MGROUPS,NEVER,WHO,DEF,prof,never,clearCur,LIKE2MOOD,tags,langOf};
   setTimeout(()=>{try{buildAutoPicks();renderPicks()}catch(x){}},0);
   /* --- tabs: Plan · Explore (This week / Next week / Culture) · Trips & hikes · My plans --- */
