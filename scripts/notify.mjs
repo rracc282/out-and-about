@@ -45,7 +45,18 @@ if (KIND === "test") {
 
 const H = new Date().getHours(), DOW = new Date().getDay();
 const AUTOK = KIND === "auto";
-if (KIND === "daily" || (AUTOK && H === 9)) {
+/* GitHub runs this "hourly" job only two or three times a day, at random hours, so waiting for 09:00 or 12:00
+   exactly meant nothing was ever sent. Now each kind goes out on the first run inside its window, once a day
+   (once a week for "New this week"), and data/notify-sent.json remembers what has gone out. */
+const SENT_F = new URL("../data/notify-sent.json", import.meta.url);
+let SENT = {}; try { SENT = JSON.parse(fs.readFileSync(SENT_F, "utf8")); } catch {}
+const mark = k => { SENT[k] = TODAY; try { fs.writeFileSync(SENT_F, JSON.stringify(SENT, null, 1) + "\n"); } catch (e) { console.error("could not save notify-sent", e.message); } };
+const monday = (() => { const x = new Date(TODAY + "T12:00:00"); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10); })();
+const dueDaily = AUTOK && H >= 7 && H <= 19 && SENT.daily !== TODAY;
+const dueWeekly = AUTOK && H >= 11 && H <= 20 && (SENT.weekly || "") < monday && DOW >= 1 && DOW <= 3;
+const dueNudge = AUTOK && H >= 10 && H <= 20 && SENT.nudge !== TODAY && !(dueWeekly);
+if (KIND === "daily" || dueDaily) {
+  if (AUTOK) mark("daily");
   const { data: rows, error } = await db.from("state").select("user_id,data");
   if (error) throw error;
   for (const row of rows) {
@@ -76,7 +87,8 @@ if (KIND === "daily" || (AUTOK && H === 9)) {
   }
 }
 
-if (KIND === "weekly" || (AUTOK && DOW === 1 && H === 12)) {
+if (KIND === "weekly" || dueWeekly) {
+  if (AUTOK) mark("weekly");
   const live = ALL.filter(e => ["wd1", "we1"].includes(e.p) && (e.dayEnd || e.day) >= TODAY);
   const n = c => live.filter(e => (e.city || "ge") === c).length;
   const picks = c => [...W.document.querySelectorAll('#picks .pick-block')].slice(0, 1).flatMap(b => [...b.querySelectorAll('.pick[data-city="' + c + '"] b')].map(x => x.textContent.trim())).slice(0, 2);
@@ -87,7 +99,8 @@ if (KIND === "weekly" || (AUTOK && DOW === 1 && H === 12)) {
 /* one friendly message a day at a random hour (10:00–19:59): rain alert, new events, or a recommendation — per user */
 const hash = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const nudgeHour = 10 + hash(TODAY) % 10;
-if (KIND === "nudge" || (AUTOK && H === nudgeHour && !(DOW === 1 && H === 12))) {
+if (KIND === "nudge" || dueNudge) {
+  if (AUTOK) mark("nudge");
   const { data: rows } = await db.from("state").select("user_id,data");
   const byUser = new Map((rows || []).map(r => [r.user_id, r.data || {}]));
   const CN = { ge: "Geneva", zh: "Zurich" };
