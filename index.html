@@ -3947,7 +3947,8 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
       /* pinned items beyond 40 are kept too: never cut something she has saved */
       for(let j=drop.length-1;j>=0;j--)if(drop[j].v>=1e6){keep.push(drop[j]);drop.splice(j,1)}
       /* rule 3: swap the weakest kept nightlife listing for the best dropped curated one, until none is left */
-      for(;;){const c=drop.find(x=>isCur(x.e)&&x.v>-1e6);if(!c)break;let w=-1;
+      /* owner, 1 Dec: people who ticked Parties keep their club nights; the rule protects everyone else */
+      for(;!M.includes("party");){const c=drop.find(x=>isCur(x.e)&&x.v>-1e6);if(!c)break;let w=-1;
         for(let j=keep.length-1;j>=0;j--)if(keep[j].v<1e6&&isNight(keep[j].e)){w=j;break}
         if(w<0)break;const out2=keep.splice(w,1)[0];keep.push(c);drop.splice(drop.indexOf(c),1);drop.push(out2)}
       drop.forEach(x=>{if(x.v<=-1e6)return;out.add(x.e);list.push(x.e.day+" "+x.e.title)})});
