@@ -866,6 +866,7 @@ nav.tabs [data-tab="this"]::before{content:"🔎"!important}
 .pl-ask{display:block;width:100%;text-align:left;border:1px solid var(--lake);background:var(--lake-soft);color:var(--ink);border-radius:14px;padding:11px 13px;margin:0 0 12px;font:inherit;cursor:pointer}.pl-ask b{display:block;font-size:15px;color:var(--lake)}.pl-ask span{font-size:13px;color:var(--muted)}
 .pl-usual{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--muted);margin:-4px 0 12px}
 .onb-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer}#onb .box{position:relative}
+.nodog .dogicon,.nodog .dogtag,.nodog [data-dogonly]{display:none!important}
 .cutmore{display:block;margin:2px 0 4px;padding:10px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-align:left;cursor:pointer;min-height:44px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .onb-must{font-size:14px;margin:0 0 12px;color:var(--muted)}
 .onb-need{font-size:13px;color:var(--muted);margin:6px 0 0;text-align:center}
@@ -1046,7 +1047,7 @@ html[data-theme="dark"] .toast>span::before,html[data-theme="dark"] .toast butto
 </header>
 <div id="todayplan"></div>
 <dl class="legend" id="legend" hidden>
-  <dt>🐕</dt><dd>Dog friendly</dd>
+  <dt data-dogonly>🐕</dt><dd data-dogonly>Dog friendly</dd>
   <dt><svg class="ic tk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a3 3 0 0 1 0 6v2.5A1.5 1.5 0 0 0 4 19h16a1.5 1.5 0 0 0 1.5-1.5V15a3 3 0 0 1 0-6V6.5A1.5 1.5 0 0 0 20 5H4a1.5 1.5 0 0 0-1.5 1.5z"/><path d="M14 5v2M14 11v2M14 17v2"/></svg></dt><dd>Tickets or booking needed</dd>
   <dt>☀️ ⛅ 🌧️</dt><dd>Forecast: high and chance of rain</dd>
   <dt style="font-size:13px;color:var(--go)">✓</dt><dd>Green frame: you're going</dd>
@@ -1054,7 +1055,7 @@ html[data-theme="dark"] .toast>span::before,html[data-theme="dark"] .toast butto
   <dt style="font-size:13px">Aa</dt><dd>Faded: already happened</dd>
   <dt style="font-size:13px">Low-key</dt><dd>Easy to drop into and leave: classes, markets, walks, exhibitions</dd>
   <dt style="font-size:13px">Up for it</dt><dd>Mixers, parties, festivals and longer trips</dd>
-  <dt style="font-size:13px">GVA ZRH</dt><dd>Geneva | Zurich | Both switch at the top. In Both, each day shows the two cities side by side</dd>
+  <dt style="font-size:13px">Geneva Zurich</dt><dd>Geneva | Zurich | Both switch at the top. In Both, each day shows the two cities side by side</dd>
   <dt>📍</dt><dd>Weekend switch: say where you'll be. That city comes first; the other stays visible. Unset weekends are guessed (you alternate)</dd>
   <dt>☔</dt><dd>On rainy days indoor events rank higher; the Rainy-day chip shows only indoor ones</dd>
   <dt>👯</dt><dd>With a friend: things that work as a pair (shows, markets, fairs, workshops) rather than mixers. In Zurich they rank higher by default</dd>
@@ -1104,7 +1105,7 @@ html[data-theme="dark"] .toast>span::before,html[data-theme="dark"] .toast butto
     <button class="chip" data-f="cat" data-v="all" aria-pressed="true">All</button>
     <button class="chip" data-f="cat" data-v="rencontre" aria-pressed="false">Meet people</button>
     <button class="chip" data-f="cat" data-v="creatif" aria-pressed="false">Arts &amp; crafts</button>
-    <button class="chip" data-f="cat" data-v="chien" aria-pressed="false">Dog friendly</button>
+    <button class="chip" data-f="cat" data-v="chien" data-dogonly aria-pressed="false">Dog friendly</button>
     <button class="chip" data-f="cat" data-v="marche" aria-pressed="false">Markets &amp; shopping</button>
     <button class="chip" data-f="cat" data-v="fete" aria-pressed="false">Fairs &amp; festivals</button>
     <button class="chip" data-f="cat" data-v="culture" aria-pressed="false">Culture &amp; shows</button>
@@ -1932,7 +1933,7 @@ function moreHTML(e){
   if(g)out.push('<a class="lnk" href="'+calURL(e)+'" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> Add to calendar ↗</a>');
   if(g)out.push('<button data-noteedit="'+e.id+'">'+((S.hist[e.id]||{}).n?'Edit note':'Add a private note')+'</button>');
   out.push('<button class="hide" data-id="'+e.id+'">'+(hidden.has(e.id)?'Show again':'👎 Not for me')+'</button>');
-  out.push('<button class="del'+(ui.delArm===e.id?' armed':'')+'" data-del="'+e.id+'" title="Removes it for good and tells the Monday refresh not to add it again">'+(ui.delArm===e.id?'Tap again to delete'+(e.rep||REC[e.id]?' the whole series':''):'Delete for good')+'</button>');
+  out.push('<button class="del'+(ui.delArm===e.id?' armed':'')+'" data-del="'+e.id+'" title="Hides it for good, and the app will not add it again">'+(ui.delArm===e.id?'Tap again to hide forever'+(e.rep||REC[e.id]?' the whole series':''):'Hide forever')+'</button>');
   const note=!MAPQ[e.id]?'<span class="lnk-note">'+esc(MAPNOTE[e.id]||(e.src&&!/\d/.test(e.place||"")?"Address shown after you RSVP":"Address on the website"))+'</span>':'';
   return '<div class="morepanel">'+out.join("")+note+'</div>';
 }
@@ -1992,7 +1993,7 @@ function shortPlace(e){return e.place.split(/,| · /)[0]}
 function noteHTML(e){
   if(!goingSet.has(e.id))return "";
   const h=S.hist[e.id]||{};
-  if(noteEdit===e.id)return '<form class="noteform" data-note="'+e.id+'"><input id="note-'+e.id+'" maxlength="200" placeholder="e.g. met Anna, ceramics, also has a dog" value="'+esc(h.n||"")+'"><button type="submit">Save note</button></form>';
+  if(noteEdit===e.id)return '<form class="noteform" data-note="'+e.id+'"><input id="note-'+e.id+'" maxlength="200" placeholder="e.g. met Anna, ceramics, wants to try salsa" value="'+esc(h.n||"")+'"><button type="submit">Save note</button></form>';
   return h.n?'<p class="mynote">“'+esc(h.n)+'”</p>':'';
 }
 function dateLbl(e){const dt=new Date(e.day+"T12:00:00");return DAYNAMES[dt.getDay()].slice(0,3)+" "+dt.getDate()+" "+MON[dt.getMonth()]}
@@ -2006,7 +2007,7 @@ function inviteURL(e){
 function evHTML(e,p){
   const g=goingSet.has(e.id), open=isOpen(e);
   const ov=overlaps(e);
-  const icons=(e.dog?'<span title="Dog friendly" aria-label="Dog friendly">🐕</span>':'')+(needsTicket(e)?'<span title="Ticket needed" aria-label="Ticket needed" role="img"><svg class="ic tk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a3 3 0 0 1 0 6v2.5A1.5 1.5 0 0 0 4 19h16a1.5 1.5 0 0 0 1.5-1.5V15a3 3 0 0 1 0-6V6.5A1.5 1.5 0 0 0 20 5H4a1.5 1.5 0 0 0-1.5 1.5z"/><path d="M14 5v2M14 11v2M14 17v2"/></svg></span>':'');
+  const icons=(e.dog&&hasDog()?'<span title="Dog friendly" aria-label="Dog friendly">🐕</span>':'')+(needsTicket(e)?'<span title="Ticket needed" aria-label="Ticket needed" role="img"><svg class="ic tk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a3 3 0 0 1 0 6v2.5A1.5 1.5 0 0 0 4 19h16a1.5 1.5 0 0 0 1.5-1.5V15a3 3 0 0 1 0-6V6.5A1.5 1.5 0 0 0 20 5H4a1.5 1.5 0 0 0-1.5 1.5z"/><path d="M14 5v2M14 11v2M14 17v2"/></svg></span>':'');
   const sub=esc(shortPlace(e))+' · '+(e.free?'Free':esc(e.price));
   let det='';
   if(open){
@@ -2015,7 +2016,7 @@ function evHTML(e,p){
     if(e.src)meta.push(esc(e.src));
     if(been)meta.push('Been '+been+'× with this group');
     if(e.book&&BOOKNOTE[e.id])meta.push('Book ahead: '+esc(BOOKNOTE[e.id]));
-    if(e.caution)meta.push('<span class="caut">Dogs allowed, but crowded with livestock: short lead</span>');
+    if(e.caution&&hasDog())meta.push('<span class="caut">Dogs allowed, but crowded with livestock: short lead</span>');
     const clash=ov.length?'<p class="clash'+(g?'':' soft')+'">'+(g?'⚠ Overlaps another plan: ':'Overlaps your plan: ')+ov.map(o=>esc(o.title)).join(", ")+'</p>':'';
     const others=R.others[e.id]||[];
     const also=others.length?'<p class="also">'+others.map(id=>esc((R.names[id]&&R.names[id].name)||"A friend")).join(", ")+(others.length>1?' are':' is')+' going too</p>':'';
@@ -2030,7 +2031,7 @@ function evHTML(e,p){
     (g?'<span class="going-badge" style="margin:10px 0 0 4px">✓ In My plans</span>':'')+
     '<button class="ev-sum" data-toggle="'+e.id+'" aria-expanded="'+open+'" aria-controls="det-'+e.id+'">'+
       '<span class="when">'+(e.dayEnd&&e.dayEnd>e.day&&!isFlexible(e)?(()=>{const d1=new Date(e.day+'T12:00:00'),d2=new Date(e.dayEnd+'T12:00:00');return d1.getMonth()===d2.getMonth()?d1.getDate()+'–'+d2.getDate()+' '+MON[d2.getMonth()]:d1.getDate()+' '+MON[d1.getMonth()]+'–<br>'+d2.getDate()+' '+MON[d2.getMonth()]})():(w=>{const [a,b]=w.split(' · ');return b&&b.length<=12?a+'<br>'+b:a})(String(whenShort(e,p)).replace(/<b>Tonight<\/b>\s*(?:·\s*)?/,'').replace(/^Tonight\s*(?:·\s*)?/,'')))+'</span>'+
-      '<span class="ev-main"><span class="ev-t">'+(isNew(e)&&!isPast(e)?'<span class="newdot" title="New since your last visit"></span>':'')+(ui.city==="both"&&!ui.inCol?'<span class="cbadge">'+(cityOf(e)==="zh"?"ZRH":"GVA")+'</span>':'')+esc(e.title)+'</span>'+(open?'<span class="ev-s">'+sub+'</span>':'<span class="ev-s ev-en">'+gloss(e)+'</span>')+'</span>'+
+      '<span class="ev-main"><span class="ev-t">'+(isNew(e)&&!isPast(e)?'<span class="newdot" title="New since your last visit"></span>':'')+(ui.city==="both"&&!ui.inCol?'<span class="cbadge">'+(cityOf(e)==="zh"?"Zurich":"Geneva")+'</span>':'')+esc(e.title)+'</span>'+(open?'<span class="ev-s">'+sub+'</span>':'<span class="ev-s ev-en">'+gloss(e)+'</span>')+'</span>'+
       '<span class="ev-ic">'+icons+'<span class="chev">▾</span></span>'+
     '</button>'+det+'</article>';
 }
@@ -2166,8 +2167,8 @@ function satOf(d){const w=new Date(d+"T12:00:00").getDay();if(w===5)return isoAd
 function hereCity(d){return S.home||null}
 function evScore(e){let s=0;const c=e.cat||[];
   const L=S.likes||[];if(L.length){s+=c.filter(x=>L.includes(x)).length*3+(c.includes("rencontre")&&!L.includes("rencontre")?-.5:0)}
-  else if(cityOf(e)==="zh"){if(c.includes("rencontre"))s+=1;if(c.includes("creatif"))s+=3;if(c.includes("culture"))s+=2;if(c.includes("chien"))s+=1.5;if(c.includes("marche"))s+=1.5;if(c.includes("fete"))s+=2;if(c.includes("corps"))s+=.5;if(isDuo(e))s+=1.5}
-  else{if(c.includes("rencontre"))s+=3;if(c.includes("creatif"))s+=3;if(c.includes("chien"))s+=1.5;if(c.includes("marche"))s+=1;if(c.includes("fete"))s+=1;if(c.includes("corps"))s+=.5;if(e.src)s+=.5}
+  else if(cityOf(e)==="zh"){if(c.includes("rencontre"))s+=1;if(c.includes("creatif"))s+=3;if(c.includes("culture"))s+=2;if(c.includes("chien")&&hasDog())s+=1.5;if(c.includes("marche"))s+=1.5;if(c.includes("fete"))s+=2;if(c.includes("corps"))s+=.5;if(isDuo(e))s+=1.5}
+  else{if(c.includes("rencontre"))s+=3;if(c.includes("creatif"))s+=3;if(c.includes("chien")&&hasDog())s+=1.5;if(c.includes("marche"))s+=1;if(c.includes("fete"))s+=1;if(c.includes("corps"))s+=.5;if(e.src)s+=.5}
   const w=wxEv(e);if(w&&w[1]>=40){const ind=isIndoor(e);if(w[1]>=60)s+=ind?2:-5;else s+=ind?1:-2}
   if(e.free)s+=1;s+=isLocal(e)?2:(({"45":1,"90":0,far:-1})[e.zone]||0);
   const g=GRP[e.rep||e.id];if(g){const hs=Object.values(S.hist).filter(h=>h.g===g);if(hs.some(h=>h.r==="up"))s+=3;else if(hs.some(h=>h.r==="skip"))s+=2;if(hs.some(h=>h.r==="down"))s-=4}
@@ -2203,11 +2204,14 @@ function energyOf(e){const b=ENERGY[e.rep||e.id];if(b)return b;if(e.p==="big"||e
 const deFold=t=>t.replace(/ue/g,"u").replace(/oe/g,"o").replace(/ae/g,"a").replace(/\u00df/g,"ss");
 function qOk(e){if(!state.q)return true;const h=(e.title+" "+(e.titleEn||"")+" "+(e.titleOrig||"")+" "+e.place+" "+(e.desc||"")+" "+(GRP[e.rep||e.id]||"")+" "+(e.src||"")+" "+e.cat.map(c=>CATLBL[c]||"").join(" ")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const hf=deFold(h);return state.q.split(/\s+/).every(w=>h.includes(w)||hf.includes(deFold(w)))}
 function wantsDating(){return (S.likes||[]).includes("dating")}
-function isDating(e){if(e._dt==null)e._dt=/\bdating\b|\bsingles?\b|speed ?dating|matchmak|tinder|\bflirt|date my friend|célibataires?|single-?party/i.test(e.title+" "+(e.titleOrig||"")+" "+String(e.desc||"").slice(0,200));return e._dt}
+function isDating(e){if(e._dt==null)e._dt=/\bdating\b|\bsingles?\b|speed ?dating|matchmak|tinder|\bflirt|date my friend|célibataires?|single-?party|blind ?date|lock ?(and|&) ?key|single-?treff|singlebörse|single-?wander|single-?abend|kennenlernabend|solteros|rencontres? (entre |pour )?célib|apéro célib|meet your match|love ?(match|connect|lab)|dating app|\bü ?(30|40|50) party/i.test(e.title+" "+(e.titleOrig||"")+" "+String(e.desc||"").slice(0,200));return e._dt}
 function filterOk(e){return (wantsDating()||!isDating(e))&&inCity(e)&&(!state.rain||isIndoor(e))&&(!state.duo||isDuo(e))&&(state.cat==="all"||(e.cat||[]).includes(state.cat))&&zoneOk(e)&&(state.energy==="all"||energyOf(e)===state.energy)&&(!state.free||e.free)&&(!state.going||goingSet.has(e.id))&&(!state.new||isNew(e))&&qOk(e)}
 /* "+ N more outside your interests" under each day (filled in by the Batch 11 block) */
+/* 71 · dogs are mentioned only to people who said in setup that they have one */
+function hasDog(){return !!(S.prof&&S.prof.dogOwner)}
 function cutBtn(d,c){try{return window.OA_cutBtn?OA_cutBtn(d,c):""}catch(e){return ""}}
 function render(){
+  try{document.body.classList.toggle("nodog",!hasDog())}catch(e){}
   const ok=filterOk;
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===ui.tab));
   let html="",todayId=null;
@@ -2379,8 +2383,8 @@ function tripWx(t){const w=TWX[t.id]||{};const sat=isoAdd(nextSat(),7*(ui.tripWe
 function localFare(t){const c=t.city||"ge",h=homeLL(c);if(!h)return 0;const km=kmBetween(h,STN[c])*1.3;return km<1.3?0:(c==="zh"?2*3.2:2*2)}
 function tripCost(t){const r=tripCost0(t);if(!r)return r;const lf=localFare(t);if(!lf)return r;const tot=Math.round(r.total+lf);
   return {total:tot,txt:r.txt.replace(/CHF \d+/,"CHF "+tot),det:r.det+" · "+(t.city==="zh"?"tram/bus":"tram/bus")+" to the station and back ≈ CHF "+lf.toFixed(lf%1?1:0)+" (Half Fare)"}}
-function tripCost0(t){const c=COST[t.id];if(!c)return null;const day=c[0]+c[1]+c[3];if(t.kind==="weekend"){return {total:c[0]+c[1]+2*c[3]+(c[4]||0),txt:"≈ CHF "+(c[0]+c[1]+2*c[3]+(c[4]||0))+" for the weekend",det:"train ≈ CHF "+c[0]+" with Half Fare"+(c[1]?" · "+c[2]+" ≈ CHF "+c[1]:"")+" · food ≈ CHF "+(2*c[3])+" · 1 night ≈ CHF "+(c[4]||"?")}}
-  return {total:day,txt:"≈ CHF "+day+" for the day",det:"train ≈ CHF "+c[0]+" with Half Fare"+(c[1]?" · "+c[2]+" ≈ CHF "+c[1]:"")+" · lunch & coffee ≈ CHF "+c[3]}}
+function tripCost0(t){const c=COST[t.id];if(!c)return null;const day=c[0]+c[1]+c[3];if(t.kind==="weekend"){return {total:c[0]+c[1]+2*c[3]+(c[4]||0),txt:"≈ CHF "+(c[0]+c[1]+2*c[3]+(c[4]||0))+" per person for the weekend",det:"train ≈ CHF "+c[0]+" with Half Fare"+(c[1]?" · "+c[2]+" ≈ CHF "+c[1]:"")+" · food ≈ CHF "+(2*c[3])+" · 1 night ≈ CHF "+(c[4]||"?")}}
+  return {total:day,txt:"≈ CHF "+day+" per person for the day",det:"train ≈ CHF "+c[0]+" with Half Fare"+(c[1]?" · "+c[2]+" ≈ CHF "+c[1]:"")+" · lunch & coffee ≈ CHF "+c[3]}}
 function tripScore(t){return tripWhy(t).s}
 function tripScoreOld(t){const ag=tripAgenda(t),n=ag.length+tripEvents(t,ag).length;const w=Object.entries(TWX[t.id]||{}).filter(([d])=>d>=TODAY).slice(0,2);const wet=w.length?w.reduce((a,[,x])=>a+x[1],0)/w.length:30;return n*2+(wet<25?3:wet<45?1:-2)-(t.train.min/60)-(t.kind==="weekend"?2:0)}
 const TCITY={"vevey-lavaux":"","neuchatel-creux-du-van":"","glacier-3000":"","mont-saleve":"","rochers-de-naye":"Montreux"};
@@ -2407,13 +2411,13 @@ function tripDetail(t){
   const rl=(st)=>{const u=routeURL(st,t);return u?'<p class="maproute"><a href="'+u+'" target="_blank" rel="noopener">📍 Open all stops in Google Maps ↗</a><small>Save it in the app to have the pins offline.</small></p>':''};
   h+=sec(t.kind==="weekend"?"Show the full plan · Day 1":"Show the full plan",(t.day||[]).length+" stops",rl(t.day||[])+itinHTML(t.day||[]),false);
   if(t.day2&&t.day2.length)h+=sec("Day 2",t.day2.length+" stops",rl(t.day2)+itinHTML(t.day2),false);
-  if(t.stay&&t.stay.length)h+=sec("Where to stay",t.stay.length+" dog-friendly options",'<div class="tiles">'+t.stay.map(x=>'<div class="tile"><b>'+linkOrText(x.name,x.url)+'</b><p>'+esc(x.why||"")+'</p><div class="f">'+(x.price?'<span>'+esc(x.price)+'</span>':'')+dogTag(x.dogs)+'</div></div>').join("")+'</div>',false);
+  if(t.stay&&t.stay.length)h+=sec("Where to stay",t.stay.length+(hasDog()?" dog-friendly options":" options"),'<div class="tiles">'+t.stay.map(x=>'<div class="tile"><b>'+linkOrText(x.name,x.url)+'</b><p>'+esc(x.why||"")+'</p><div class="f">'+(x.price?'<span>'+esc(x.price)+'</span>':'')+dogTag(x.dogs)+'</div></div>').join("")+'</div>',false);
   if((t.eat||[]).length)h+=sec("Where to eat",t.eat.length+(t.eat.length===1?" place":" places"),'<div class="tiles">'+t.eat.map(x=>'<div class="tile"><span class="k">'+esc(x.kind||"")+'</span><b>'+linkOrText(x.name,x.url)+'</b><p>'+esc(x.why||"")+'</p><div class="f">'+(x.price?'<span>'+esc(x.price)+'</span>':'')+dogTag(x.dogs)+'</div>'+(x.address?'<div class="f" style="margin-top:4px">'+esc(x.address)+'</div>':'')+'</div>').join("")+'</div>',false);
   const _nm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,14);const _ag=ag.filter(e=>(e.dayEnd||e.day)>=TODAY);const _seen=new Set(_ag.flatMap(e=>[_nm(e.title),_nm(e.titleOrig)]));const tev=tripEvents(t,ag).filter(x=>{const k=_nm(x.title);if(_seen.has(k))return false;_seen.add(k);return true});ag=_ag;const evs=tev.map(x=>'<div class="tile"><span class="k">'+esc(x.when||"")+'</span><b>'+linkOrText(x.title,x.url)+'</b><p>'+esc(x.desc||"")+'</p></div>').join("")+ag.map(e=>'<div class="tile"><span class="k">'+esc(dLbl(e.day))+' · in the app</span><b><button class="agjump" data-jump="'+e.id+'">'+esc(e.title)+'</button></b><p>'+esc(e.desc||"")+'</p></div>').join("");
   const nEv=tev.length+ag.length;
   h+=sec("On while you're there",nEv?nEv+" events & exhibitions":"nothing special these two weeks",nEv?'<div class="tiles">'+evs+'</div>':'<p class="info" style="color:var(--muted)">Nothing special listed for the next two weeks. The Monday refresh checks again.</p>',false);
   if(t.see&&t.see.length)h+=sec("Also worth seeing",t.see.length+" ideas",'<div class="tiles">'+t.see.map(x=>'<div class="tile"><b>'+linkOrText(x.name,x.url)+'</b><p>'+esc(x.why||"")+'</p><div class="f">'+dogTag(x.dogs)+'</div></div>').join("")+'</div>',false);
-  h+=sec("Getting there & dogs","",'<dl class="info">'+(tripCost(t)?'<dt>Budget per person</dt><dd>'+tripCost(t).txt+' ('+tripCost(t).det+')</dd>':'')+'<dt>Train</dt><dd>'+esc(t.train.route)+' · '+hm(t.train.min)+(t.train.changes?' · '+t.train.changes+' change'+(t.train.changes>1?'s':''):' · direct')+'</dd><dt>Fare</dt><dd>'+esc(t.train.fare)+'</dd>'+(t.train.lastBack?'<dt>Last train home</dt><dd>'+esc(t.train.lastBack)+'</dd>':'')+(t.car?'<dt>By Mobility car</dt><dd>≈ '+hm(t.car.min)+'. '+esc(t.car.note)+'</dd>':'')+'<dt>🐕 Travelling with dogs</dt><dd>'+esc(t.dog)+'</dd></dl>',false);
+  h+=sec("Getting there","",'<dl class="info">'+(tripCost(t)?'<dt>Budget per person</dt><dd>'+tripCost(t).txt+' ('+tripCost(t).det+')</dd>':'')+'<dt>Train</dt><dd>'+esc(t.train.route)+' · '+hm(t.train.min)+(t.train.changes?' · '+t.train.changes+' change'+(t.train.changes>1?'s':''):' · direct')+'</dd><dt>Fare</dt><dd>'+esc(t.train.fare)+'</dd>'+(t.train.lastBack?'<dt>Last train home</dt><dd>'+esc(t.train.lastBack)+'</dd>':'')+(t.car?'<dt>By Mobility car</dt><dd>≈ '+hm(t.car.min)+'. '+esc(t.car.note)+'</dd>':'')+'</dl>',false);
   return h+'</div>';
 }
 function tripTile(t){
@@ -2543,7 +2547,7 @@ function pickForMe(){
   if(e.cat.includes("rencontre"))why.push("made for meeting people");
   if(e.free)why.push("free");
   why.push(isLocal(e)?"in "+CITY[cityOf(e)].name:e.trip.replace(/^≈ ?/,"about "));
-  if(e.dog)why.push("dogs welcome");
+  if(e.dog&&hasDog())why.push("dogs welcome");
   why.push(energyOf(e)==="low"?"low-key":"lively");
   const t=e.when.split(" · ").slice(1).join(" · ");
   box.innerHTML='<div class="pickcard" role="status"><div class="pc-w">'+esc((e.dayEnd||isFlexible(e))?e.when:dateLbl(e)+(t?" · "+t:""))+'</div><div class="pc-t">'+esc(e.title)+'</div><div class="pc-r">'+esc(why.join(" · ").replace(/^./,c=>c.toUpperCase()))+'</div><div class="pc-a"><button data-pc="show" data-id="'+e.id+'">Show me</button><button data-pc="again">Another</button><button data-pc="close">Close</button></div></div>';
@@ -2800,7 +2804,7 @@ render();
 
 /* ---------- first-open setup: home city + interests (any user) ---------- */
 /* Batch 11 · a one-time preferences check for every user (new and existing). Bump PREFS_V to ask again. */
-const PREFS_V=1;
+const PREFS_V=2;
 function prefsDue(){if((S.prefsV||0)>=PREFS_V)return false;try{if(+(localStorage.getItem("oa-prefs-v")||0)>=PREFS_V)return false}catch(e){}return true}
 function markPrefs(){S.prefsV=Math.max(S.prefsV||0,PREFS_V);try{localStorage.setItem("oa-prefs-v",String(PREFS_V))}catch(e){}}
 function openSetup(){if(document.getElementById("onb"))return;
@@ -2808,23 +2812,28 @@ function openSetup(){if(document.getElementById("onb"))return;
   const P0=JSON.parse(JSON.stringify(O?O.prof():{we:{who:"solo",moods:[]},wk:{who:"solo",moods:[]},never:[],eves:[1,2,3,4]}));
   let home=S.home||null,wkWho=P0.legacy&&!must?null:P0.wk.who,weWho=P0.legacy&&!must?null:P0.we.who;
   const M=new Set(P0.legacy&&first?[]:[...new Set([].concat(P0.we.moods||[],P0.wk.moods||[]))]);let dating=wantsDating();
+  /* Batch 12 · 19 languages, 22 budget, 71 dog */
+  const LG=new Set((P0.langs&&P0.langs.length?P0.langs:["en","fr","de"]));let budget=P0.budget||"any",dogOwn=!!P0.dogOwner;
   const blank=first||(P0.legacy&&!must);const N=new Set(blank||P0.legacy?[]:(P0.never||[])),E=new Set(blank?[]:(P0.eves||[1,2,3,4]));let touched=false;const who0=[P0.wk.who,P0.we.who].join();
   const MO=(O?O.MOODS:[]),NV=(O?O.NEVER:[]),WH=[["solo","Solo"],["partner","With my partner"],["friends","With friends"]];
   const d=document.createElement("div");d.id="onb";
   const keep=()=>{const g=d.querySelector("#addr-ge"),z=d.querySelector("#addr-zh");return [g?g.value:((S.addr||{}).ge||{}).q||"",z?z.value:((S.addr||{}).zh||{}).q||""]};
-  const ok=()=>home&&wkWho&&weWho&&M.size;
+  const ok=()=>home&&wkWho&&weWho&&M.size&&LG.size;
   const row=(name,val)=>WH.map(([k,n])=>'<button data-who="'+name+'~'+k+'" aria-pressed="'+(val===k)+'">'+n+'</button>').join("");
-  const draw=()=>{const [ag,az]=keep();const sy=d.scrollTop;d.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="Set up Out & About">'+(first||must?'':'<button class="onb-x" data-close aria-label="Close">×</button>')+'<h2>'+(first?'Welcome to Out & About':must?'Check your preferences':'Your preferences')+'</h2>'+(must?'<p class="onb-must">The app now picks events from what you enjoy. Check these are still right, then tap <b>Confirm</b>. Your saved plans stay as they are.</p>':'')+
+  const draw=()=>{const [ag,az]=keep();const sy=d.scrollTop;d.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="Set up Out & About">'+(first||must?'':'<button class="onb-x" data-close aria-label="Close">×</button>')+'<h2>'+(first?'Welcome to Out & About':must?'Check your preferences':'Your preferences')+'</h2>'+(must?'<p class="onb-must">'+((S.prefsV||0)>=1?'A few new questions at the end: languages, budget and dogs. Check them, then tap <b>Confirm</b>.':'The app now picks events from what you enjoy. Check these are still right, then tap <b>Confirm</b>.')+' Your saved plans stay as they are.</p>':'')+
     '<h3>You</h3><p>Where are you based?</p><div class="opts">'+[["ge","Geneva"],["zh","Zurich"]].map(([k,n])=>'<button data-home="'+k+'" aria-pressed="'+(home===k)+'">'+n+'</button>').join("")+'</div>'+
     '<p>On <b>weekday evenings</b> I usually go out…</p><div class="opts">'+row("wk",wkWho)+'</div>'+
     '<p>At <b>weekends</b> I usually go out…</p><div class="opts">'+row("we",weWho)+'</div>'+
     '<h3>What you enjoy</h3><p>Pick as many as you like</p><div class="opts">'+MO.map(([k,n])=>'<button data-mood="'+k+'" aria-pressed="'+M.has(k)+'">'+n+'</button>').join("")+'<button data-dating aria-pressed="'+dating+'">Dating & singles</button></div>'+
     '<h3>Your week</h3><p>Tap the evenings you\'re usually free</p><div class="opts">'+[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"]].map(([k,n])=>'<button data-eve="'+k+'" aria-pressed="'+E.has(k)+'">'+n+'</button>').join("")+'</div>'+
     '<p>Never show me (tap to hide)</p><div class="opts">'+NV.map(([k,n])=>'<button data-never="'+k+'" aria-pressed="'+N.has(k)+'">'+n+'</button>').join("")+'</div>'+
+    '<h3>A few more</h3><p>Talks, shows, tours and meetups in which languages?</p><div class="opts">'+[["en","English"],["fr","French"],["de","German"]].map(([k,n])=>'<button data-lang="'+k+'" aria-pressed="'+LG.has(k)+'">'+n+'</button>').join("")+'</div><p style="font-size:12.5px;margin:-2px 0 12px">Music, markets and exhibitions show whatever you pick. Language exchanges count as English.</p>'+
+    '<p>Budget</p><div class="opts">'+[["any","Any price"],["low","Free & cheap first"]].map(([k,n])=>'<button data-budget="'+k+'" aria-pressed="'+(budget===k)+'">'+n+'</button>').join("")+'</div>'+
+    '<p>Do you have a dog?</p><div class="opts"><button data-dogown="1" aria-pressed="'+dogOwn+'">Yes</button><button data-dogown="0" aria-pressed="'+(!dogOwn)+'">No</button></div>'+
     '<h3>Home (optional)</h3><p>Your address in each city, so travel times start from home</p><input id="addr-ge" autocomplete="off" data-city="ge" placeholder="Geneva: street and number" value="'+esc(ag)+'"><div class="addrsug" id="sug-ge"></div><div class="addrok" id="ok-ge">'+addrState("ge")+'</div><input id="addr-zh" autocomplete="off" data-city="zh" placeholder="Zurich: street and number" value="'+esc(az)+'"><div class="addrsug" id="sug-zh"></div><div class="addrok" id="ok-zh">'+addrState("zh")+'</div><p style="font-size:12.5px;margin:-2px 0 12px">Your address stays private to your account.</p>'+
-    '<button class="go" '+(ok()?'':'disabled')+'>'+(first?'Show me my plan':must?'Confirm':'Save')+'</button>'+(ok()?'':'<p class="onb-need">'+(!home?'Pick your city':!wkWho||!weWho?'Tell us who you usually go out with':'Pick at least one thing you enjoy')+'</p>')+
+    '<button class="go" '+(ok()?'':'disabled')+'>'+(first?'Show me my plan':must?'Confirm':'Save')+'</button>'+(ok()?'':'<p class="onb-need">'+(!home?'Pick your city':!wkWho||!weWho?'Tell us who you usually go out with':!M.size?'Pick at least one thing you enjoy':'Pick at least one language')+'</p>')+
     '<p style="margin:10px 0 0;font-size:13px">You can change this any time with the ⚙︎ button at the top right.</p></div>';d.scrollTop=sy};
-  const snap=()=>JSON.stringify([home,wkWho,weWho,[...M].sort(),dating,[...E].sort(),[...N].sort(),keep()]);
+  const snap=()=>JSON.stringify([home,wkWho,weWho,[...M].sort(),dating,[...E].sort(),[...N].sort(),keep(),[...LG].sort(),budget,dogOwn]);
   const M0=new Set(M);draw();document.body.appendChild(d);d.scrollTop=0;const s0=snap();
   d.addEventListener("click",ev=>{const t=ev.target;let b;
     /* confirming without changing anything must leave every saved setting exactly as it was. It must not
@@ -2837,11 +2846,14 @@ function openSetup(){if(document.getElementById("onb"))return;
     if(t.closest("[data-dating]")){dating=!dating;draw();return}
     if(b=t.closest("[data-eve]")){const k=+b.dataset.eve;E.has(k)?E.delete(k):E.add(k);draw();return}
     if(b=t.closest("[data-never]")){const k=b.dataset.never;N.has(k)?N.delete(k):N.add(k);draw();return}
+    if(b=t.closest("[data-lang]")){const k=b.dataset.lang;LG.has(k)?LG.delete(k):LG.add(k);draw();return}
+    if(b=t.closest("[data-budget]")){budget=b.dataset.budget;draw();return}
+    if(b=t.closest("[data-dogown]")){dogOwn=b.dataset.dogown==="1";draw();return}
     if(t.closest(".go")&&ok()){const moods=[...M];
-      const keepSep=!touched&&!P0.legacy;const changed=touched||[wkWho,weWho].join()!==who0;
+      const keepSep=!touched&&!P0.legacy;const changed=touched||[wkWho,weWho].join()!==who0||JSON.stringify([[...LG].sort(),budget,dogOwn])!==JSON.stringify([[...(P0.langs&&P0.langs.length?P0.langs:["en","fr","de"])].sort(),P0.budget||"any",!!P0.dogOwner]);
       /* a tapped interest is added to (or removed from) both weekday and weekend lists, instead of merging the two */
       const sep=k=>{const base=(P0[k].moods||[]).filter(x=>M.has(x));moods.forEach(x=>{if(!M0.has(x)&&!base.includes(x))base.push(x)});return base.length?base:moods.slice()};
-      S.home=home;S.prof={we:{who:weWho,moods:keepSep?P0.we.moods.slice():P0.legacy?moods.slice():sep("we")},wk:{who:wkWho,moods:keepSep?P0.wk.moods.slice():P0.legacy?moods.slice():sep("wk")},never:[...N],eves:[...E].sort(),dog:moods.includes("outdoors")};
+      S.home=home;S.prof={we:{who:weWho,moods:keepSep?P0.we.moods.slice():P0.legacy?moods.slice():sep("we")},wk:{who:wkWho,moods:keepSep?P0.wk.moods.slice():P0.legacy?moods.slice():sep("wk")},never:[...N],eves:[...E].sort(),dog:dogOwn,dogOwner:dogOwn,langs:[...LG].sort(),budget};
       const MC={meet:"rencontre",games:"rencontre",language:"rencontre",creative:"creatif",markets:"marche",festivals:"fete",party:"fete",food:"fete",concerts:"culture",theatre:"culture",comedy:"culture",film:"culture",exhibitions:"culture",outdoors:"chien",yoga:"corps"};
       S.likes=[...new Set(moods.map(k=>MC[k]).filter(Boolean))].concat(dating?["dating"]:[]);S.dating=dating;
       const [ag,az]=keep();saveAddr(ag,az);try{localStorage.setItem("oa-home",home)}catch(e){}
@@ -2939,7 +2951,7 @@ document.addEventListener("click",ev=>{const n=ev.target.closest(".period-note")
 function swipeList(){const P=PERIODS.find(p=>p.id==="we1");return EVENTS.filter(e=>P&&e.day>=P.from&&e.day<=P.to&&inCity(e)&&!isPast(e)&&!hidden.has(e.id)&&!goingSet.has(e.id)&&!isDel(e)).sort((a,z)=>evScore(z)-evScore(a)).slice(0,25)}
 function openSwipe(){const L=swipeList();let i=0;const o=document.createElement("div");o.id="swipe";document.body.appendChild(o);
   const draw=()=>{const e=L[i];if(!e){o.innerHTML='<div class="sw-card sw-end"><h3>That\'s everything for this weekend</h3><p>Your saved ones are in ✓ My plans.</p><button class="sw-close">Done</button></div>';return}
-    const w=wxOf(e.day,cityOf(e));o.innerHTML='<div class="sw-top"><span>'+(i+1)+' / '+L.length+'</span><button class="sw-close" aria-label="Close">✕</button></div><div class="sw-card" id="swc"><small>'+esc(dateLbl(e))+' · '+esc((e.when.split(" · ")[1]||""))+(w?' · '+wxIcon(w[1])+' '+w[0]+'°':'')+'</small><h3>'+(e.dog?'🐕 ':'')+esc(e.title)+'</h3><p class="sw-pl">'+esc(e.place||"")+' · '+(e.free?'Free':esc(e.price||""))+'</p><p>'+esc((e.desc||"").slice(0,260))+'</p></div><div class="sw-btns"><button class="sw-no">👎 Not for me</button><button class="sw-skip">Skip</button><button class="sw-yes">＋ My plans</button></div><p class="sw-hint">Swipe right to go, left for not for me</p><button class="sw-pick">🎲 Just pick one for me</button>'};
+    const w=wxOf(e.day,cityOf(e));o.innerHTML='<div class="sw-top"><span>'+(i+1)+' / '+L.length+'</span><button class="sw-close" aria-label="Close">✕</button></div><div class="sw-card" id="swc"><small>'+esc(dateLbl(e))+' · '+esc((e.when.split(" · ")[1]||""))+(w?' · '+wxIcon(w[1])+' '+w[0]+'°':'')+'</small><h3>'+(e.dog&&hasDog()?'🐕 ':'')+esc(e.title)+'</h3><p class="sw-pl">'+esc(e.place||"")+' · '+(e.free?'Free':esc(e.price||""))+'</p><p>'+esc((e.desc||"").slice(0,260))+'</p></div><div class="sw-btns"><button class="sw-no">👎 Not for me</button><button class="sw-skip">Skip</button><button class="sw-yes">＋ My plans</button></div><p class="sw-hint">Swipe right to go, left for not for me</p><button class="sw-pick">🎲 Just pick one for me</button>'};
   const act=v=>{const e=L[i];if(!e)return;if(v==="yes"){goingSet.add(e.id);hidden.delete(e.id);ensureHist(e.id)}else if(v==="no"){hidden.add(e.id);S.nope=S.nope||{};S.nope[e.id]={c:e.cat||[],p:e.place||"",g:e.grp||GRP[e.rep||e.id]||e.src||""}}persist();i++;draw()};
   draw();
   o.addEventListener("click",ev=>{if(ev.target.closest(".sw-close")){o.remove();render();return}if(ev.target.closest(".sw-pick")){o.remove();render();pickForMe();const pr=document.getElementById("pickresult");if(pr)setTimeout(()=>pr.scrollIntoView({block:"center",behavior:"smooth"}),50);return}if(ev.target.closest(".sw-yes"))act("yes");else if(ev.target.closest(".sw-no"))act("no");else if(ev.target.closest(".sw-skip"))act("skip")});
@@ -3035,7 +3047,7 @@ function gloss(e){const ico='';const wetTag=wetOf(e)?' · 🌧 outdoors':'';let 
   if(e.p==="on"&&!e._kt&&/workshop|Drawing session|Culture|Show/.test(k||"Culture"))k="Exhibition";
   if(!k&&(e.cat||[])[0]==="culture"){const v=String(e.place||"").split(",")[0]+" "+String(e.place||"");const d=String(e.desc||"");
     k=/th[ée][aâ]tre|theater|theatre|schauspiel|kellerb[üu]hne|b[üu]hne|comédie|casino|scala\b/i.test(v)?"Theatre play":/musée|museum|kunsthalle|galerie|gallery|fondation|kunsthaus/i.test(v)?"Exhibition":/club|bar\b|uptown|lounge|kaufleuten|plaza|mascotte|zukunft|usine/i.test(v)?"Party":/kino|cinéma|cinema|pathé|arena\b/i.test(v)?"Film screening":/concert|tonhalle|victoria hall|salle|kirche|église|temple|cathédrale/i.test(v)?"Concert":/stage|scène|bühne|spectacle|performance|show\b/i.test(d)?"Stage show":/lawyer|play\b|drama|comedy|actor|actress|character/i.test(d)?"Theatre play":"Show"}
-  if(!k)k=({rencontre:"Social meetup",creatif:"Workshop",marche:"Market / fair",fete:"Festival",culture:"Show",corps:"Sport & wellbeing",chien:"Dog-friendly outing"})[(e.cat||[])[0]]||"Event";
+  if(!k)k=({rencontre:"Social meetup",creatif:"Workshop",marche:"Market / fair",fete:"Festival",culture:"Show",corps:"Sport & wellbeing",chien:hasDog()?"Dog-friendly outing":"Outing"})[(e.cat||[])[0]]||"Event";
   return ico+esc(k)+(e.free?' · free':'')+wetTag}
 
 /* city: one button next to the title swaps Geneva ⇄ Zurich; "Both cities" lives in Filters */
@@ -3099,12 +3111,12 @@ function dirURL(e){const q=MAPQ[e.id]||e.place||"";const a=(S.addr||{})[cityOf(e
 /* a trip in My plans: the guide tailored to the chosen date */
 function tripPlanBody(t,d){const w=(TWX[t.id]||{})[d];const end=t.kind==="weekend"?isoAdd(d,1):d;
   const evs=tripAgenda(t).filter(e=>e.day<=end&&(e.dayEnd||e.day)>=d).slice(0,4);
-  const facts=['<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></svg> '+hm(t.train.min+tripFromHome(t))+' from home',(tripCost(t)||{}).total?'CHF '+tripCost(t).total+' pp':'',w?wxIcon(w[1])+' '+w[0]+'° · 💧'+w[1]+'% rain':'Forecast closer to the day'].filter(Boolean).join(' · ');
+  const facts=['<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></svg> '+hm(t.train.min+tripFromHome(t))+' from home',(tripCost(t)||{}).total?'CHF '+tripCost(t).total+' per person':'',w?wxIcon(w[1])+' '+w[0]+'° · 💧'+w[1]+'% rain':'Forecast closer to the day'].filter(Boolean).join(' · ');
   const steps=(t.day||[]).slice(0,6).map(x=>'<li><b>'+esc(x.t||"")+'</b> '+esc(x.do)+'</li>').join("");
   return '<div class="mp-trip"><div class="mp-pl">'+facts+'</div>'+(evs.length?'<div class="mp-k">On that day</div><ul class="mp-evs">'+evs.map(e=>'<li>'+esc(e.title)+'</li>').join("")+'</ul>':'')+(steps?'<div class="mp-k">Plan</div><ol class="mp-steps">'+steps+'</ol>':'')+
   '<div class="mp-acts"><a href="'+esc(t.train.timetable)+'" target="_blank" rel="noopener">Train times</a><a href="'+tripCal(t,d)+'" target="_blank" rel="noopener">Calendar</a><button data-shtrip="'+esc(t.id+"|"+d)+'">Invite a friend</button><button data-mptrip="'+t.id+'">Full guide</button><button class="mp-rm" data-mptriprm="'+esc(t.id+"|"+d)+'">Remove</button></div></div>'}
 function renderMyPlans(){let el=document.getElementById("myplans");if(!el){el=document.createElement("section");el.id="myplans";const ag=document.getElementById("agenda");ag.parentNode.insertBefore(el,ag)}
-  const it=myItems();const city=c=>'<span class="mp-city">'+(c==="zh"?"ZRH":"GVA")+'</span>';
+  const it=myItems();const city=c=>'<span class="mp-city">'+(c==="zh"?"Zurich":"Geneva")+'</span>';
   let h='<div class="mp-head"><h2>My plans</h2><span>'+(it.length?it.length+' coming up':'')+'</span></div>';
   if(!it.length)h+='<p class="mp-empty">No plans yet. Tap <b>＋ My plans</b> on any event (in Plan or Explore) and it appears here, with a reminder on the day.</p>';
   else{const n=it[0];
@@ -3151,7 +3163,7 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
   function filmRow(f,shows,mode){
     const open=ui.cineOpen===f.id,first=shows[0];const lang=shows.some(s=>s[3]==="en")?"en":"sub";
     const when=mode==="search"?(first[1]===TODAY?"Today":dLbl(first[1]).split(" ").slice(0,2).join(" "))+"<br>"+first[2]:first[2];
-    let h='<article class="ev cfilm" id="film-'+esc(f.id)+'"><button class="ev-sum" data-film="'+esc(f.id)+'" aria-expanded="'+open+'"><span class="when">'+when+'</span><span class="ev-main"><span class="ev-t">'+(ui.city==="both"?'<span class="cbadge">'+(CN().cinemas[first[0]].c==="zh"?"ZRH":"GVA")+'</span>':'')+esc(f.t)+'</span><span class="ev-s ev-en">'+esc([f.k,hmin(f.m)].filter(Boolean).join(" · ")||"Film")+(f.imdb?' · <span class="imdb">IMDb '+f.imdb.toFixed(1)+'</span>':'')+'</span></span><span class="ev-ic"><span class="lang">'+langLbl(lang)+'</span><span class="chev">▾</span></span></button>';
+    let h='<article class="ev cfilm" id="film-'+esc(f.id)+'"><button class="ev-sum" data-film="'+esc(f.id)+'" aria-expanded="'+open+'"><span class="when">'+when+'</span><span class="ev-main"><span class="ev-t">'+(ui.city==="both"?'<span class="cbadge">'+(CN().cinemas[first[0]].c==="zh"?"Zurich":"Geneva")+'</span>':'')+esc(f.t)+'</span><span class="ev-s ev-en">'+esc([f.k,hmin(f.m)].filter(Boolean).join(" · ")||"Film")+(f.imdb?' · <span class="imdb">IMDb '+f.imdb.toFixed(1)+'</span>':'')+'</span></span><span class="ev-ic"><span class="lang">'+langLbl(lang)+'</span><span class="chev">▾</span></span></button>';
     if(open){
       h+='<div class="shows">'+(f.d?'<p class="desc">'+esc(f.d)+'</p>':'');
       const days=[...new Set(shows.map(s=>s[1]))].slice(0,mode==="search"?3:1);
@@ -3212,7 +3224,7 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
   /* My plans: films you're going to */
   const _myItems=myItems;myItems=function(){const it=_myItems();(S.films||[]).forEach(x=>{if(x.d>TODAY||(x.d===TODAY&&x.tm>=nowHM()))it.push({k:"film",x,day:x.d,t:x.tm})});return it.sort((a,b)=>a.day.localeCompare(b.day)||String(a.t).localeCompare(String(b.t)))};
   window.filmPlanRow=function(x,open){const c=CN().cinemas[x.c]||{n:x.cn,q:x.cn,c:x.city};const dir="https://www.google.com/maps/dir/?api=1&travelmode=transit"+(homeLL(c.c)?"&origin="+encodeURIComponent((S.addr[c.c].q||"")+", "+(c.c==="zh"?"Zürich":"Genève")):"")+"&destination="+encodeURIComponent(c.n+", "+(c.q||""));
-    return '<div class="mp-row'+(open?' open':'')+'"><button class="mp-sum" data-mpopen="'+esc(x.k)+'"><span class="mp-t">'+x.tm+'</span><span class="mp-main"><span class="mp-title">'+esc(x.t)+'</span><span class="mp-sub">Cinema · '+esc(c.n)+'</span></span><span class="mp-city">'+(c.c==="zh"?"ZRH":"GVA")+'</span></button>'+
+    return '<div class="mp-row'+(open?' open':'')+'"><button class="mp-sum" data-mpopen="'+esc(x.k)+'"><span class="mp-t">'+x.tm+'</span><span class="mp-main"><span class="mp-title">'+esc(x.t)+'</span><span class="mp-sub">Cinema · '+esc(c.n)+'</span></span><span class="mp-city">'+(c.c==="zh"?"Zurich":"Geneva")+'</span></button>'+
       (open?'<div class="mp-acts"><a href="'+dir+'" target="_blank" rel="noopener">Directions</a>'+(x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">Book</a>':'')+'<button data-shfilm="'+esc(x.k)+'">Invite a friend</button><button class="mp-rm" data-mpfilmrm="'+esc(x.k)+'">Remove</button></div>':'')+'</div>'};
   document.addEventListener("click",ev=>{const r=ev.target.closest("[data-mpfilmrm]");if(!r)return;S.films=(S.films||[]).filter(x=>x.k!==r.dataset.mpfilmrm);ui.mpOpen=null;persist();render();renderMyPlans();toast("Removed from your plans")});
   /* today card on This week: films tonight */
@@ -3258,7 +3270,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     const f2=["<svg class='ic' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='3' width='14' height='14' rx='3'/><path d='M5 11h14M9 21l1.5-4M15 21l-1.5-4'/><circle cx='9' cy='14' r='.6' fill='currentColor'/><circle cx='15' cy='14' r='.6' fill='currentColor'/></svg> "+hm(t.train.min)+" from Geneva",wx].filter(Boolean).join(" · ");
     let b='<article class="hk'+(ds.length?' is-planned':'')+'" id="trip-'+t.id+'"><button class="hk-sum" data-hike="'+t.id+'" aria-expanded="'+open+'"><span class="hk-name"><span>'+esc(t.name)+'</span><small>'+(ds.length?'✓ '+ds.map(dLbl).join(", "):esc(h.area))+'</small></span><span class="hk-f">'+f1+'</span><span class="hk-f">'+f2+'</span></button>';
     if(open){const dv=isoAdd(nextSat(),7*(ui.tripWe||0))<TODAY?TODAY:isoAdd(nextSat(),7*(ui.tripWe||0));
-      b+='<div class="hk-body"><p>'+esc(t.hook)+'</p><p><b>Views:</b> '+esc(h.views)+'</p><p><b>Getting there:</b> '+esc(t.train.route)+'. '+esc(t.train.fare)+'.</p><p><b>Dogs:</b> '+esc(t.dog)+'</p><p><b>When:</b> '+esc(t.season)+'</p><p><b>Route:</b> '+h.km+' km, ↑ '+h.up+' m ↓ '+h.down+' m, highest point '+h.top+' m. About '+hm(h.min)+' of walking without breaks.</p>'+
+      b+='<div class="hk-body"><p>'+esc(t.hook)+'</p><p><b>Views:</b> '+esc(h.views)+'</p><p><b>Getting there:</b> '+esc(t.train.route)+'. '+esc(t.train.fare)+'.</p><p><b>When:</b> '+esc(t.season)+'</p><p><b>Route:</b> '+h.km+' km, ↑ '+h.up+' m ↓ '+h.down+' m, highest point '+h.top+' m. About '+hm(h.min)+' of walking without breaks.</p>'+
         '<ol class="hk-steps">'+t.day.map(x=>'<li><b>'+esc(x.t)+'</b> '+esc(x.do)+'</li>').join("")+'</ol>'+
         '<div class="hk-acts"><a class="gpx" href="'+h.gpx+'" download="'+t.id.replace(/^hike-/,"")+'.gpx">⬇ GPX for Organic Maps</a><a href="'+esc(t.train.timetable)+'" target="_blank" rel="noopener">Train times</a></div>'+
         '<div class="hk-acts"><input type="date" id="td-'+t.id+'" min="'+TODAY+'" value="'+dv+'" aria-label="Date"><button class="plan" data-tripplan="'+t.id+'">Add to My plans</button>'+(ds.length?'<button data-openplans>See plan</button>':'')+'</div>'+
@@ -3266,7 +3278,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     return b+'</article>';}
   const _rt=renderTrips;renderTrips=function(){_rt();const el=document.getElementById("trips");if(!el||ui.city==="zh")return;
     const hs=TRIPS.filter(t=>t.kind==="hike").sort((a,b)=>LV[a.hike.level]-LV[b.hike.level]||a.hike.min-b.hike.min);
-    el.insertAdjacentHTML("beforeend",'<section class="hikes" id="hikes"><h2>Hikes from Geneva</h2><p class="hk-sub">Easy to moderate · 1–4 h · dog-friendly · gentle slopes · great views · by public transport. Each has a GPX track for Organic Maps.</p>'+hs.map(hikeRow).join("")+'</section>');};
+    el.insertAdjacentHTML("beforeend",'<section class="hikes" id="hikes"><h2>Hikes from Geneva</h2><p class="hk-sub">Easy to moderate · 1–4 h · gentle slopes · great views · by public transport. Each has a GPX track for Organic Maps.</p>'+hs.map(hikeRow).join("")+'</section>');};
   document.getElementById("trips").addEventListener("click",ev=>{const h=ev.target.closest("[data-hike]");if(!h)return;ev.stopPropagation();const id=h.dataset.hike;ui.tripOpen=ui.tripOpen===id?null:id;renderTrips();if(ui.tripOpen){const a=document.getElementById("trip-"+id);if(a)a.scrollIntoView({block:"start",behavior:"smooth"})}},true);
   const _tpb=tripPlanBody;tripPlanBody=function(t,d){let x=_tpb(t,d);if(t.kind!=="hike")return x;const h=t.hike;
     return x.replace('<div class="mp-pl">','<div class="mp-pl">🥾 '+hm(h.min)+' · '+h.km+' km · ↑ '+h.up+' m · <a href="'+h.gpx+'" download>GPX</a><br>');};
@@ -3333,7 +3345,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(ctx==="we"){const [f,s,u]=weRange();out.push([f,"e"],[s,"m"],[s,"a"],[s,"e"],[u,"m"],[u,"a"])}
     else{const ev=(prof().eves||[1,2,3,4]);wkDays().forEach(d=>{if(ev.includes(dow(d)))out.push([d,"e"])})}
     return out.filter(([d,k])=>d>TODAY||(d===TODAY&&now<SL[k][1]-45)).map(([d,k])=>({key:d+"|"+k,d,k}))}
-  function slotName(s,ctx){const n=DAYNAMES[dow(s.d)].slice(0,3);return ctx==="wk"?n+" "+s.d.slice(8).replace(/^0/,""):(s.d===TODAY?"Today ":n+" ")+SL[s.k][2]}
+  function slotName(s,ctx){const n=DAYNAMES[dow(s.d)].slice(0,3);return ctx==="wk"?n+" "+s.d.slice(8).replace(/^0/,""):s.d===TODAY&&s.k==="e"?"Tonight":(s.d===TODAY?"Today ":n+" ")+SL[s.k][2]}
   function wx(d,k){const w=((ui.city==="zh"||(ui.city==="both"&&S.home==="zh"))?WX_ZH:WX)[d];if(!w)return null;return {t:w[0],r:k==="e"?(w[2]!=null?w[2]:w[1]):w[1]}}
   const DN={mon:1,tue:2,wed:3,thu:4,fri:5,sat:6,sun:0,lun:1,mar:2,mer:3,jeu:4,ven:5,sam:6,dim:0,di:2,mi:3,do:4,fr:5,sa:6,so:0};
   /* which weekdays a multi-day listing runs on: "Fri & Sat nights", "Tue–Sun", "Thu–Sun 11:00–18:00" */
@@ -3361,6 +3373,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     let v=0;try{v=evScore(e)*.6}catch(x){}txt(e);const tg=tags(e);const m=moods.filter(x=>tg.has(x)).length;
     {const base=(prof()[ctx]||{}).moods||[];if(moods.some(x=>tg.has(x)&&!base.includes(x)))v+=5}
     if(moods.length)v+=m?6+2*(m-1):-5;
+    if(prof().budget==="low"){const pr=String(e.price||""),n=(pr.match(/\d{1,4}/g)||[]).map(Number);if(e.free||/free|gratuit|kostenlos|gratis|donation|chapeau|prix libre/i.test(pr))v+=3;else if(n.length&&Math.max(...n)<=20)v+=1.5;else if(n.length&&Math.min(...n)>40)v-=2}
     if(who==="solo"&&tg.has("meet"))v+=3;if(who==="partner"&&tg.has("meet")&&!tg.has("concerts")&&!tg.has("festivals")&&!tg.has("games"))v-=4;if(who!=="solo"&&/singles|tables for singles/i.test(e.title))v-=6;
     if(!e.film&&String(e.desc||"").length<40)v-=3;if(/[\u{1F300}-\u{1FAFF}]/u.test(e.title)||(e.title.match(/\b[A-Z]{4,}\b/g)||[]).length>=2)v-=1;
     /* 39 · a film or a ticketed show is a deliberate choice, so it only floats up when asked for.
@@ -3466,7 +3479,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(e.film)return [e._genre||"Film",(e.when.split(" · ")[1]||""),String(e.place||"").split(",")[0],
       e._lang==="en"?"English":"EN subs",e._mins?hm(e._mins):"",e._imdb?"IMDb "+e._imdb.toFixed(1):""].filter(Boolean).join(" · ");
     const t=(e.when||"").replace(/^[A-Z][a-z]{2} \d{1,2} · /,"");const pl=String(e.place||"").split(",")[0];let k="";try{k=gloss(e).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/ · free| · 🌧 outdoors/g,"")}catch(x){}
-    return [k,t,pl,e.free?"free":(e.price&&!/^\s*$/.test(e.price)&&e.price.length<18?e.price:"")].filter(Boolean).join(" · ")+((e.cat||[]).includes("chien")?" · 🐕":"")}
+    return [k,t,pl,e.free?"free":(e.price&&!/^\s*$/.test(e.price)&&e.price.length<18?e.price:"")].filter(Boolean).join(" · ")+((e.cat||[]).includes("chien")&&hasDog()?" · 🐕":"")}
   function card(r,ctx){const s=r.s,w=wx(s.d,s.k);const wtx=r._short?"":w?(w.r>=50?"🌧 ":w.r>=25?"⛅ ":"☀️ ")+w.t+"° · 💧"+w.r+"%":"";
     const head='<div class="pl-sl"><b>'+(r._short?SL[s.k][2]:slotName(s,ctx))+'</b><span>'+wtx+'</span></div>';
     if(r.skip)return '<div class="pl-slot pl-skip" data-slot="'+s.key+'">'+head+'<div class="pl-m">Skipped · <button class="pl-lnk" data-plunskip="'+s.key+'">Plan something</button></div></div>';
@@ -3601,7 +3614,19 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(t.closest("[data-plopenplans]")){openPlans(true);return}
     if(b=t.closest("[data-plcal]")){ics(ctx,b.dataset.plcal);return}
   });
-  window.OA={MOODS,NEVER,WHO,DEF,prof,never,clearCur,LIKE2MOOD,tags};
+  /* Batch 12 · 19: events whose words matter (talks, shows, tours, meetups, workshops) only in the languages chosen in setup.
+     Music, markets, exhibitions, outdoors and parties are shown whatever the language. Language exchanges count as English. */
+  const LXRX=/language exchange|tandem|langues?\b|sprach|mundo ?lingo|polyglot|lingo/i;
+  function langOf(e){if(e._lg)return e._lg;const t=((e.titleOrig||e.title)+" ").replace(/Gen[èe]ve|Z[üu]rich|Genf|Carouge|Lausanne/gi,"");
+    if(LXRX.test(t))return e._lg="en";
+    const de=/[äöüß]|\b(und|der|die|das|mit|für|im|zum|vom|abend|führung|kurs|lesung|vortrag)\b/i.test(t),
+          fr=/[éèêàçùûœ]|\b(le|la|les|des|du|et|avec|pour|au|aux|une?|soirée|atelier|visite|conférence|rencontre)\b/i.test(t),
+          tr=e.titleEn&&e.titleEn!==e.title;
+    return e._lg=de&&!fr?"de":fr&&!de?"fr":de&&fr?(cityOf(e)==="zh"?"de":"fr"):tr?(cityOf(e)==="zh"?"de":"fr"):"en"}
+  function wordy(e){const tg=tags(e);txt(e);if(tg.has("concerts")||tg.has("party")||tg.has("festivals")||tg.has("markets")||tg.has("exhibitions")||tg.has("outdoors")||/ballet|opera|dance|danse|circus|cirque|concert|jam|drawing|life model/i.test(e._pk||""))return false;return tg.has("theatre")||tg.has("comedy")||tg.has("meet")||tg.has("games")||tg.has("creative")||/talk|lecture|conference|tour|reading|workshop|course|class|vortrag|führung|conférence|visite/i.test((e._pk||"")+" "+e.title)}
+  function langBlocked(e){const L=prof().langs;if(!L||!L.length||L.length>=3||e.film)return false;if(!wordy(e))return false;return !L.includes(langOf(e))}
+  const _never0=never;never=function(e){return _never0(e)||langBlocked(e)};
+  window.OA={MOODS,NEVER,WHO,DEF,prof,never,clearCur,LIKE2MOOD,tags,langOf};
   setTimeout(()=>{try{buildAutoPicks();renderPicks()}catch(x){}},0);
   /* --- tabs: Plan · Explore (This week / Next week / Culture) · Trips & hikes · My plans --- */
   const nav=document.querySelector("nav.tabs");
@@ -3930,7 +3955,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     const t=tg(e);const m=M.filter(x=>t.has(x)).length;let v=m?6+2*(m-1):(M.length?-3:0);
     if((e.cat||[]).some(c=>L.includes(c)))v+=2;
     if(isCur(e))v+=3;if(isNight(e)&&!M.includes("party"))v-=4;
-    if(!isLocal(e)||e.fr)v-=2;if(e.free)v+=.5;if(String(e.desc||"").length<40)v-=1;
+    if(!isLocal(e)||e.fr)v-=2;if(e.free)v+=(S.prof&&S.prof.budget==="low")?2:.5;if(String(e.desc||"").length<40)v-=1;
     return v}
   let last={cells:0,cut:0,list:[]};const openCut=new Set();let cutByCell=new Map();
   const matches=(e,M)=>{const t=tg(e);return M.some(m=>t.has(m))};
@@ -3997,6 +4022,31 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     setTimeout(go,350)}
 })();
 </script>
+<script>
+/* ===== Batch 12 · 71: no dog talk unless setup says "I have a dog" =====
+   Trip, hike and event texts were written with a dog owner in mind. For everyone else, sentences about dogs
+   (rules, leads, Day Pass Dogs, "dogs welcome") are left out when the page draws; the originals are kept and
+   come back as soon as someone ticks "I have a dog". Titles and links are never touched. */
+(function(){
+  const DOGRX=/\b(dogs?|doggy|pupp(y|ies)|pets?|leash(ed)?|on a lead|pet passport|Dog Day Pass|Day Pass Dogs|muzzle|kennels?|BringFido|short legs)\b/i;
+  const strip=t=>{if(typeof t!=="string"||/^https?:/.test(t)||!DOGRX.test(t))return t;
+    const k=t.split(/(?<=[.!?;])\s+/).filter(x=>!DOGRX.test(x));let r=k.join(" ").trim();
+    if(!r){r=t.replace(/\s*\+\s*dogs?\b/gi,"").replace(/\s*\([^)]*\b(dogs?|leash\w*)\b[^)]*\)/gi,"").replace(/\b(with (your|a) dog|dog[- ]friendly|dog[- ]welcom\w*|dogs? (are )?welcome[^,.;]*)[,;]?\s*/gi,"").replace(/^\s*dog\s+/i,"").trim();
+      r=r&&!DOGRX.test(r)?r[0].toUpperCase()+r.slice(1):""}
+    return r};
+  const ORIG=new WeakMap();
+  function walk(o,on){if(!o||typeof o!=="object")return;if(!ORIG.has(o))ORIG.set(o,{});const m=ORIG.get(o);
+    for(const k of Object.keys(o)){if(k==="id"||k==="url"||k==="dog"||k==="dogs")continue;const v=o[k];
+      if(typeof v==="string"){if(!(k in m))m[k]=v;o[k]=on?strip(m[k]):m[k]}else if(v&&typeof v==="object")walk(v,on)}}
+  let last=null;
+  window.OA_dogText=function(){const on=!hasDog();if(on===last)return;last=on;
+    try{walk(TRIPS,on)}catch(e){}try{walk(HIKES,on)}catch(e){}try{walk(COST,on)}catch(e){}
+    try{ALL_EVENTS.forEach(e=>{if(!e||typeof e.desc!=="string")return;if(!ORIG.has(e))ORIG.set(e,{desc:e.desc});e.desc=on?strip(ORIG.get(e).desc):ORIG.get(e).desc})}catch(e){}};
+  const _r=render;render=function(){try{OA_dogText()}catch(e){}return _r.apply(this,arguments)};
+  try{render()}catch(e){}
+})();
+</script>
+
 
 
 
