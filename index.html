@@ -481,6 +481,11 @@ body.city-both .pick .pcity{display:inline}
 #onb .box{background:var(--card,#fff);color:inherit;border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 #onb h2{margin:0 0 6px;font-size:20px}#onb p{margin:0 0 12px;opacity:.75}
 #onb .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#onb .opts.g2,#onb .opts.g3,#onb .opts.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#onb .opts.g3{grid-template-columns:repeat(3,minmax(0,1fr))}#onb .opts.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#onb .opts.g2 button,#onb .opts.g3 button,#onb .opts.g4 button{min-height:44px;padding:8px 10px;border-radius:12px;line-height:1.25;text-align:center}
+#onb .opts.g2>button:last-child:nth-child(odd){grid-column:1/-1}
+#onb .onb-g{margin:12px 0 8px;font-size:13px;font-weight:700;opacity:.85}
 #onb .opts button{border:1px solid var(--line,#ccc);background:transparent;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;color:inherit}
 #onb .opts button[aria-pressed="true"]{background:#DA291C;border-color:#DA291C;color:#fff}
 #onb .go{width:100%;padding:12px;border:0;border-radius:10px;background:#DA291C;color:#fff;font:inherit;font-weight:600;cursor:pointer}
@@ -2804,7 +2809,7 @@ render();
 
 /* ---------- first-open setup: home city + interests (any user) ---------- */
 /* Batch 11 · a one-time preferences check for every user (new and existing). Bump PREFS_V to ask again. */
-const PREFS_V=2;
+const PREFS_V=3;
 function prefsDue(){if((S.prefsV||0)>=PREFS_V)return false;try{if(+(localStorage.getItem("oa-prefs-v")||0)>=PREFS_V)return false}catch(e){}return true}
 function markPrefs(){S.prefsV=Math.max(S.prefsV||0,PREFS_V);try{localStorage.setItem("oa-prefs-v",String(PREFS_V))}catch(e){}}
 function openSetup(){if(document.getElementById("onb"))return;
@@ -2813,23 +2818,23 @@ function openSetup(){if(document.getElementById("onb"))return;
   let home=S.home||null,wkWho=P0.legacy&&!must?null:P0.wk.who,weWho=P0.legacy&&!must?null:P0.we.who;
   const M=new Set(P0.legacy&&first?[]:[...new Set([].concat(P0.we.moods||[],P0.wk.moods||[]))]);let dating=wantsDating();
   /* Batch 12 · 19 languages, 22 budget, 71 dog */
-  const LG=new Set((P0.langs&&P0.langs.length?P0.langs:["en","fr","de"]));let budget=P0.budget||"any",dogOwn=!!P0.dogOwner;
+  const LG=new Set((P0.langs&&P0.langs.length?P0.langs:["en","fr","de"]));let budget={low:"b50"}[P0.budget]||P0.budget||"any",dogOwn=!!P0.dogOwner;
   const blank=first||(P0.legacy&&!must);const N=new Set(blank||P0.legacy?[]:(P0.never||[])),E=new Set(blank?[]:(P0.eves||[1,2,3,4]));let touched=false;const who0=[P0.wk.who,P0.we.who].join();
-  const MO=(O?O.MOODS:[]),NV=(O?O.NEVER:[]),WH=[["solo","Solo"],["partner","With my partner"],["friends","With friends"]];
+  const MO=(O?O.MOODS:[]),NV=(O?O.NEVER:[]),WH=[["solo","Solo"],["partner","With partner"],["friends","With friends"]];
   const d=document.createElement("div");d.id="onb";
   const keep=()=>{const g=d.querySelector("#addr-ge"),z=d.querySelector("#addr-zh");return [g?g.value:((S.addr||{}).ge||{}).q||"",z?z.value:((S.addr||{}).zh||{}).q||""]};
   const ok=()=>home&&wkWho&&weWho&&M.size&&LG.size;
   const row=(name,val)=>WH.map(([k,n])=>'<button data-who="'+name+'~'+k+'" aria-pressed="'+(val===k)+'">'+n+'</button>').join("");
-  const draw=()=>{const [ag,az]=keep();const sy=d.scrollTop;d.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="Set up Out & About">'+(first||must?'':'<button class="onb-x" data-close aria-label="Close">×</button>')+'<h2>'+(first?'Welcome to Out & About':must?'Check your preferences':'Your preferences')+'</h2>'+(must?'<p class="onb-must">'+((S.prefsV||0)>=1?'A few new questions at the end: languages, budget and dogs. Check them, then tap <b>Confirm</b>.':'The app now picks events from what you enjoy. Check these are still right, then tap <b>Confirm</b>.')+' Your saved plans stay as they are.</p>':'')+
-    '<h3>You</h3><p>Where are you based?</p><div class="opts">'+[["ge","Geneva"],["zh","Zurich"]].map(([k,n])=>'<button data-home="'+k+'" aria-pressed="'+(home===k)+'">'+n+'</button>').join("")+'</div>'+
-    '<p>On <b>weekday evenings</b> I usually go out…</p><div class="opts">'+row("wk",wkWho)+'</div>'+
-    '<p>At <b>weekends</b> I usually go out…</p><div class="opts">'+row("we",weWho)+'</div>'+
-    '<h3>What you enjoy</h3><p>Pick as many as you like</p><div class="opts">'+MO.map(([k,n])=>'<button data-mood="'+k+'" aria-pressed="'+M.has(k)+'">'+n+'</button>').join("")+'<button data-dating aria-pressed="'+dating+'">Dating & singles</button></div>'+
-    '<h3>Your week</h3><p>Tap the evenings you\'re usually free</p><div class="opts">'+[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"]].map(([k,n])=>'<button data-eve="'+k+'" aria-pressed="'+E.has(k)+'">'+n+'</button>').join("")+'</div>'+
-    '<p>Never show me (tap to hide)</p><div class="opts">'+NV.map(([k,n])=>'<button data-never="'+k+'" aria-pressed="'+N.has(k)+'">'+n+'</button>').join("")+'</div>'+
-    '<h3>A few more</h3><p>Talks, shows, tours and meetups in which languages?</p><div class="opts">'+[["en","English"],["fr","French"],["de","German"]].map(([k,n])=>'<button data-lang="'+k+'" aria-pressed="'+LG.has(k)+'">'+n+'</button>').join("")+'</div><p style="font-size:12.5px;margin:-2px 0 12px">Music, markets and exhibitions show whatever you pick. Language exchanges count as English.</p>'+
-    '<p>Budget</p><div class="opts">'+[["any","Any price"],["low","Free & cheap first"]].map(([k,n])=>'<button data-budget="'+k+'" aria-pressed="'+(budget===k)+'">'+n+'</button>').join("")+'</div>'+
-    '<p>Do you have a dog?</p><div class="opts"><button data-dogown="1" aria-pressed="'+dogOwn+'">Yes</button><button data-dogown="0" aria-pressed="'+(!dogOwn)+'">No</button></div>'+
+  const draw=()=>{const [ag,az]=keep();const sy=d.scrollTop;d.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="Set up Out & About">'+(first||must?'':'<button class="onb-x" data-close aria-label="Close">×</button>')+'<h2>'+(first?'Welcome to Out & About':must?'Check your preferences':'Your preferences')+'</h2>'+(must?'<p class="onb-must">'+((S.prefsV||0)>=1?'New: a clearer list of interests, plus languages, budget and dogs at the end. Check them, then tap <b>Confirm</b>.':'The app now picks events from what you enjoy. Check these are still right, then tap <b>Confirm</b>.')+' Your saved plans stay as they are.</p>':'')+
+    '<h3>You</h3><p>Where are you based?</p><div class="opts g2">'+[["ge","Geneva"],["zh","Zurich"]].map(([k,n])=>'<button data-home="'+k+'" aria-pressed="'+(home===k)+'">'+n+'</button>').join("")+'</div>'+
+    '<p>On <b>weekday evenings</b> I usually go out…</p><div class="opts g3">'+row("wk",wkWho)+'</div>'+
+    '<p>At <b>weekends</b> I usually go out…</p><div class="opts g3">'+row("we",weWho)+'</div>'+
+    '<h3>What you enjoy</h3><p>Pick as many as you like</p>'+((O&&O.MGROUPS)||[["",MO]]).map(([g,list],gi)=>'<p class="onb-g">'+g+'</p><div class="opts g2">'+list.map(([k,n])=>'<button data-mood="'+k+'" aria-pressed="'+M.has(k)+'">'+n+'</button>').join("")+(gi===1?'<button data-dating aria-pressed="'+dating+'">Dating & singles</button>':'')+'</div>').join("")+
+    '<h3>Never show me</h3><p>Hidden everywhere, even on quiet days</p><div class="opts g2">'+NV.map(([k,n])=>'<button data-never="'+k+'" aria-pressed="'+N.has(k)+'">'+n+'</button>').join("")+'</div>'+
+    '<h3>Your week</h3><p>Tap the evenings you\'re usually free</p><div class="opts g4">'+[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"]].map(([k,n])=>'<button data-eve="'+k+'" aria-pressed="'+E.has(k)+'">'+n+'</button>').join("")+'</div>'+
+    '<h3>A few more</h3><p>Talks, shows, tours and meetups in which languages?</p><div class="opts g3">'+[["en","English"],["fr","French"],["de","German"]].map(([k,n])=>'<button data-lang="'+k+'" aria-pressed="'+LG.has(k)+'">'+n+'</button>').join("")+'</div><p style="font-size:12.5px;margin:-2px 0 12px">Music, markets and exhibitions show whatever you pick. Language exchanges count as English.</p>'+
+    '<p>Budget per event</p><div class="opts g2">'+[["free","Free only"],["b50","Up to CHF 50"],["b100","Up to CHF 100"],["any","Any price"]].map(([k,n])=>'<button data-budget="'+k+'" aria-pressed="'+(budget===k)+'">'+n+'</button>').join("")+'</div>'+
+    '<p>Do you have a dog?</p><div class="opts g2"><button data-dogown="1" aria-pressed="'+dogOwn+'">Yes</button><button data-dogown="0" aria-pressed="'+(!dogOwn)+'">No</button></div>'+
     '<h3>Home (optional)</h3><p>Your address in each city, so travel times start from home</p><input id="addr-ge" autocomplete="off" data-city="ge" placeholder="Geneva: street and number" value="'+esc(ag)+'"><div class="addrsug" id="sug-ge"></div><div class="addrok" id="ok-ge">'+addrState("ge")+'</div><input id="addr-zh" autocomplete="off" data-city="zh" placeholder="Zurich: street and number" value="'+esc(az)+'"><div class="addrsug" id="sug-zh"></div><div class="addrok" id="ok-zh">'+addrState("zh")+'</div><p style="font-size:12.5px;margin:-2px 0 12px">Your address stays private to your account.</p>'+
     '<button class="go" '+(ok()?'':'disabled')+'>'+(first?'Show me my plan':must?'Confirm':'Save')+'</button>'+(ok()?'':'<p class="onb-need">'+(!home?'Pick your city':!wkWho||!weWho?'Tell us who you usually go out with':!M.size?'Pick at least one thing you enjoy':'Pick at least one language')+'</p>')+
     '<p style="margin:10px 0 0;font-size:13px">You can change this any time with the ⚙︎ button at the top right.</p></div>';d.scrollTop=sy};
@@ -2850,11 +2855,11 @@ function openSetup(){if(document.getElementById("onb"))return;
     if(b=t.closest("[data-budget]")){budget=b.dataset.budget;draw();return}
     if(b=t.closest("[data-dogown]")){dogOwn=b.dataset.dogown==="1";draw();return}
     if(t.closest(".go")&&ok()){const moods=[...M];
-      const keepSep=!touched&&!P0.legacy;const changed=touched||[wkWho,weWho].join()!==who0||JSON.stringify([[...LG].sort(),budget,dogOwn])!==JSON.stringify([[...(P0.langs&&P0.langs.length?P0.langs:["en","fr","de"])].sort(),P0.budget||"any",!!P0.dogOwner]);
+      const keepSep=!touched&&!P0.legacy;const changed=touched||[wkWho,weWho].join()!==who0||JSON.stringify([[...LG].sort(),budget,dogOwn])!==JSON.stringify([[...(P0.langs&&P0.langs.length?P0.langs:["en","fr","de"])].sort(),{low:"b50"}[P0.budget]||P0.budget||"any",!!P0.dogOwner]);
       /* a tapped interest is added to (or removed from) both weekday and weekend lists, instead of merging the two */
       const sep=k=>{const base=(P0[k].moods||[]).filter(x=>M.has(x));moods.forEach(x=>{if(!M0.has(x)&&!base.includes(x))base.push(x)});return base.length?base:moods.slice()};
       S.home=home;S.prof={we:{who:weWho,moods:keepSep?P0.we.moods.slice():P0.legacy?moods.slice():sep("we")},wk:{who:wkWho,moods:keepSep?P0.wk.moods.slice():P0.legacy?moods.slice():sep("wk")},never:[...N],eves:[...E].sort(),dog:dogOwn,dogOwner:dogOwn,langs:[...LG].sort(),budget};
-      const MC={meet:"rencontre",games:"rencontre",language:"rencontre",creative:"creatif",markets:"marche",festivals:"fete",party:"fete",food:"fete",concerts:"culture",theatre:"culture",comedy:"culture",film:"culture",exhibitions:"culture",outdoors:"chien",yoga:"corps"};
+      const MC={meet:"rencontre",games:"rencontre",language:"rencontre",creative:"creatif",markets:"marche",festivals:"fete",party:"fete",food:"fete",concerts:"culture",classical:"culture",theatre:"culture",comedy:"culture",networking:"rencontre",sportsplay:"corps",sportswatch:"corps",film:"culture",exhibitions:"culture",outdoors:"chien",yoga:"corps"};
       S.likes=[...new Set(moods.map(k=>MC[k]).filter(Boolean))].concat(dating?["dating"]:[]);S.dating=dating;
       const [ag,az]=keep();saveAddr(ag,az);try{localStorage.setItem("oa-home",home)}catch(e){}
       if(O&&changed)O.clearCur();EVENTS.forEach(e=>{delete e._ptg;delete e._dt;delete e._dt2});try{buildAutoPicks()}catch(x){}window.__prefsMust=false;markPrefs();d.remove();setCity(home);persist();try{applyDeleted()}catch(x){}render()}});
@@ -3289,13 +3294,19 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
    Picks one event per time slot from who you're with + today's mood chips + your profile, weather and feedback.
    State: S.prof (what you like), S.plan (kept/moved/skipped slots, per week). ===== */
 (function(){
-  const MOODS=[["markets","Markets"],["concerts","Concerts"],["festivals","Festivals"],["outdoors","Outdoors & hikes"],["creative","Creative"],["exhibitions","Exhibitions"],["theatre","Theatre & dance"],["meet","Meet people"],["games","Games"],["yoga","Yoga & dance"],["comedy","Comedy"],["film","Film"],["language","Language exchange"],["food","Food & drink"],["party","Parties"]];
+  /* Batch 13 · owner, 1 Dec: a clearer interest list, in groups (setup shows the groups; Plan chips use the same order) */
+  const MGROUPS=[["Culture",[["concerts","Concerts & live music"],["classical","Classical, ballet & opera"],["theatre","Theatre"],["comedy","Stand-up & comedy"],["film","Cinema"],["exhibitions","Exhibitions & museums"]]],
+    ["People",[["meet","Meeting people"],["networking","Networking"],["language","Language exchanges"],["games","Board games & quizzes"]]],
+    ["Going out",[["party","Nightclubs & parties"],["food","Food & drink"],["festivals","Festivals"],["markets","Markets"]]],
+    ["Active & creative",[["sportsplay","Playing sports"],["sportswatch","Watching sports"],["outdoors","Outdoors & hikes"],["yoga","Yoga, dance & wellbeing"],["creative","Arts & crafts"]]]];
+  const MOODS=[].concat(...MGROUPS.map(g=>g[1]));
   const MLBL=Object.fromEntries(MOODS);
   const NEVER=[["meetups","Meetups, mixers & language exchanges"],["clubs","Nightclubs & late parties"],["talks","Talks & lectures"],["sports","Watching sports"],["running","Running clubs & group runs"],["classical","Classical music"],["kids","Kids & family"]];
   const WHO=[["partner","With my partner"],["solo","Solo"],["friends","With friends"]];
   const DEF={we:{who:"partner",moods:["markets","concerts","festivals","outdoors"]},wk:{who:"solo",moods:["meet","games","creative"]},never:["talks","sports"],eves:[1,2,3,4],dog:true};
-  const LIKE2MOOD={rencontre:["meet"],creatif:["creative"],marche:["markets"],fete:["festivals"],culture:["concerts","exhibitions","theatre"],chien:["outdoors"],corps:["outdoors","yoga"]};
-  function prof(){if(!S.prof){const L=S.likes||[];const p=JSON.parse(JSON.stringify(DEF));p.legacy=true;
+  const LIKE2MOOD={rencontre:["meet"],creatif:["creative"],marche:["markets"],fete:["festivals"],culture:["concerts","exhibitions","theatre","classical"],chien:["outdoors"],corps:["outdoors","yoga"]};
+  function prof(){if(S.prof&&!S.prof.m13){const f=x=>{if(x&&x.moods&&x.moods.includes("theatre")&&!x.moods.includes("classical"))x.moods.push("classical")};f(S.prof.we);f(S.prof.wk);S.prof.m13=1}
+    if(!S.prof){const L=S.likes||[];const p=JSON.parse(JSON.stringify(DEF));p.legacy=true;
       const x=[...new Set([].concat(...L.map(k=>LIKE2MOOD[k]||[])))];if(x.length){p.wk.moods=x.slice();p.we.moods=x.slice()}
       return p}return S.prof}
   /* --- what an event is (mood tags) --- */
@@ -3305,7 +3316,11 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     outdoors:/hike|hiking|walk|randonn|balade|promenade|nature|forest|for[êe]t|garden|jardin|park\b|lake|lac\b|outdoor|dog|chien|picnic/i,
     creative:/workshop|atelier|ceramic|c[ée]ramique|pottery|poterie|drawing|dessin|draw\b|painting|peinture|sketch|craft|print|knit|sewing|collage|creative|cr[ée]atif|life drawing|calligraph/i,
     exhibitions:/exhibition|exposition|expo\b|museum|mus[ée]e|gallery|galerie|vernissage|ausstellung/i,
-    theatre:/th[ée][aâ]tre|theater|schauspiel|\bballet|op[ée]ra\b|spectacle|com[ée]die musicale|\bmusical\b|chor[ée]graph|danse contemporaine|contemporary dance|dance performance|r[ée]p[ée]tition publique|\bADC\b|marionnett|puppet/i,
+    theatre:/th[ée][aâ]tre(?! du l[ée]man)|theater|schauspiel|spectacle|com[ée]die musicale|\bmusical\b|\bplay by\b|pi[èe]ce de|mise en sc[èe]ne|marionnett|puppet|danse contemporaine|contemporary dance|dance performance|\bADC\b/i,
+    classical:/classical|classique|klassik|orchestr|symphon|philharm|recital|r[ée]cital|\bopera\b|op[ée]ra\b|\bballet|quartet|quatuor|baroque|chamber music|musique de chambre|kammermusik|requiem|oratorio|concerto|sonata|sonate|lieder|choir|ch[oœ]ur|chorale|r[ée]p[ée]tition publique|concours de gen|^classical|^opera|^ballet/i,
+    networking:/networking|afterwork|after-work|professional|career|business|entrepreneur|start-?up|founders?|pitch night|women in |tech (meetup|talk)|\bIT\b meetup|recruit|job fair|chamber of commerce|toastmasters/i,
+    sportsplay:/padel|tennis|volleyball|beach volley|badminton|ping.?pong|table tennis|bouldering|climbing|escalade|kletter|frisbee|ultimate|5.?a.?side|futsal|pick.?up (football|soccer|basketball)|basketball (game|session)|cycling|bike ride|swim|natation|\bski\b|skiing|skating|patinage|run club|running group|aviron|rowing|kayak|paddle/i,
+    sportswatch:/watch party|public viewing|screening of the (match|game|final)|\bvs\.? |\bv\.? (?=[A-Z])|match day|matchday|super league|national league|ligue \d|champions league|world cup|euro 20|six nations|grand prix|\bservette\b|\bGen[eè]ve.?Servette\b|\bZSC\b|\bFCZ\b|grasshopper|\bhockey game|\bmatch de hockey/i,
     meet:/meetup|meet new|make friends|social|mixer|afterwork|networking|newcomers|expat|community|rencontre|apéro|quiz/i,
     games:/board ?game|jeux|jeu de|game night|games night|quiz|loup.garou|clocktower|trivia|spieleabend|ludoth/i,
     yoga:/yoga|dance|danse|tango|salsa|bachata|swing|acro|pilates|meditation|m[ée]ditation|forr[óo]|kizomba|ecstatic/i,
@@ -3318,7 +3333,11 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     talks:/\b(?:a talk|talk by|talks? (?:on|about|with)|lecture by|public lecture|lecture on|panel discussion|webinar|vortrag|round ?table)\b/i,clubs:/club night|\btechno\b|clubbing|\brave\b|after.?party/i,running:/running(?! of )|\b(?:run|runs|runners?|run club|group run|social run|laufgruppe|lauftreff|jogging|joggen|course [àa] pied|\d+ ?k ?run|parkrun|hash house harriers|tempo run|long run)\b|\bhash\b/i,classical:/orchestr|symphon|recital|philharm|quartet|sonata|opera\b|op[ée]ra/i};
   function txt(e){if(e._ptx==null){let k="";try{k=gloss(e).replace(/<[^>]+>/g,"")}catch(x){}e._ptx=(e.title+" "+(e.titleOrig||"")+" "+(e.titleEn||"")+" "+k+" "+String(e.desc||"").slice(0,220)).toLowerCase();e._pk=k.split(" · ")[0]}return e._ptx}
   function tags(e){if(e._ptg)return e._ptg;if(e.hike)return e._ptg=new Set(["outdoors"]);const t=txt(e),c=e.cat||[],s=new Set();
-    for(const k in RX)if(RX[k].test(t))s.add(k);
+    /* the newer, narrower interests read only the title and the event type, never the blurb or the venue:
+       a festival blurb mentioning a lake "paddle" is not a sport, and a musical at the Grand Théâtre is not opera */
+    const tt=(e.title+" "+(e.titleOrig||"")+" "+(e.titleEn||"")+" "+(e._pk||"")).toLowerCase();const NARROW={classical:1,networking:1,sportsplay:1,sportswatch:1,theatre:1};
+    for(const k in RX)if(RX[k].test(NARROW[k]?tt:t))s.add(k);
+    if(s.has("sportswatch")&&(s.has("comedy")||s.has("theatre")))s.delete("sportswatch");if(s.has("theatre")&&s.has("classical")&&/recital|r[ée]cital|concert|symphon|orchestr|ballet|op[ée]ra/i.test(tt))s.delete("theatre");
     if(c.includes("marche"))s.add("markets");if(c.includes("creatif"))s.add("creative");if(c.includes("chien"))s.add("outdoors");if(c.includes("rencontre")||e.src==="Meetup")s.add("meet");
     if(/^Concert|Jazz|Live music/.test(e._pk))s.add("concerts");if(/Exhibition/.test(e._pk))s.add("exhibitions");if(/Festival/.test(e._pk))s.add("festivals");if(/Film/.test(e._pk))s.add("film");
     return e._ptg=s}
@@ -3373,7 +3392,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     let v=0;try{v=evScore(e)*.6}catch(x){}txt(e);const tg=tags(e);const m=moods.filter(x=>tg.has(x)).length;
     {const base=(prof()[ctx]||{}).moods||[];if(moods.some(x=>tg.has(x)&&!base.includes(x)))v+=5}
     if(moods.length)v+=m?6+2*(m-1):-5;
-    if(prof().budget==="low"){const pr=String(e.price||""),n=(pr.match(/\d{1,4}/g)||[]).map(Number);if(e.free||/free|gratuit|kostenlos|gratis|donation|chapeau|prix libre/i.test(pr))v+=3;else if(n.length&&Math.max(...n)<=20)v+=1.5;else if(n.length&&Math.min(...n)>40)v-=2}
+    if(prof().budget==="low"||prof().budget==="free"||prof().budget==="b50"){const pr=String(e.price||""),n=(pr.match(/\d{1,4}/g)||[]).map(Number);if(e.free||/free|gratuit|kostenlos|gratis|donation|chapeau|prix libre/i.test(pr))v+=3;else if(n.length&&Math.max(...n)<=20)v+=1.5;else if(n.length&&Math.min(...n)>40)v-=2}
     if(who==="solo"&&tg.has("meet"))v+=3;if(who==="partner"&&tg.has("meet")&&!tg.has("concerts")&&!tg.has("festivals")&&!tg.has("games"))v-=4;if(who!=="solo"&&/singles|tables for singles/i.test(e.title))v-=6;
     if(!e.film&&String(e.desc||"").length<40)v-=3;if(/[\u{1F300}-\u{1FAFF}]/u.test(e.title)||(e.title.match(/\b[A-Z]{4,}\b/g)||[]).length>=2)v-=1;
     /* 39 · a film or a ticketed show is a deliberate choice, so it only floats up when asked for.
@@ -3625,8 +3644,13 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     return e._lg=de&&!fr?"de":fr&&!de?"fr":de&&fr?(cityOf(e)==="zh"?"de":"fr"):tr?(cityOf(e)==="zh"?"de":"fr"):"en"}
   function wordy(e){const tg=tags(e);txt(e);if(tg.has("concerts")||tg.has("party")||tg.has("festivals")||tg.has("markets")||tg.has("exhibitions")||tg.has("outdoors")||/ballet|opera|dance|danse|circus|cirque|concert|jam|drawing|life model/i.test(e._pk||""))return false;return tg.has("theatre")||tg.has("comedy")||tg.has("meet")||tg.has("games")||tg.has("creative")||/talk|lecture|conference|tour|reading|workshop|course|class|vortrag|führung|conférence|visite/i.test((e._pk||"")+" "+e.title)}
   function langBlocked(e){const L=prof().langs;if(!L||!L.length||L.length>=3||e.film)return false;if(!wordy(e))return false;return !L.includes(langOf(e))}
-  const _never0=never;never=function(e){return _never0(e)||langBlocked(e)};
-  window.OA={MOODS,NEVER,WHO,DEF,prof,never,clearCur,LIKE2MOOD,tags,langOf};
+  /* Batch 13 · budget per event: hide what clearly costs more than the person's limit (unknown prices stay) */
+  function priceMin(e){const pr=String(e.price||"");if(e.free||/^\s*(free|gratuit|kostenlos|gratis|entr[ée]e libre|eintritt frei)/i.test(pr))return 0;
+    const n=(pr.replace(/\d+[.,]\d+/g,m=>String(Math.round(parseFloat(m.replace(",",".")))) ).match(/\d{1,4}/g)||[]).map(Number).filter(x=>x<2000);return n.length?Math.min(...n):null}
+  function budgetBlocked(e){const b=({low:"b50"})[prof().budget]||prof().budget;if(!b||b==="any"||goingSet.has(e.id))return false;const m=priceMin(e);if(m==null)return false;
+    return b==="free"?m>0:b==="b50"?m>50:b==="b100"?m>100:false}
+  const _never0=never;never=function(e){return _never0(e)||langBlocked(e)||budgetBlocked(e)};
+  window.OA={MOODS,MGROUPS,NEVER,WHO,DEF,prof,never,clearCur,LIKE2MOOD,tags,langOf};
   setTimeout(()=>{try{buildAutoPicks();renderPicks()}catch(x){}},0);
   /* --- tabs: Plan · Explore (This week / Next week / Culture) · Trips & hikes · My plans --- */
   const nav=document.querySelector("nav.tabs");
@@ -3955,7 +3979,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     const t=tg(e);const m=M.filter(x=>t.has(x)).length;let v=m?6+2*(m-1):(M.length?-3:0);
     if((e.cat||[]).some(c=>L.includes(c)))v+=2;
     if(isCur(e))v+=3;if(isNight(e)&&!M.includes("party"))v-=4;
-    if(!isLocal(e)||e.fr)v-=2;if(e.free)v+=(S.prof&&S.prof.budget==="low")?2:.5;if(String(e.desc||"").length<40)v-=1;
+    if(!isLocal(e)||e.fr)v-=2;if(e.free)v+=(S.prof&&/^(low|free|b50)$/.test(S.prof.budget||""))?2:.5;if(String(e.desc||"").length<40)v-=1;
     return v}
   let last={cells:0,cut:0,list:[]};const openCut=new Set();let cutByCell=new Map();
   const matches=(e,M)=>{const t=tg(e);return M.some(m=>t.has(m))};
