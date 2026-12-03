@@ -1,115 +1,115 @@
 {
- "week": "2026-11-23",
+ "week": "2026-11-30",
  "notes": {
   "ge": {
    "wd1": "Language exchanges, English comedy at Caustic and Flanagans' Expat Comedy Night, the Festival Les Créatives and a clay-and-face-yoga workshop on Thursday; rain likely Wednesday and Thursday.",
-   "we1": "Social Roulette on Friday, Fast Friends, the Pâquis craft Christmas market and the Plainpalais flea market on Saturday, the Marché des ressources all weekend and Noël au Quai by the lake.",
-   "wd2": "A sustainable-fashion evening on Tuesday, the Halle de l'Île language exchange and Pub Philosophy on Wednesday, then a free community choir and Expat Comedy Night on Thursday.",
-   "we2": "Carouge's Christmas market, the Plainpalais flea market, a make-your-own Escalade marmite workshop and Geneva's Christmas market day in the Old Town, with the Fête de l'Escalade the weekend after."
+   "we1": "Social Roulette on Friday, the English Philosophy Café, Carouge's Christmas market and the Plainpalais flea market on Saturday, and the L'Usine artisans' market on Sunday.",
+   "wd2": "Free English comedy on Tuesday, the Halles de l'Île language exchange and La Nativa's makers' market on Wednesday, and the free community choir on Thursday.",
+   "we2": "The Fête de l'Escalade fills the Old Town all weekend, plus Drink and Draw on Saturday and the Afro-Caribbean, Gavotte and Mürket Christmas markets."
   },
   "zh": {
    "wd1": "A Sofar x Social Circle Christmas concert and Stranger Games on Wednesday, then watercolour, Drawing Animals and a pottery workshop on Thursday; rain likely Wednesday and Thursday.",
-   "we1": "English stand-up and Circus Monti on Friday, the Kanzlei flea market and a collage circle on Saturday, and the Hardgutbrache winter market plus the Underwater Festival's last day on Sunday.",
-   "wd2": "Christmas-card watercolours and free comedy at the Weihnachtsallee on Tuesday, English stand-up and a Christmas pottery workshop on Wednesday, and Lucerne's Christmas market opens Thursday.",
-   "we2": "Dynamo's DIY Christmas market, Sip N' Paint baubles at Kanzlei, the Kanzlei flea market, urban sketching and the SunJam Christmas market on Sunday."
+   "we1": "Bear Pit English comedy and Küssnacht's Klausjagen on Friday, the Kanzlei flea market and Dynamo's DIY Christmas market on Saturday, and the SunJam market on Sunday.",
+   "wd2": "Christmas-card watercolours and free comedy at the Weihnachtsallee on Tuesday, a mulled-wine mug pottery night on Wednesday, and Heiliger Bimbam opens Thursday.",
+   "we2": "The Heiliger Bimbam design market at Halle 550, collage and charcoal workshops on Saturday and a Christmas markets crawl on Saturday evening."
   }
  },
  "picks": [
   {
    "block": "we1",
-   "id": "a-ge-social-roulette-gene-ve-chf-5-11-27",
+   "id": "a-ge-social-roulette-gene-ve-chf-5-12-04",
    "k": "Friday evening",
-   "why": "Easy, cheap way to meet new people over a drink — just CHF 5."
+   "why": "A cheap, relaxed CHF 5 mixer at CornerPub — come alone and leave with new names."
   },
   {
    "block": "we1",
-   "id": "a-ge-meet-new-people-make-friends-ages-25-45--11-28",
-   "k": "Saturday evening",
-   "why": "Friendly hosted mixer for 25–45s at Spoon Food Hall — come alone, leave with names."
+   "id": "a-ge-the-philosophy-cafe-in-english-12-05",
+   "k": "Saturday morning",
+   "why": "Friendly philosophy chat in English at Rousseau's birthplace — easy way to meet curious people."
   },
   {
    "block": "we1",
-   "id": "a-ge-marche-de-noe-l-artisanal-et-associatif--11-28",
-   "k": "Saturday",
-   "why": "Neighbourhood craft Christmas market in the Pâquis — handmade gifts and local stalls, all indoors."
+   "id": "c-ge-carouge-noel-12-04",
+   "k": "All weekend",
+   "why": "Carouge's charming three-day Christmas market: local makers, crafts and mulled wine."
   },
   {
    "block": "we1",
-   "id": "a-ge-marche-des-ressources-11-29",
-   "k": "Sunday",
-   "why": "Upcycled finds and creative materials at the old Charmilles post office — great for makers."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-mode-durable-de-la-fibre-a-la-seconde-vi-12-01",
-   "k": "Tuesday evening",
-   "why": "Meet Geneva's repair, upcycling and second-hand crowd at a sustainable-fashion evening."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-language-exchange-geneva-12-02",
-   "k": "Wednesday evening",
-   "why": "Weekly language exchange at the Halle de l'Île — the easiest place to start a conversation."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-community-choir-free-12-03",
-   "k": "Thursday evening",
-   "why": "Free choir, no experience needed, mostly English-speaking — singing is a great icebreaker."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-expat-comedy-night-in-geneva-12-03",
-   "k": "Thursday evening",
-   "why": "English stand-up at Flanagans with pub food — a fun after-work night out."
+   "id": "a-ge-marche-des-zartisanexs-zoo-douze-12-06",
+   "k": "Sunday afternoon",
+   "why": "Free indoor Christmas market of local artisans at L'Usine — good for handmade gifts."
   },
   {
    "block": "we1",
-   "id": "a-zh-soft-sorry-stand-up-comedy-in-english-11-27",
+   "id": "a-zh-bear-pit-comedy-last-stand-up-showcase-o-12-04",
    "k": "Friday evening",
-   "why": "Gentle, funny English stand-up in a brewery in Oerlikon."
+   "why": "Free English stand-up showcase at Les Amis — the last Bear Pit of 2026."
   },
   {
    "block": "we1",
-   "id": "c-zh-flohmarkt-kanzlei-11-28",
-   "k": "Saturday",
-   "why": "Zurich's classic Saturday flea market — vintage, records and curiosities; dogs welcome."
+   "id": "c-zh-flohmarkt-kanzlei-12-05",
+   "k": "Saturday morning",
+   "why": "Zurich's big Saturday flea market for vintage clothes, records and curiosities."
   },
   {
    "block": "we1",
-   "id": "a-zh-collage-circle-handcraft-sustainable-pos-11-28",
-   "k": "Saturday afternoon",
-   "why": "Make collage postcards from recycled paper and meet people while you craft."
+   "id": "a-zh-diy-weihnachtsmarkt-schaustelle-5-6-12-2-12-05",
+   "k": "Saturday or Sunday",
+   "why": "Dynamo's alternative DIY Christmas market with local artists and makers — free."
   },
   {
    "block": "we1",
-   "id": "a-zh-wintermarket-hardgutbrache-11-29",
-   "k": "Sunday",
-   "why": "Small winter market in Zurich West with local stalls and warm drinks."
+   "id": "a-zh-sunjam-christmas-jam-market-12-06",
+   "k": "Sunday afternoon",
+   "why": "Free indoor Christmas market and music jam under the Viadukt arches."
   },
   {
    "block": "wd2",
-   "id": "a-zh-christmas-card-watercolor-workshop-12-01",
+   "id": "a-ge-tuesday-but-funny-english-comedy-12-08",
    "k": "Tuesday evening",
-   "why": "Paint your own Christmas cards in watercolour — relaxed and beginner-friendly."
+   "why": "Free English stand-up where comics test new material — a fun weeknight out."
   },
   {
    "block": "wd2",
-   "id": "a-zh-english-stand-up-comedy-night-12-02",
+   "id": "a-ge-marche-de-noe-l-de-la-nativa-des-cadeaux-12-09",
    "k": "Wednesday evening",
-   "why": "An English stand-up night at the Swiss Casino's ROOM21."
+   "why": "Evening Christmas market of Geneva makers at La Nativa, with mulled wine."
   },
   {
    "block": "wd2",
-   "id": "a-zh-build-your-own-christmas-special-pottery-12-02",
+   "id": "a-ge-language-exchange-geneva-12-09",
    "k": "Wednesday evening",
-   "why": "Hand-build a Christmas piece in clay at a cosy pottery studio."
+   "why": "Free language exchange at the Halles de l'Île — the easiest place to meet people midweek."
   },
   {
    "block": "wd2",
-   "id": "c-zh-luzern-weihnachtsmarkt-12-03",
+   "id": "a-ge-community-choir-free-12-10",
    "k": "Thursday evening",
-   "why": "Lucerne's Christmas market opens — an easy after-work trip by train."
+   "why": "Free, friendly community choir in English — no experience needed."
+  },
+  {
+   "block": "wd2",
+   "id": "a-zh-christmas-card-watercolor-workshop-12-08",
+   "k": "Tuesday evening",
+   "why": "Paint your own Christmas cards in watercolour with a sociable group."
+  },
+  {
+   "block": "wd2",
+   "id": "a-zh-comedy-at-weihnachstallee-free-entry-8th-12-08",
+   "k": "Tuesday evening",
+   "why": "Free English stand-up right at the Weihnachtsallee Christmas market."
+  },
+  {
+   "block": "wd2",
+   "id": "a-zh-build-your-mug-glu-hwein-winter-special--12-09",
+   "k": "Wednesday evening",
+   "why": "Hands-on pottery evening: make your own mulled-wine mug on the wheel."
+  },
+  {
+   "block": "wd2",
+   "id": "c-zh-heiliger-bimbam-12-10",
+   "k": "Thursday evening",
+   "why": "Opening night of Heiliger Bimbam, a big indoor design and craft Christmas market."
   }
  ],
  "edits": {
@@ -241,86 +241,215 @@
   },
   "a-zh-bonez-mc-raf-camora-12-12": {
    "desc": "German-Austrian rap duo Bonez MC & RAF Camora play the Hallenstadion."
+  },
+  "a-ge-social-roulette-gene-ve-chf-5-12-04": {
+   "desc": "A casual social mixer at CornerPub: chat, make friends and practise languages, with optional games. CHF 5 on the door."
+  },
+  "a-ge-the-philosophy-cafe-in-english-12-05": {
+   "desc": "A friendly philosophy discussion in English at the House of Rousseau: the group picks a big question and talks it through over coffee."
+  },
+  "a-ge-marche-des-zartisanexs-zoo-douze-12-06": {
+   "desc": "An indoor Christmas market of local artisans at L'Usine (Le Zoo and Le Douze), 14:00–20:00, free entry."
+  },
+  "a-zh-bear-pit-comedy-last-stand-up-showcase-o-12-04": {
+   "desc": "The last Bear Pit Comedy showcase of 2026: English stand-up from comedians across Switzerland at Les Amis. Free entry."
+  },
+  "a-zh-diy-weihnachtsmarkt-schaustelle-5-6-12-2-12-05": {
+   "desc": "Dynamo youth culture centre turns into an alternative Christmas market, with local artists and makers selling handmade work. Free."
+  },
+  "a-zh-sunjam-christmas-jam-market-12-06": {
+   "desc": "SunJam's annual Christmas gathering at Impact Hub Viadukt: a small makers' market plus an open music jam, 16:00–21:00."
+  },
+  "a-ge-tuesday-but-funny-english-comedy-12-08": {
+   "desc": "English stand-up where professional comedians try out new jokes and newcomers take the mic. Free entry."
+  },
+  "a-ge-language-exchange-geneva-12-09": {
+   "desc": "A weekly language exchange at the Halles de l'Île: swap languages over a drink and meet locals and expats. Free."
+  },
+  "a-ge-marche-de-noe-l-de-la-nativa-des-cadeaux-12-09": {
+   "desc": "An evening Christmas market at La Nativa with Geneva-based creators, mulled wine and gifts made locally."
+  },
+  "a-ge-community-choir-free-12-10": {
+   "desc": "A free community choir open to everyone, no experience needed; songs from all over the world, at Holy Trinity Church."
+  },
+  "a-zh-christmas-card-watercolor-workshop-12-08": {
+   "desc": "A Social Circle workshop painting your own Christmas cards in watercolour; beginners welcome. Ticket needed via social-circle.ch."
+  },
+  "a-zh-comedy-at-weihnachstallee-free-entry-8th-12-08": {
+   "desc": "English stand-up comedy at the Weihnachtsallee Christmas market on Europaallee. Free entry."
+  },
+  "a-zh-build-your-mug-glu-hwein-winter-special--12-09": {
+   "desc": "A ceramics workshop where you make your own mug for mulled wine and cosy winter evenings; no experience needed."
+  },
+  "a-ge-drink-and-draw-12-12": {
+   "desc": "A friendly English-speaking drawing meetup at the Black Horse pub: bring a sketchbook, draw together and chat. Free."
+  },
+  "a-ge-mu-rket-de-noe-l-12-13": {
+   "desc": "Christmas edition of the Mürket at the Maison des Arts du Grütli: prints, ceramics, jewellery and other work by local makers, 12:00–20:00."
+  },
+  "a-ge-marche-de-noe-l-afro-caribe-en-12-12": {
+   "desc": "The third Afro-Caribbean Christmas market at Salle du Faubourg: crafts, fashion, food and music over two days."
+  },
+  "a-ge-marche-de-noe-l-de-la-gavotte-12-12": {
+   "desc": "A farm Christmas market at the Ferme de la Gavotte in Onex, with local producers and crafts, on Saturday and Sunday."
+  },
+  "a-zh-collage-workshop-upcycle-handcraft-your--12-12": {
+   "desc": "A Social Circle collage workshop: upcycle old magazines and paper into your own artworks. Ticket needed via social-circle.ch."
+  },
+  "a-zh-charcoal-workshop-en-es-12-12": {
+   "desc": "Learn to draw in charcoal among the casts of the University of Zurich's Archaeological Collection; taught in English and Spanish."
+  },
+  "a-ge-grande-braderie-12-05": {
+   "desc": "A big sale at the Musée d'art et d'histoire: books, art and museum items at small prices, 11:00–18:00 on Saturday and Sunday."
   }
  },
  "drop": [
   "a-ge-111-kamikaze-ki-keynote-ki-baut-live-ein-11-26",
-  "a-ge-car17-talents-microsoft-azure-local-11-26",
-  "a-ge-ce-re-monie-de-remise-du-prix-d-histoire-11-25",
-  "a-ge-mindstone-geneva-november-ai-meetup-11-25",
-  "a-ge-the-thanksgiving-hash-deadline-dinner-si-11-25",
-  "a-zh-all-you-can-eat-wednesday-11-25",
-  "a-zh-das-mikrobiom-schlu-ssel-zur-gesundheit-11-25",
-  "a-zh-ehrenwort-podcast-12-14",
-  "a-zh-literatur-in-einfacher-sprache-mit-vea-k-11-26",
-  "a-zh-marketing-meetup-wednesday-meet-other-ma-11-25",
-  "a-zh-meet-international-energy-expert-gemston-11-26",
-  "a-zh-mehr-kulturschaffende-frauen-auf-wikiped-11-25",
-  "a-zh-michael-tsokos-11-29",
-  "a-zh-networking-event-drinks-links-in-zu-rich-11-25",
-  "a-zh-philipp-loser-literatur-11-30",
-  "a-zh-rolf-dobelli-clara-maria-bagus-literatur-12-13",
-  "a-zh-u-bertribe-mit-stiu-podcast-12-07",
-  "a-zh-zeit-verbrechen-mit-sabine-ru-ckert-und--11-30",
-  "a-zh-escape-room-die-nachtbibliothek-11-25",
-  "a-zh-escape-room-die-nachtbibliothek-11-28",
-  "a-zh-simulation-workshop-climate-law-under-re-11-25",
-  "a-zh-mitgliederversammlung-dva-year-end-apero-11-25",
-  "a-ge-sunday-football-12-06",
-  "a-zh-happy-money-abundance-mindset-for-2027-12-01",
+  "a-ge-abba-hits-par-mystery-ensemble-12-09",
+  "a-ge-ape-rotique-gratuit-avec-jl-fornelli-12-08",
+  "a-ge-atelier-d-introduction-aux-cordes-gene-v-12-09",
+  "a-ge-atelier-familles-en-nature-explorez-votr-11-29",
+  "a-ge-ateliers-nume-riques-de-de-cembre-perman-12-04",
+  "a-ge-ateliers-nume-riques-de-novembre-permane-11-27",
   "a-ge-b-arbie-in-not-11-25",
   "a-ge-b-arbie-in-not-11-29",
   "a-ge-b-arbie-in-not-12-05",
   "a-ge-b-arbie-in-not-12-06",
+  "a-ge-bourse-numismatique-11-29",
+  "a-ge-car17-talents-microsoft-azure-local-11-26",
+  "a-ge-ce-re-monie-de-remise-du-prix-d-histoire-11-25",
+  "a-ge-cine-dimanche-le-robot-sauvage-12-06",
+  "a-ge-clay-in-romandie-lead-generation-event-o-12-08",
+  "a-ge-comptines-et-jeux-de-doigts-12-05",
+  "a-ge-confe-rence-et-table-ronde-ville-cyclabl-11-28",
+  "a-ge-cre-ation-d-un-jeu-vide-o-narratif-une-i-11-28",
+  "a-ge-dimanche-du-nume-rique-7-12-ans-the-me-r-12-06",
+  "a-ge-dimanches-sportifs-2026-grand-lancy-12-06",
+  "a-ge-dimanches-sportifs-2026-petit-lancy-11-29",
+  "a-ge-grand-conseil-11-25",
   "a-ge-harry-p-otter-und-die-zauberpru-fung-11-25",
   "a-ge-harry-p-otter-und-die-zauberpru-fung-12-05",
   "a-ge-harry-p-otter-und-die-zauberpru-fung-12-06",
+  "a-ge-hash-dash-and-christmas-bash-12-05",
+  "a-ge-introduction-cordes-jeux-sensuels-d-impa-12-07",
+  "a-ge-la-chance-12-05",
+  "a-ge-la-magie-des-cartes-11-27",
+  "a-ge-learn-the-art-of-public-speaking-with-de-12-08",
+  "a-ge-maman-et-moi-mom-me-matine-e-solidaire-d-12-05",
+  "a-ge-me-re-royaume-concert-pour-petits-et-gra-12-06",
+  "a-ge-mindstone-geneva-november-ai-meetup-11-25",
+  "a-ge-ne-pour-lire-12-12",
+  "a-ge-notre-biodiversite-jeu-de-memory-12-05",
+  "a-ge-nov-30-monday-postponed-nov-16-163rd-net-11-30",
+  "a-ge-p-tit-de-j-spectacle-jeune-public-rouge-12-05",
+  "a-ge-post-party-recovery-hash-12-09",
   "a-ge-run-fondue-11-26",
   "a-ge-se-minaire-pourquoi-re-agissons-nous-tou-11-27",
+  "a-ge-sensory-awakening-the-future-what-s-that-12-12",
+  "a-ge-soire-e-enque-te-qui-a-tue-le-pe-re-noe--12-05",
   "a-ge-soire-e-inter-colle-ge-fluo-voltaire-x-d-11-27",
-  "a-zh-ku-nzi-frei-fingern-im-advent-11-26",
-  "a-zh-ku-nzi-frei-fingern-im-advent-11-27",
+  "a-ge-soire-e-jeux-a-la-ludothe-que-centre-et--11-27",
+  "a-ge-soire-e-jeux-a-la-ludothe-que-la-marelle-12-04",
+  "a-ge-soire-e-jeux-a-la-ludothe-que-plainpalai-12-04",
+  "a-ge-soire-es-jeux-a-la-ludothe-que-1-2-3-pla-11-27",
+  "a-ge-sunday-football-12-06",
+  "a-ge-sunday-football-12-13",
+  "a-ge-sunday-volleyball-plainpalais-2pm-all-le-12-06",
+  "a-ge-sunday-volleyball-plainpalais-4pm-all-le-12-06",
+  "a-ge-the-high-five-jazz-traditionnel-vendredi-12-04",
+  "a-ge-the-thanksgiving-hash-deadline-dinner-si-11-25",
+  "a-ge-tournoi-de-jass-quand-c-a-fait-froid-12-05",
+  "a-ge-tuesday-ping-pong-rive-all-levels-12-08",
+  "a-ge-variation-pour-piano-et-polystyre-ne-gou-12-04",
+  "a-ge-variation-pour-piano-et-polystyre-ne-gou-12-05",
+  "a-ge-variation-pour-piano-et-polystyre-ne-gou-12-06",
+  "a-ge-variation-pour-piano-et-polystyre-ne-gou-12-12",
+  "a-ge-variation-pour-piano-et-polystyre-ne-gou-12-13",
+  "a-ge-volleyball-mixte-inte-rmediate-de-butant-11-30",
+  "a-ge-volleyball-mixte-inte-rmediate-de-butant-12-07",
+  "a-ge-wednesday-futsal-in-paquis-hockey-goals--11-25",
+  "a-zh-80-schlauer-mit-gu-lsha-12-08",
+  "a-zh-all-you-can-eat-wednesday-11-25",
+  "a-zh-b-arbie-in-not-12-05",
+  "a-zh-b-arbie-in-not-12-06",
+  "a-zh-b-arbie-in-not-12-12",
+  "a-zh-b-arbie-in-not-12-13",
+  "a-zh-b-i-t-ch-h3-trainspotting-3-12-01",
+  "a-zh-badminton-wednesday-12-09",
+  "a-zh-care-city-statt-christmas-city-12-04",
+  "a-zh-chris-tall-12-06",
+  "a-zh-cityrunning-nord-12-01",
+  "a-zh-cityrunning-nord-12-08",
+  "a-zh-cityrunning-west-11-26",
+  "a-zh-coffee-walk-women-in-business-networking-12-05",
+  "a-zh-das-mikrobiom-schlu-ssel-zur-gesundheit-11-25",
+  "a-zh-december-c-meetup-12-10",
+  "a-zh-district-runners-community-run-11-26",
+  "a-zh-easy-flat-short-run-no-excuses-11-27",
+  "a-zh-ehrenwort-podcast-12-14",
+  "a-zh-ehrenwort-podcast-12-15",
+  "a-zh-escape-room-die-nachtbibliothek-11-25",
+  "a-zh-escape-room-die-nachtbibliothek-11-28",
+  "a-zh-fake-science-isolated-cases-or-a-systemi-12-08",
   "a-zh-fro-lein-da-capo-halbzeit-show-11-27",
   "a-zh-fro-lein-da-capo-halbzeit-show-11-28",
-  "a-zh-spaghettiplausch-fu-r-schulklassen-by-bl-11-25",
-  "a-zh-nordic-noir-mit-klaus-mu-ller-wille-mart-11-27",
-  "a-zh-zirkus-chnopf-11-28",
-  "a-zh-inaugural-lecture-prof-dr-katharina-geru-11-30",
-  "a-zh-zu-ri-ra-nnt-multikulturell-bu-rkliplatz-12-01",
-  "a-zh-single-rundlauf-12-02",
-  "a-zh-werde-sozialprofi-12-02",
-  "a-zh-la-geopolitica-e-un-umanismo-12-03",
-  "a-zh-care-city-statt-christmas-city-12-04",
-  "a-ge-la-magie-des-cartes-11-27",
-  "a-ge-grand-conseil-11-25",
-  "a-ge-soire-es-jeux-a-la-ludothe-que-1-2-3-pla-11-27",
-  "a-ge-soire-e-jeux-a-la-ludothe-que-centre-et--11-27",
-  "a-ge-ateliers-nume-riques-de-novembre-permane-11-27",
-  "a-ge-confe-rence-et-table-ronde-ville-cyclabl-11-28",
-  "a-ge-cre-ation-d-un-jeu-vide-o-narratif-une-i-11-28",
-  "a-ge-atelier-familles-en-nature-explorez-votr-11-29",
-  "a-ge-dimanches-sportifs-2026-petit-lancy-11-29",
-  "a-ge-tournoi-de-jass-quand-c-a-fait-froid-12-05",
-  "a-zh-ronja-ra-ubertochter-11-29",
-  "a-zh-chris-tall-12-06",
-  "a-ge-bourse-numismatique-11-29",
-  "a-ge-wednesday-futsal-in-paquis-hockey-goals--11-25",
-  "a-zh-ehrenwort-podcast-12-15",
-  "a-zh-coffee-walk-women-in-business-networking-12-05",
+  "a-zh-happy-money-abundance-mindset-for-2027-12-01",
+  "a-zh-harry-p-otter-und-die-zauberpru-fung-12-05",
+  "a-zh-harry-p-otter-und-die-zauberpru-fung-12-06",
+  "a-zh-harry-p-otter-und-die-zauberpru-fung-12-12",
+  "a-zh-harry-p-otter-und-die-zauberpru-fung-12-13",
+  "a-zh-has-been-12-04",
   "a-zh-in-person-azure-zurich-ai-infrastructure-11-30",
-  "a-zh-navigating-the-shift-a-2026-ux-community-11-26",
-  "a-ge-nov-30-monday-postponed-nov-16-163rd-net-11-30",
+  "a-zh-in-person-azure-zurich-user-group-x-mas--12-08",
+  "a-zh-inaugural-lecture-prof-dr-katharina-geru-11-30",
+  "a-zh-inaugural-lecture-prof-dr-virginie-uhlma-12-07",
+  "a-zh-indoorspielplatz-regensbergstrasse-12-05",
+  "a-zh-jovana-nikic-konserviert-12-04",
+  "a-zh-krimitag-2026-12-09",
+  "a-zh-ku-nstler-innengespra-ch-kunsthalle-zu-r-12-10",
+  "a-zh-ku-nzi-frei-fingern-im-advent-11-26",
+  "a-zh-ku-nzi-frei-fingern-im-advent-11-27",
+  "a-zh-la-geopolitica-e-un-umanismo-12-03",
+  "a-zh-literatur-in-einfacher-sprache-mit-vea-k-11-26",
   "a-zh-magie-der-effektfarben-11-27",
+  "a-zh-malarina-at-tropha-enraub-12-04",
+  "a-zh-marketing-meetup-wednesday-meet-other-ma-11-25",
+  "a-zh-meet-international-energy-expert-gemston-11-26",
+  "a-zh-mehr-kulturschaffende-frauen-auf-wikiped-11-25",
+  "a-zh-menschen-im-gespra-ch-mit-mirjam-toews-12-07",
+  "a-zh-michael-tsokos-11-29",
+  "a-zh-midnight-sports-schwamendingen-12-05",
+  "a-zh-mitgliederversammlung-dva-year-end-apero-11-25",
+  "a-zh-navigating-the-shift-a-2026-ux-community-11-26",
+  "a-zh-networking-event-drinks-links-in-zu-rich-11-25",
+  "a-zh-nordic-noir-mit-klaus-mu-ller-wille-mart-11-27",
+  "a-zh-opensunday-aemtler-12-06",
+  "a-zh-philipp-loser-literatur-11-30",
+  "a-zh-rolf-dobelli-clara-maria-bagus-literatur-12-13",
+  "a-zh-ronja-ra-ubertochter-11-29",
+  "a-zh-round-table-im-rahmen-des-kunstprojekts--12-08",
   "a-zh-rummikub-club-zu-rich-11-30",
-  "a-zh-district-runners-community-run-11-26",
-  "a-zh-cityrunning-nord-12-01",
-  "a-zh-b-i-t-ch-h3-trainspotting-3-12-01",
+  "a-zh-shipped-meetup-12-09",
+  "a-zh-simulation-workshop-climate-law-under-re-11-25",
+  "a-zh-single-rundlauf-12-02",
+  "a-zh-solino-der-treffpunkt-am-wochenende-12-05",
+  "a-zh-spaghettiplausch-fu-r-schulklassen-by-bl-11-25",
   "a-zh-techtalk-30-nine-12-01",
+  "a-zh-u-bertribe-mit-stiu-podcast-12-07",
+  "a-zh-visual-fields-zu-rich-design-networking--12-10",
+  "a-zh-werde-sozialprofi-12-02",
+  "a-zh-wolfsfa-hrten-musikalische-lesung-12-05",
+  "a-zh-world-cup-fever-skills-zone-12-05",
+  "a-zh-world-cup-fever-skills-zone-12-06",
+  "a-zh-world-cup-fever-skills-zone-12-12",
+  "a-zh-world-cup-fever-skills-zone-12-13",
+  "a-zh-zeit-verbrechen-mit-sabine-ru-ckert-und--11-30",
+  "a-zh-zfg-sunday-smashes-social-badminton-in-z-12-06",
   "a-zh-zh3-hash-1766-euler-s-ko-nigsberg-hash-11-26",
-  "a-zh-cityrunning-west-11-26",
-  "a-zh-easy-flat-short-run-no-excuses-11-27",
   "a-zh-zh3-hash-1768-location-soon-12-05",
-  "a-ge-volleyball-mixte-inte-rmediate-de-butant-11-30"
+  "a-zh-zirkus-chnopf-11-28",
+  "a-zh-zirkus-chnopf-12-05",
+  "a-zh-zu-ri-ra-nnt-multikulturell-bu-rkliplatz-12-01"
  ],
  "add": [
   {
@@ -511,27 +640,6 @@
    ],
    "zone": "zh",
    "desc": "A Christmas avenue next to the main station with chalets, a Glühstube and a fondue chalet; opens 19 Nov at 16:00."
-  },
-  {
-   "id": "c-ge-lancy-noel-11-25",
-   "city": "ge",
-   "day": "2026-11-25",
-   "dayEnd": "2026-11-29",
-   "when": "Wed 25 – Sun 29 Nov · Wed–Fri 17:00–21:00, Sat 12:00–21:00, Sun 11:30–19:00",
-   "title": "Lancy Christmas market",
-   "url": "https://www.b-sharpe.com/en/blog/geneva-and-its-christmas-markets/",
-   "place": "Place de Pont-Rouge, Grand-Lancy",
-   "trip": "Geneva",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "ge",
-   "desc": "A small, friendly Christmas market next to Lancy-Pont-Rouge station, with evening opening on weekdays for an after-work mulled wine."
   },
   {
    "id": "c-ge-bo-noel-11-20",
@@ -806,25 +914,6 @@
    "desc": "Geneva's biggest folk festival marks the defeat of the 1602 night attack: costumed troops, musket fire, mulled wine and soup in the Old Town, ending with a torch-lit parade and bonfire."
   },
   {
-   "id": "c-zh-flohmarkt-kanzlei-11-28",
-   "city": "zh",
-   "day": "2026-11-28",
-   "when": "Sat 28 · 08:00–16:00",
-   "title": "Flohmarkt Kanzlei — Zurich's Saturday flea market",
-   "url": "https://www.flohmarktkanzlei.ch",
-   "place": "Kanzleiareal, Kanzleistrasse 56, Zürich",
-   "trip": "Zurich",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche"
-   ],
-   "zone": "zh",
-   "desc": "Zurich's big year-round flea market in Kreis 4: vintage clothes, furniture, records, crockery and curiosities from hundreds of stalls."
-  },
-  {
    "id": "c-zh-flohmarkt-kanzlei-12-05",
    "city": "zh",
    "day": "2026-12-05",
@@ -842,6 +931,69 @@
    ],
    "zone": "zh",
    "desc": "Zurich's big year-round flea market in Kreis 4: vintage clothes, furniture, records, crockery and curiosities from hundreds of stalls."
+  },
+  {
+   "id": "c-zh-heiliger-bimbam-12-10",
+   "city": "zh",
+   "day": "2026-12-10",
+   "dayEnd": "2026-12-20",
+   "when": "Thu 10 – Sun 13 & Thu 17 – Sun 20 Dec · Thu–Fri 17:00–22:00, Sat 12:00–21:00, Sun 12:00–18:00",
+   "title": "Heiliger Bimbam! — design & craft Christmas market",
+   "url": "https://www.zuerich.com/de/besuchen/shopping/heiliger-bimbam-weihnachtsmarkt",
+   "place": "Halle 550, Birchstrasse 150, Zürich-Oerlikon",
+   "trip": "Zurich",
+   "price": "See website",
+   "indoor": true,
+   "cat": [
+    "marche",
+    "creatif",
+    "fete"
+   ],
+   "zone": "zh",
+   "desc": "An indoor Christmas market for art, design and handmade goods: local makers sell jewellery, vintage and sustainable gifts, with DJs, street food and workshops. Two long weekends; closed Mon–Wed."
+  },
+  {
+   "id": "c-ge-marche-noel-fusterie-12-14",
+   "city": "ge",
+   "day": "2026-12-14",
+   "dayEnd": "2026-12-24",
+   "when": "Mon 14 – Thu 24 Dec · daily",
+   "title": "Marché de Noël de la Fusterie — Christmas market in the city centre",
+   "url": "https://www.geneve.ch/actualites/marches-noel-preparer-fetes",
+   "place": "Place de la Fusterie, Geneva",
+   "trip": "Geneva",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "marche",
+    "fete"
+   ],
+   "zone": "ge",
+   "desc": "The city's traditional pre-Christmas market on Place de la Fusterie, right by the shopping streets: craft stalls, gifts and seasonal food for last-minute presents."
+  },
+  {
+   "id": "c-ge-happy-market-12-18",
+   "city": "ge",
+   "day": "2026-12-18",
+   "dayEnd": "2026-12-20",
+   "when": "Fri 18 – Sun 20 Dec",
+   "title": "Happy Market — 80+ craft stalls at the Îlot 13",
+   "url": "https://www.geneve.ch/actualites/marches-noel-preparer-fetes",
+   "place": "Îlot 13, Les Grottes, Geneva",
+   "trip": "Geneva",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "marche",
+    "creatif",
+    "fete"
+   ],
+   "zone": "ge",
+   "desc": "A big alternative Christmas craft market in the Grottes neighbourhood behind Cornavin, with more than 80 makers' stands, food and drinks."
   }
  ]
 }
