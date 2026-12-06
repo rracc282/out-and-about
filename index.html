@@ -4150,7 +4150,10 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
 /* event rows: time | tile | text | icons */
 .ev-sum>.oi{align-self:flex-start;margin-top:2px}
 .ev-sum:has(>.oi){grid-template-columns:68px 40px minmax(0,1fr) auto!important;column-gap:12px}
-@media (max-width:359px){.ev-sum>.oi{width:32px;height:32px;border-radius:10px}.ev-sum>.oi svg{width:18px;height:18px}.ev-sum:has(>.oi){grid-template-columns:60px 32px minmax(0,1fr) auto!important;column-gap:8px}}
+@media (max-width:419px){.ev-sum>.oi{width:32px;height:32px;border-radius:10px}.ev-sum>.oi svg{width:18px;height:18px}.ev-sum:has(>.oi){grid-template-columns:56px 32px minmax(0,1fr) auto!important;column-gap:8px}.ev-sum .when{font-size:12px!important}}
+.cfilm .ev-sum>.oi{display:none}
+.cfilm .ev-sum:has(>.oi){grid-template-columns:58px minmax(0,1fr) auto!important}
+@media (max-width:359px){.ev-sum>.oi{width:32px;height:32px;border-radius:10px}.ev-sum>.oi svg{width:18px;height:18px}.ev-sum:has(>.oi){grid-template-columns:52px 32px minmax(0,1fr) auto!important;column-gap:8px}}
 /* plan cards: tile beside the title */
 .pl-slot>.pl-body{position:relative}
 .pl-body.has-oi{display:grid!important;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:start}
@@ -4160,6 +4163,7 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
 #onb :is([data-mood],[data-dating]){display:flex!important;align-items:center;gap:12px;text-align:left!important;justify-content:flex-start!important}
 #onb :is([data-mood],[data-dating])>.oi{width:32px;height:32px;border-radius:10px}
 #onb :is([data-mood],[data-dating])>.oi svg{width:18px;height:18px}
+@media (max-width:359px){#onb :is([data-mood],[data-dating])>.oi{display:none}}
 #onb .oi-l{display:flex;flex-direction:column;min-width:0}
 #onb .oi-l small{display:block;margin:2px 0 0!important;position:static!important}
 .trip-ic.oi{width:32px;height:32px;border-radius:10px;vertical-align:middle;margin-right:4px;font-size:0}
@@ -4168,14 +4172,14 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
 .oe{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 24px;margin:0 0 24px}
 .oe .oe-ic{width:64px;height:64px;border-radius:32px;background:var(--lake-soft);color:var(--lake);display:flex;align-items:center;justify-content:center}
 .oe .oe-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.oe h3{margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:28px;color:var(--ink)}
-.oe p{margin:8px 0 0;font-size:15px;line-height:22px;color:var(--muted)}
+.oe .oe-t{margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:28px;color:var(--ink)}
+.oe p:not(.oe-t){margin:8px 0 0;font-size:15px;line-height:22px;color:var(--muted)}
 .oe .oe-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:var(--lake);color:var(--on-lake,#fff);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .oe.row{flex-direction:row;align-items:center;text-align:left;padding:16px;gap:16px;margin:0 0 8px}
 .oe.row .oe-ic{flex:0 0 48px;width:48px;height:48px;border-radius:24px}
 .oe.row .oe-ic svg{width:24px;height:24px}
-.oe.row h3{font-family:var(--body);font-weight:700;font-size:16px;line-height:22px}
-.oe.row p{margin:4px 0 0;font-size:14px;line-height:20px}
+.oe.row .oe-t{font-family:var(--body);font-weight:700;font-size:16px;line-height:22px}
+.oe.row p:not(.oe-t){margin:4px 0 0;font-size:14px;line-height:20px}
 .oe.row .oe-go{margin-top:12px;min-height:40px;padding:0 16px;font-size:14px}
 .oe.row .cutmore{margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;color:var(--lake)!important;font:inherit;font-size:14px;line-height:20px;font-weight:600;text-align:left;min-height:0}
 /* welcome */
@@ -4301,42 +4305,48 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     sportsplay:"act",sportswatch:"act",outdoors:"act",yoga:"act",creative:"act",
     lake:"cul",mountain:"act",city:"ppl",village:"act",wine:"out"};
   const tile=(k,cls)=>'<span class="oi'+(GRP[k]?' g-'+GRP[k]:'')+(cls?' '+cls:'')+'" aria-hidden="true" data-oi="'+k+'">'+svg(k)+'</span>';
-  window.OA_ICON={svg,tile,I};
   /* the most specific interest wins, so a jazz night reads as a concert, not as "meet people" */
-  const ORDER=["film","classical","theatre","comedy","concerts","exhibitions","talks","language","networking","games","dating","markets","festivals","party","food","sportswatch","sportsplay","yoga","creative","outdoors","meet"];
+  /* the event's own kind label wins; tags are only the fallback (the review found tags alone gave
+     a photography course the stand-up mic and a play the film icon) */
+  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk)/,"theatre"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
+    [/^film/,"film"],[/^(exhibition|guided tour)/,"exhibitions"],[/^(talk|reading|discussion)/,"talks"],[/^language exchange/,"language"],[/^(singles)/,"dating"],[/^(social meetup|meeting people|pub crawl)/,"meet"],
+    [/^board games/,"games"],[/^(christmas market|market|craft market|flea market|farmers)/,"markets"],[/^festival/,"festivals"],[/^(party|dance night)/,"party"],[/^food/,"food"],
+    [/^(walk|hike)/,"outdoors"],[/^(wellbeing|dance class)/,"yoga"],[/^sport/,"sportsplay"],[/^(workshop|painting|drawing|craft|ceramics|photography|writing|arts)/,"creative"]];
+  const ORDER=["film","classical","concerts","theatre","comedy","exhibitions","talks","language","networking","games","dating","markets","festivals","party","food","sportswatch","sportsplay","yoga","creative","outdoors","meet"];
   let idx=null,idxN=-1;
   function evById(id){try{if(!idx||idxN!==ALL_EVENTS.length){idx=new Map();(ALL_EVENTS||EVENTS).forEach(e=>idx.set(e.id,e));idxN=ALL_EVENTS.length}}catch(x){return null}return idx.get(id)||null}
   function iconFor(e){if(!e)return null;if(e.film)return "film";if(e.hike)return "outdoors";
     let s=null;try{s=window.OA&&OA.tags?OA.tags(e):null}catch(x){}
+    const pk=String(e._pk||"").replace(/&amp;/g,"&").toLowerCase();for(const [r,k] of PK)if(r.test(pk))return k;
     if(s&&s.size){for(const k of ORDER)if(s.has(k))return k}
     const t=((e._pk||"")+" "+(e.cat||[]).join(" ")).toLowerCase();
     if(/film|cin/.test(t))return "film";if(/concert|music|jazz/.test(t))return "concerts";if(/theat/.test(t))return "theatre";if(/exhib|culture/.test(t))return "exhibitions";if(/march|market/.test(t))return "markets";if(/fete|festival/.test(t))return "festivals";if(/rencontre/.test(t))return "meet";if(/corps|sport/.test(t))return "sportsplay";
     return null}
-  const FROMTEXT=[[/^(film|cinema)/i,"film"],[/^(concert|jazz|live music)/i,"concerts"],[/^(opera|ballet|classical)/i,"classical"],[/^(theatre|play)/i,"theatre"],[/^(stand-up|comedy)/i,"comedy"],[/^exhibition/i,"exhibitions"],[/market/i,"markets"],[/^hike|walk/i,"outdoors"]];
+  window.OA_ICON={svg,tile,I,iconFor};
+  const FROMTEXT=[[/^(film|cinema)/i,"film"],[/^(concert|jazz|live music)/i,"concerts"],[/^(opera|ballet|classical)/i,"classical"],[/^(theatre|play)/i,"theatre"],[/^(stand-up|comedy)/i,"comedy"],[/^exhibition/i,"exhibitions"],[/market/i,"markets"],[/^(hike|walk)/i,"outdoors"]];
   function guessFromMeta(t){for(const [r,k] of FROMTEXT)if(r.test(t||""))return k;return null}
 
   /* ---------- empty screens ---------- */
-  function oe(ic,title,text,btn,row){return '<div class="oe'+(row?' row':'')+'"><span class="oe-ic" aria-hidden="true">'+svg(ic)+'</span><div>'+(title?'<h3>'+title+'</h3>':'')+(text?'<p>'+text+'</p>':'')+(row?(btn||''):'')+'</div>'+(row?'':(btn||''))+'</div>'}
+  function oe(ic,title,text,btn,row){return '<div class="oe'+(row?' row':'')+'"><span class="oe-ic" aria-hidden="true">'+svg(ic)+'</span><div>'+(title?'<p class="oe-t">'+title+'</p>':'')+(text?'<p>'+text+'</p>':'')+(row?(btn||''):'')+'</div>'+(row?'':(btn||''))+'</div>'}
   function emptyFor(p){const t=p.textContent||"";
     if(/No events match your search/.test(t)){const q=(typeof state!=="undefined"&&state.q)||"";
       return oe("search",'No match for “'+esc(q)+'”',"Try a shorter word"+(ui.city!=="both"?", or search both cities":"")+".",ui.city!=="both"?'<button class="oe-go" data-oeboth>Search both cities</button>':'',true)}
     if(/No plans yet/.test(t))return oe("plan","Nothing planned yet","Tap “＋ My plans” on anything you like and it lands here, with a reminder on the day.",'<button class="oe-go" data-oeplan>See this weekend’s plan</button>');
     if(/Everything here is hidden/.test(t))return oe("hidden","Everything here is hidden","Turn on “Hidden events” in Filters to see them again.",'',true);
-    if(/Nothing (here with these filters|listed for your interests)/.test(t)||/No trips match/.test(t))return oe(/interests/.test(t)?"moon":"filter",/interests/.test(t)?"A quiet day":"Nothing with these filters",/interests/.test(t)?"Nothing for your interests here.":"Try removing a filter.",/filters/.test(t)&&!/trips/i.test(t)?'<button class="oe-go" data-clearfilters="1">Clear filters</button>':'',true);
+    if(/Nothing (here with these filters|listed for your interests)/.test(t)||/No trips match/.test(t))return oe(/interests/.test(t)?"moon":"filter",/interests/.test(t)?"A quiet day":"Nothing with these filters",/interests/.test(t)?"Nothing for your interests here.":(typeof activeFilters==="function"&&activeFilters()?"Try removing a filter.":"Nothing listed here yet."),/filters/.test(t)&&!/trips/i.test(t)?'<button class="oe-go" data-clearfilters="1">Clear filters</button>':'',true);
     if(/aren't out yet|No English screenings/.test(t))return oe("film",/aren't out/.test(t)?"Not out yet":"No English screenings left",t.replace(/^No English screenings left on this day\.?/,"Try another day."),'',true);
     return null}
 
   /* ---------- decorate ---------- */
   let busy=false;
   function decorate(){if(busy)return;busy=true;try{
-    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const k=iconFor(evById(id))||guessFromMeta((b.querySelector(".ev-s")||{}).textContent);
-      if(!k)return;const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k))});
-    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const k=iconFor(evById(s&&s.dataset.ev))||guessFromMeta((b.querySelector(".pl-m")||{}).textContent);
-      if(!k)return;b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k))});
+    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const k=b.dataset.film||b.closest(".cfilm")?"film":(iconFor(evById(id))||guessFromMeta((b.querySelector(".ev-s")||{}).textContent)||"ticket");const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k))});
+    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const k=iconFor(evById(s&&s.dataset.ev))||guessFromMeta((b.querySelector(".pl-m")||{}).textContent)||"ticket";b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k))});
     document.querySelectorAll("#onb [data-mood]:not([data-oi-done]),#onb [data-dating]:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const l=document.createElement("span");l.className="oi-l";while(b.firstChild)l.appendChild(b.firstChild);b.appendChild(l);b.insertAdjacentHTML("afterbegin",tile(b.dataset.mood||"dating"))});
     document.querySelectorAll(".trip-ic:not([data-oi-done])").forEach(s=>{s.dataset.oiDone="1";const em=s.textContent.trim();const k={"⛵":"lake","⛰️":"mountain","⛰":"mountain","🏛️":"city","🏛":"city","🏡":"village","🍇":"wine"}[em];
       if(!k)return;s.className="trip-ic oi g-"+GRP[k];s.innerHTML=svg(k)});
     document.querySelectorAll("#agenda p.empty,#trips p.empty,#myplans p.mp-empty,#cinebox p.empty,#agenda .citycol p.empty").forEach(p=>{const h=emptyFor(p);if(h)p.outerHTML=h});
+    document.querySelectorAll("#agenda .citycol>.oe.row+.cutmore").forEach(c=>{c.previousElementSibling.querySelector("div").appendChild(c)});
     /* a day with nothing for you, only "+ N outside your interests" */
     document.querySelectorAll("#agenda .day:not(.allwe)").forEach(d=>{if(d.dataset.oiQuiet||d.querySelector(".ev,.oe,.citycols"))return;const c=d.querySelector(":scope>.cutmore");if(!c)return;d.dataset.oiQuiet="1";
       const w=document.createElement("div");w.innerHTML=oe("moon","A quiet day","Nothing for your interests today.","",true);const card=w.firstChild;card.querySelector("div").appendChild(c);d.appendChild(card)});
