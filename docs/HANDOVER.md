@@ -370,4 +370,9 @@ produce (a MutationObserver on `.wrap`, body and `#onb`), so no earlier wrapper 
 - Owner follow-up (6 Dec): Plan's "⚙︎ What I like" is now a pill "My preferences" (46 px, same as the segment;
   "Preferences" under 370 px; the segment says "Evenings" under 420 px). Settings button renamed to match. Dog, weather
   (sun/cloud/rain/drop/umbrella) and 📍 emoji are swapped for line icons by `swapEmoji()` on text nodes (titles/attributes
-  keep the emoji). Other emoji (👍👎 rating, 🔔, 📅, 🚆, 🎬, 🎲…) are still emoji; filter chips have no icons.
+  keep the emoji). Then also 👍👎 🔔 ⚠ ☰ 🎲 🎬 🥾 ⬇ 🚶 🚋 📅 — `swapEmoji` now walks the whole body (toasts and message
+  cards live outside .wrap). WhatsApp share texts keep their emoji on purpose (they leave the app). Filter chips: no icons.
+- Owner, 6 Dec: every "＋ My plans" action is now "I’m going" (typographic ’, no escaping); the undo state stays
+  "✓ In My plans · undo"; toast "Added to My plans" unchanged. Short list (teal band) cards get white 32 px tiles
+  (phones only). "Updated …" uses the body font. Parked for step 4: three mislabelled source events (Pickleball =
+  "Dance night", "Vide appartement" = "Wellbeing session", "Mic Drop Thursday" = "Market / fair").
