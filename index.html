@@ -4138,8 +4138,255 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   try{render()}catch(e){}
 })();
 </script>
+<style>
+/* ===== Batch 14 · step 3: one icon set, empty screens, welcome, motion ===== */
+:root{--t-cul:#2d5ca8;--t-cul-bg:#e7eefa;--t-ppl:#1d7346;--t-ppl-bg:#e4f2ea;--t-out:#b3442c;--t-out-bg:#fbeae5;--t-act:#86580a;--t-act-bg:#f5edda;--t-gen:var(--lake);--t-gen-bg:var(--lake-soft);--welcome:#0f6e7f}
+html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-ppl-bg:#15301f;--t-out:#f2a490;--t-out-bg:#3a221c;--t-act:#e8c27e;--t-act-bg:#352a14;--welcome:#0b4f5b}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-ppl-bg:#15301f;--t-out:#f2a490;--t-out-bg:#3a221c;--t-act:#e8c27e;--t-act-bg:#352a14;--welcome:#0b4f5b}}
+.oi{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--t-gen-bg);color:var(--t-gen)}
+.oi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.oi.g-cul{background:var(--t-cul-bg);color:var(--t-cul)}.oi.g-ppl{background:var(--t-ppl-bg);color:var(--t-ppl)}
+.oi.g-out{background:var(--t-out-bg);color:var(--t-out)}.oi.g-act{background:var(--t-act-bg);color:var(--t-act)}
+/* event rows: time | tile | text | icons */
+.ev-sum>.oi{align-self:flex-start;margin-top:2px}
+.ev-sum:has(>.oi){grid-template-columns:68px 40px minmax(0,1fr) auto!important;column-gap:12px}
+@media (max-width:359px){.ev-sum>.oi{width:32px;height:32px;border-radius:10px}.ev-sum>.oi svg{width:18px;height:18px}.ev-sum:has(>.oi){grid-template-columns:60px 32px minmax(0,1fr) auto!important;column-gap:8px}}
+/* plan cards: tile beside the title */
+.pl-slot>.pl-body{position:relative}
+.pl-body.has-oi{display:grid!important;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:start}
+.pl-body.has-oi>.oi{grid-row:1 / span 4}
+.pl-body.has-oi>:not(.oi){grid-column:2}
+/* setup: every interest has its icon */
+#onb :is([data-mood],[data-dating]){display:flex!important;align-items:center;gap:12px;text-align:left!important;justify-content:flex-start!important}
+#onb :is([data-mood],[data-dating])>.oi{width:32px;height:32px;border-radius:10px}
+#onb :is([data-mood],[data-dating])>.oi svg{width:18px;height:18px}
+#onb .oi-l{display:flex;flex-direction:column;min-width:0}
+#onb .oi-l small{display:block;margin:2px 0 0!important;position:static!important}
+.trip-ic.oi{width:32px;height:32px;border-radius:10px;vertical-align:middle;margin-right:4px;font-size:0}
+.trip-ic.oi svg{width:18px;height:18px}
+/* empty screens */
+.oe{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 24px;margin:0 0 24px}
+.oe .oe-ic{width:64px;height:64px;border-radius:32px;background:var(--lake-soft);color:var(--lake);display:flex;align-items:center;justify-content:center}
+.oe .oe-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.oe h3{margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:28px;color:var(--ink)}
+.oe p{margin:8px 0 0;font-size:15px;line-height:22px;color:var(--muted)}
+.oe .oe-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:var(--lake);color:var(--on-lake,#fff);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.oe.row{flex-direction:row;align-items:center;text-align:left;padding:16px;gap:16px;margin:0 0 8px}
+.oe.row .oe-ic{flex:0 0 48px;width:48px;height:48px;border-radius:24px}
+.oe.row .oe-ic svg{width:24px;height:24px}
+.oe.row h3{font-family:var(--body);font-weight:700;font-size:16px;line-height:22px}
+.oe.row p{margin:4px 0 0;font-size:14px;line-height:20px}
+.oe.row .oe-go{margin-top:12px;min-height:40px;padding:0 16px;font-size:14px}
+.oe.row .cutmore{margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;color:var(--lake)!important;font:inherit;font-size:14px;line-height:20px;font-weight:600;text-align:left;min-height:0}
+/* welcome */
+#oawelcome{position:fixed;inset:0;z-index:2000;background:var(--welcome);color:#fff;overflow:auto;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 64px) 32px calc(env(safe-area-inset-bottom,0px) + 32px);font-family:var(--body)}
+#oawelcome .w-top{flex:1 0 auto;display:flex;flex-direction:column;gap:24px}
+#oawelcome img{width:88px;height:88px;border-radius:20px;display:block}
+#oawelcome h1{margin:0;font-family:var(--display);font-weight:400;font-size:40px;line-height:48px;color:#fff}
+#oawelcome .w-lede{margin:16px 0 0;font-size:18px;line-height:28px;color:#d6e9ed}
+#oawelcome ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+#oawelcome li{display:flex;gap:16px;align-items:center;font-size:16px;line-height:24px}
+#oawelcome li svg{flex:0 0 24px;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#oawelcome .w-bot{display:flex;flex-direction:column;gap:16px;padding-top:32px}
+#oawelcome .w-go{height:52px;border:0;border-radius:26px;background:#fff;color:#0f6e7f;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+#oawelcome .w-note{font-size:14px;line-height:20px;color:#bcdbe1;text-align:center}
+@media (max-height:700px){#oawelcome{padding-top:calc(env(safe-area-inset-top,0px) + 32px)}#oawelcome h1{font-size:34px;line-height:40px}#oawelcome .w-top{gap:16px}}
+#oawelcome.out{animation:oafadeout .22s ease-in both}
+/* 8-pt grid: 16 px edges and card padding, 16 inside a section, 24 between sections */
+.wrap>header.top{margin-bottom:16px!important}
+#planview,#exseg,#myplans,#trips,#filterpanel,#agenda,#picks{margin-top:0!important}
+#exseg{margin-bottom:16px!important}
+#picks{margin-bottom:24px!important;padding-left:16px!important;padding-right:16px!important}
+#picks{row-gap:16px!important}
+#picks .pick-block{margin-top:0!important}
+#picks .pick-block{row-gap:8px!important}#picks .picks-grid{margin-top:0!important}
+#filterpanel{margin-bottom:16px!important}
+#weekly{margin-top:24px!important}
+#agenda>.seg3{margin:0 0 16px!important}
+.period{padding-left:15px!important;padding-right:15px!important}
+#agenda>.period:first-child,#agenda>.searchnote+.period{margin-top:0!important}
+#picks>div:first-child{margin-bottom:0!important}
+.period>.period-note{margin:4px 0 0!important}
+.period>.day{margin-top:16px!important}
+#planview>.pl-top{margin:0!important}
+#planview>.pl-h{margin:16px 0 4px!important}
+#planview>.pl-sub{margin:0 0 16px!important}
+#planview>.pl-who{margin:0 0 8px!important}
+#planview>.pl-chips{margin:0 -16px 24px!important}
+#planview>.pl-day{margin:0 0 8px!important;padding-left:0!important;padding-right:0!important}
+#planview>.pl-slot{margin:0 0 12px!important}
+#planview>.pl-day:not(:first-of-type){margin-top:12px!important}
+#planview>.pl-hint.first{margin:12px 0 8px!important}
+#planview>.pl-cal{margin:0 0 8px!important}
+#planview>.pl-hint{margin-top:0!important}
+#trips>.tripfold{margin:8px 0 0!important}
+#trips>.tripgrid{margin-top:16px!important}
+#trips>.alltrips{margin-top:16px!important}
+#trips>.hikes{margin-top:24px!important}
+#myplans>.mp-head{margin:0 0 16px!important}
+#myplans>.sh-bar{margin:0 0 16px!important}
+/* motion */
+@keyframes oainR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes oainL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes oaup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes oasheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes oafade{from{opacity:0}to{opacity:1}}
+@keyframes oafadeout{from{opacity:1}to{opacity:0}}
+@keyframes oapop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes oarise{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes oakept{0%{box-shadow:0 0 0 0 var(--go)}100%{box-shadow:0 0 0 6px transparent}}
+.oa-inR{animation:oainR .28s ease-out both}.oa-inL{animation:oainL .28s ease-out both}
+.oa-up{animation:oaup .3s ease-out both}
+.pl-sheet,body.sheet-open #chipbox{animation:oasheet .32s cubic-bezier(.2,.8,.2,1) both}
+.pl-dim,#sheetbg:not([hidden]){animation:oafade .2s ease-out both}
+#oawelcome{animation:oafade .25s ease-out both}
+.oa-tick{display:inline-flex;vertical-align:-3px;margin-right:6px}
+.oa-tick svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.oa-just .oa-tick{animation:oapop .45s ease-out both}
+.oa-just .oa-txt{display:inline-block;animation:oarise .35s ease-out .12s both}
+.pl-slot.oa-just{animation:oakept .6s ease-out}
+@media (prefers-reduced-motion:reduce){
+  .oa-inR,.oa-inL,.oa-up,.pl-sheet,body.sheet-open #chipbox,.pl-dim,#sheetbg,#oawelcome,#oawelcome.out,.oa-just .oa-tick,.oa-just .oa-txt,.pl-slot.oa-just{animation:none!important}
+}
+</style>
+<script>
+/* ===== Batch 14 · step 3 =====
+   Decorates what the renderers produce (it never changes their HTML strings), so every earlier
+   wrapper keeps working: icon tiles, empty screens, the "In My plans" tick, tab motion, and the
+   one-time welcome screen in front of the first setup. */
+(function(){
+  const P='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">',E='</svg>';
+  const I={
+    concerts:'<path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+    classical:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 19v-5M12 19v-5M16 19v-5M7 5v9h2V5M15 5v9h2V5"/>',
+    theatre:'<path d="M5 4h14v7a7 7 0 0 1-14 0z"/><path d="M8.5 9h2M13.5 9h2M9 13.5a3.5 3.5 0 0 0 6 0"/>',
+    comedy:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
+    film:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M8.5 5l-2 4.5M13.5 5l-2 4.5M18.5 5l-2 4.5"/>',
+    exhibitions:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 16 5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="8.5" r="1.5"/>',
+    talks:'<path d="M4 5h16v10.5H10L6 19v-3.5H4z"/><path d="M8 9h8M8 12h5"/>',
+    meet:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a4.5 4.5 0 0 1 4.5 5"/>',
+    networking:'<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 7h7M7.3 9.2l3.5 6.6M16.7 9.2l-3.5 6.6"/>',
+    language:'<path d="M3.5 4.5h11v7.5h-6L5.5 14.5V12h-2z"/><path d="M14.5 8.5h6V16h-2v2.5L15.5 16h-5v-2"/>',
+    games:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>',
+    dating:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    party:'<circle cx="12" cy="13" r="6.5"/><path d="M12 3v3.5M5.5 13h13M12 6.5c-2.2 2-2.2 11 0 13M12 6.5c2.2 2 2.2 11 0 13"/>',
+    food:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2 1-3.5 4-3.5 8h3.5"/>',
+    festivals:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+    markets:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    sportsplay:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6.2 5.8c2.6 2.2 2.6 10.2 0 12.4M17.8 5.8c-2.6 2.2-2.6 10.2 0 12.4"/>',
+    sportswatch:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3.2 4M16 6h3a3 3 0 0 1-3.2 4M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/>',
+    outdoors:'<path d="M3 19l6-10 4 6 3-4 5 8z"/>',
+    yoga:'<circle cx="12" cy="5.5" r="2"/><path d="M12 8.5v5.5M6 11l6 3 6-3M5 19.5c2-2 4.5-3 7-3s5 1 7 3"/>',
+    creative:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.5-2.2-.5-1.3.3-2.3 1.7-2.3H17a3.5 3.5 0 0 0 3.5-3.5c0-4.9-3.8-9-8.5-9z"/><circle cx="8" cy="11" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/>',
+    /* trips */
+    lake:'<path d="M3 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M12 3.5v10M12 3.5l5.5 8H12M11 6.5 7 11.5h4"/>',
+    mountain:'<path d="M3 19l6-10 4 6 3-4 5 8z"/>',
+    city:'<path d="M3.5 9 12 4l8.5 5M5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8M3.5 20h17"/>',
+    village:'<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+    wine:'<path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M12 13v7M8.5 20.5h7"/>',
+    /* screens */
+    plan:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+    hidden:'<path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.4 6.4C4.6 7.6 3.2 9.6 2.5 12c1 2.5 4.5 7 9.5 7 1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    ticket:'<path d="M4 8.5V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3.5a2.5 2.5 0 0 0 0-5z"/>',
+    check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  };
+  const svg=k=>P+(I[k]||I.ticket)+E;
+  const GRP={concerts:"cul",classical:"cul",theatre:"cul",comedy:"cul",film:"cul",exhibitions:"cul",talks:"cul",
+    meet:"ppl",networking:"ppl",language:"ppl",games:"ppl",dating:"ppl",
+    party:"out",food:"out",festivals:"out",markets:"out",
+    sportsplay:"act",sportswatch:"act",outdoors:"act",yoga:"act",creative:"act",
+    lake:"cul",mountain:"act",city:"ppl",village:"act",wine:"out"};
+  const tile=(k,cls)=>'<span class="oi'+(GRP[k]?' g-'+GRP[k]:'')+(cls?' '+cls:'')+'" aria-hidden="true" data-oi="'+k+'">'+svg(k)+'</span>';
+  window.OA_ICON={svg,tile,I};
+  /* the most specific interest wins, so a jazz night reads as a concert, not as "meet people" */
+  const ORDER=["film","classical","theatre","comedy","concerts","exhibitions","talks","language","networking","games","dating","markets","festivals","party","food","sportswatch","sportsplay","yoga","creative","outdoors","meet"];
+  let idx=null,idxN=-1;
+  function evById(id){try{if(!idx||idxN!==ALL_EVENTS.length){idx=new Map();(ALL_EVENTS||EVENTS).forEach(e=>idx.set(e.id,e));idxN=ALL_EVENTS.length}}catch(x){return null}return idx.get(id)||null}
+  function iconFor(e){if(!e)return null;if(e.film)return "film";if(e.hike)return "outdoors";
+    let s=null;try{s=window.OA&&OA.tags?OA.tags(e):null}catch(x){}
+    if(s&&s.size){for(const k of ORDER)if(s.has(k))return k}
+    const t=((e._pk||"")+" "+(e.cat||[]).join(" ")).toLowerCase();
+    if(/film|cin/.test(t))return "film";if(/concert|music|jazz/.test(t))return "concerts";if(/theat/.test(t))return "theatre";if(/exhib|culture/.test(t))return "exhibitions";if(/march|market/.test(t))return "markets";if(/fete|festival/.test(t))return "festivals";if(/rencontre/.test(t))return "meet";if(/corps|sport/.test(t))return "sportsplay";
+    return null}
+  const FROMTEXT=[[/^(film|cinema)/i,"film"],[/^(concert|jazz|live music)/i,"concerts"],[/^(opera|ballet|classical)/i,"classical"],[/^(theatre|play)/i,"theatre"],[/^(stand-up|comedy)/i,"comedy"],[/^exhibition/i,"exhibitions"],[/market/i,"markets"],[/^hike|walk/i,"outdoors"]];
+  function guessFromMeta(t){for(const [r,k] of FROMTEXT)if(r.test(t||""))return k;return null}
 
+  /* ---------- empty screens ---------- */
+  function oe(ic,title,text,btn,row){return '<div class="oe'+(row?' row':'')+'"><span class="oe-ic" aria-hidden="true">'+svg(ic)+'</span><div>'+(title?'<h3>'+title+'</h3>':'')+(text?'<p>'+text+'</p>':'')+(row?(btn||''):'')+'</div>'+(row?'':(btn||''))+'</div>'}
+  function emptyFor(p){const t=p.textContent||"";
+    if(/No events match your search/.test(t)){const q=(typeof state!=="undefined"&&state.q)||"";
+      return oe("search",'No match for “'+esc(q)+'”',"Try a shorter word"+(ui.city!=="both"?", or search both cities":"")+".",ui.city!=="both"?'<button class="oe-go" data-oeboth>Search both cities</button>':'',true)}
+    if(/No plans yet/.test(t))return oe("plan","Nothing planned yet","Tap “＋ My plans” on anything you like and it lands here, with a reminder on the day.",'<button class="oe-go" data-oeplan>See this weekend’s plan</button>');
+    if(/Everything here is hidden/.test(t))return oe("hidden","Everything here is hidden","Turn on “Hidden events” in Filters to see them again.",'',true);
+    if(/Nothing (here with these filters|listed for your interests)/.test(t)||/No trips match/.test(t))return oe(/interests/.test(t)?"moon":"filter",/interests/.test(t)?"A quiet day":"Nothing with these filters",/interests/.test(t)?"Nothing for your interests here.":"Try removing a filter.",/filters/.test(t)&&!/trips/i.test(t)?'<button class="oe-go" data-clearfilters="1">Clear filters</button>':'',true);
+    if(/aren't out yet|No English screenings/.test(t))return oe("film",/aren't out/.test(t)?"Not out yet":"No English screenings left",t.replace(/^No English screenings left on this day\.?/,"Try another day."),'',true);
+    return null}
 
+  /* ---------- decorate ---------- */
+  let busy=false;
+  function decorate(){if(busy)return;busy=true;try{
+    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const k=iconFor(evById(id))||guessFromMeta((b.querySelector(".ev-s")||{}).textContent);
+      if(!k)return;const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k))});
+    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const k=iconFor(evById(s&&s.dataset.ev))||guessFromMeta((b.querySelector(".pl-m")||{}).textContent);
+      if(!k)return;b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k))});
+    document.querySelectorAll("#onb [data-mood]:not([data-oi-done]),#onb [data-dating]:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const l=document.createElement("span");l.className="oi-l";while(b.firstChild)l.appendChild(b.firstChild);b.appendChild(l);b.insertAdjacentHTML("afterbegin",tile(b.dataset.mood||"dating"))});
+    document.querySelectorAll(".trip-ic:not([data-oi-done])").forEach(s=>{s.dataset.oiDone="1";const em=s.textContent.trim();const k={"⛵":"lake","⛰️":"mountain","⛰":"mountain","🏛️":"city","🏛":"city","🏡":"village","🍇":"wine"}[em];
+      if(!k)return;s.className="trip-ic oi g-"+GRP[k];s.innerHTML=svg(k)});
+    document.querySelectorAll("#agenda p.empty,#trips p.empty,#myplans p.mp-empty,#cinebox p.empty,#agenda .citycol p.empty").forEach(p=>{const h=emptyFor(p);if(h)p.outerHTML=h});
+    /* a day with nothing for you, only "+ N outside your interests" */
+    document.querySelectorAll("#agenda .day:not(.allwe)").forEach(d=>{if(d.dataset.oiQuiet||d.querySelector(".ev,.oe,.citycols"))return;const c=d.querySelector(":scope>.cutmore");if(!c)return;d.dataset.oiQuiet="1";
+      const w=document.createElement("div");w.innerHTML=oe("moon","A quiet day","Nothing for your interests today.","",true);const card=w.firstChild;card.querySelector("div").appendChild(c);d.appendChild(card)});
+    /* "In My plans": a tick instead of the ✓ character, and a pop when it was just added */
+    document.querySelectorAll(".goundo:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const t=b.textContent.replace(/^✓\s*/,"");b.innerHTML='<span class="oa-tick" aria-hidden="true">'+svg("check")+'</span><span class="oa-txt">'+esc(t)+'</span>';
+      if(just&&Date.now()-just.t<2500&&b.dataset.go===just.id){b.classList.add("oa-just");just=null}});
+    if(just&&just.slot&&Date.now()-just.t<2500){const u=document.querySelector('[data-plunkeep="'+CSS.escape(just.slot)+'"]');if(u){const s=u.closest(".pl-slot");if(s){s.classList.remove("oa-just");void s.offsetWidth;s.classList.add("oa-just")}just=null}}
+  }catch(x){console.warn("b14 decorate",x)}finally{busy=false}}
+  let just=null;
+  document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest(".gocta[data-go],[data-plkeep],[data-oeplan],[data-oeboth]");if(!t)return;
+    if(t.matches(".gocta"))just={id:t.dataset.go,t:Date.now()};
+    else if(t.dataset.plkeep)just={slot:t.dataset.plkeep,t:Date.now()};
+    else if(t.hasAttribute("data-oeplan")){ev.preventDefault();const b=document.querySelector('nav.tabs [data-tab="plan"]');if(b)b.click()}
+    else if(t.hasAttribute("data-oeboth")){ev.preventDefault();const b=document.querySelector('#cityseg [data-city="both"]');if(b)b.click()}},true);
+  let q=0;const mo=new MutationObserver(()=>{if(busy||q)return;q=requestAnimationFrame(()=>{q=0;decorate()})});
+  mo.observe(document.querySelector(".wrap")||document.body,{childList:true,subtree:true});
+  mo.observe(document.body,{childList:true});
+  /* #onb lives on body; watch its subtree as soon as it appears */
+  const mo2=new MutationObserver(()=>{const o=document.getElementById("onb");if(o&&!o.dataset.oiWatch){o.dataset.oiWatch="1";mo.observe(o,{childList:true,subtree:true})}});mo2.observe(document.body,{childList:true});
+  decorate();
 
+  /* ---------- motion: tabs slide toward the side you tapped, cards rise in ---------- */
+  const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){return false}};
+  const order=b=>{const L=[...document.querySelectorAll("nav.tabs button")];return L.indexOf(b)};
+  let cur=null;
+  function curBtn(){return document.querySelector('nav.tabs .tab-plans[aria-pressed="true"]')||document.querySelector('nav.tabs [aria-selected="true"]')}
+  document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("nav.tabs button");if(!b)return;cur=curBtn();
+    const from=order(cur),to=order(b);if(from===to||RM())return;const dir=to>from?"oa-inR":"oa-inL";
+    setTimeout(()=>{const els=["planview","agenda","trips","myplans","picks"].map(i=>document.getElementById(i)).filter(x=>x&&!x.hidden&&x.offsetParent!==null);
+      els.forEach(x=>{x.classList.remove("oa-inR","oa-inL");void x.offsetWidth;x.classList.add(dir);x.addEventListener("animationend",()=>x.classList.remove(dir),{once:true})});
+      rise()},0)},true);
+  function rise(){if(RM())return;const L=[...document.querySelectorAll("#planview .pl-slot,#agenda .ev,#trips .trip,#myplans .mp-item,#myplans .mp-next")].filter(x=>x.offsetParent!==null);
+    const vh=innerHeight;let n=0;L.forEach(x=>{const r=x.getBoundingClientRect();if(r.top>vh||r.bottom<0||n>=6)return;x.style.animationDelay=(40+n*50)+"ms";n++;x.classList.remove("oa-up");void x.offsetWidth;x.classList.add("oa-up");
+      x.addEventListener("animationend",()=>{x.classList.remove("oa-up");x.style.animationDelay=""},{once:true})})}
+
+  /* ---------- welcome screen, once, before the very first setup ---------- */
+  function isNew(){try{return !S.home&&!(S.likes||[]).length&&!S.prof&&!localStorage.getItem("oa-home")}catch(x){return !S.home}}
+  let welcomed=false;
+  const _os=openSetup;
+  openSetup=function(){if(window.__inviting||welcomed||!isNew()||document.getElementById("onb"))return _os.apply(this,arguments);
+    welcomed=true;const args=arguments,self=this;
+    const w=document.createElement("div");w.id="oawelcome";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-labelledby","oaw-h");
+    w.innerHTML='<div class="w-top"><img src="icon-192.png" alt="" width="88" height="88"><div><h1 id="oaw-h">Out &amp; About</h1><p class="w-lede">Everything on in Geneva and Zurich, picked for you.</p></div>'+
+      '<ul><li>'+svg("plan")+'<span>Ready-made plans for evenings and weekends</span></li><li>'+svg("heart")+'<span>Only what matches your interests</span></li><li>'+svg("meet")+'<span>Invite friends with one link</span></li></ul></div>'+
+      '<div class="w-bot"><button class="w-go" type="button">Get started</button><span class="w-note">Takes one minute. No account needed.</span></div>';
+    document.body.appendChild(w);
+    const go=w.querySelector(".w-go");try{go.focus({preventScroll:true})}catch(x){}
+    go.addEventListener("click",()=>{_os.apply(self,args);if(RM()){w.remove();return}w.classList.add("out");setTimeout(()=>w.remove(),230)});
+  };
+})();
+</script>
 
 </body></html>
