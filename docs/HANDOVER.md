@@ -367,4 +367,7 @@ produce (a MutationObserver on `.wrap`, body and `#onb`), so no earlier wrapper 
   card content at 32 px, 16 inside sections, 24 between sections. `.pl-chips` stays full-bleed (margin 0 -16px).
 - Review: first pass "Fix first" (film rows got the mic, quiet-day title styled as a sticky header, ~45 wrong icons,
   squeezed titles at 320/375, setup overflow at 320). All fixed; re-check **Ship**. Saved state byte-identical after load.
-- Not done in step 3, on purpose: weather emoji and the 🐕 marker stay emoji; the filter chips have no icons.
+- Owner follow-up (6 Dec): Plan's "⚙︎ What I like" is now a pill "My preferences" (46 px, same as the segment;
+  "Preferences" under 370 px; the segment says "Evenings" under 420 px). Settings button renamed to match. Dog, weather
+  (sun/cloud/rain/drop/umbrella) and 📍 emoji are swapped for line icons by `swapEmoji()` on text nodes (titles/attributes
+  keep the emoji). Other emoji (👍👎 rating, 🔔, 📅, 🚆, 🎬, 🎲…) are still emoji; filter chips have no icons.

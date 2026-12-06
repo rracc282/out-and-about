@@ -1050,7 +1050,7 @@ html[data-theme="dark"] .toast>span::before,html[data-theme="dark"] .toast butto
     <p class="lbl" style="margin-top:14px" id="pushlbl" hidden>Notifications</p>
     <div id="pushbox"></div>
     <p class="lbl" style="margin-top:14px">Preferences</p>
-    <button class="aclear" id="prefsbtn" style="margin:2px 0 4px">Preferences: who, interests, never show me</button>
+    <button class="aclear" id="prefsbtn" style="margin:2px 0 4px">My preferences: who, interests, never show me</button>
     <p class="lbl" style="margin-top:14px">Install</p>
     <p class="acctnote" id="installnote"></p>
   </div>
@@ -3578,7 +3578,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(ui.planAll){const r=build(ctx).find(x=>x.s.key===ui.planAll);if(r)return allView(r,ctx)}
     const ds=ctx==="we"?weRange():wkDays();const res=build(ctx);const dm=dontMiss(ctx);
     const chips=MOODS.map(([k,n])=>'<button class="pl-chip" data-plmood="'+k+'" aria-pressed="'+c.moods.includes(k)+'">'+n+'</button>').join("");
-    let h='<div class="pl-top"><div class="pl-ctx"><button data-plctx="we" aria-pressed="'+(ctx==="we")+'">Weekend</button><button data-plctx="wk" aria-pressed="'+(ctx==="wk")+'"><span class="lg">Weekday evenings</span><span class="sm">Evenings</span></button></div><button class="pl-tune" data-pltune>⚙︎ What I like</button></div>'+
+    let h='<div class="pl-top"><div class="pl-ctx"><button data-plctx="we" aria-pressed="'+(ctx==="we")+'">Weekend</button><button data-plctx="wk" aria-pressed="'+(ctx==="wk")+'"><span class="lg">Weekday evenings</span><span class="sm">Evenings</span></button></div><button class="pl-tune" data-pltune aria-label="My preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lg">My preferences</span><span class="sm">Preferences</span></button></div>'+
       '<h2 class="pl-h">'+(ctx==="we"?"Your weekend":"Your week")+'</h2><p class="pl-sub">'+dLbl(ds[0])+' – '+dLbl(ds[ds.length-1])+' · '+(city()==="zh"?"Zurich":"Geneva")+(ctx==="wk"?" · evenings":"")+'</p>'+
       (P.legacy?'<button class="pl-ask" data-pltune><b>Make this plan yours</b><span>Who do you go out with, what you enjoy, your free evenings · 30 seconds</span></button>':'')+
       '<div class="pl-who">'+WHO.map(([k,n])=>'<button data-plwho="'+k+'" aria-pressed="'+(c.who===k)+'"><span class="lg">'+n+'</span><span class="sm">'+n.replace(/^With (my )?/,"").replace(/^./,x=>x.toUpperCase())+'</span></button>').join("")+'</div><div class="pl-chips">'+chips+'</div>'+
@@ -4229,6 +4229,18 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
 #trips>.hikes{margin-top:24px!important}
 #myplans>.mp-head{margin:0 0 16px!important}
 #myplans>.sh-bar{margin:0 0 16px!important}
+/* "My preferences" on the Plan tab: a proper pill, same height as the segment beside it */
+#planview .pl-tune{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+#planview .pl-tune svg{width:18px;height:18px;fill:none;stroke:var(--lake);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#planview .pl-tune .sm{display:none}
+@media (max-width:419px){#planview .pl-ctx .lg{display:none}#planview .pl-ctx .sm{display:inline}}
+@media (max-width:369px){#planview .pl-tune .lg{display:none}#planview .pl-tune .sm{display:inline}#planview .pl-tune{padding:0 10px 0 8px;gap:4px;font-size:13px}#planview .pl-ctx button{padding-inline:10px!important;font-size:13px!important}}
+/* dog, weather and place markers: line icons instead of emoji */
+.emi{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;vertical-align:-.2em;flex:0 0 auto}
+.emi svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.emi.e-sun{color:var(--sun)}.emi.e-rain,.emi.e-drop,.emi.e-umb,.emi.e-cloud{color:var(--lake)}.emi.e-pin{color:var(--red)}
+#picks .emi,.pick .emi,.todayplan .emi,[class*="band"] .emi{color:inherit}
+.ev-ic .emi,.dogicon .emi{width:20px;height:20px;color:var(--muted)}
 /* motion */
 @keyframes oainR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 @keyframes oainL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
@@ -4296,7 +4308,14 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
     hidden:'<path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.4 6.4C4.6 7.6 3.2 9.6 2.5 12c1 2.5 4.5 7 9.5 7 1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
     ticket:'<path d="M4 8.5V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3.5a2.5 2.5 0 0 0 0-5z"/>',
-    check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+    check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    cloud:'<path d="M8.5 3.5v1.2M3.5 8.5h1.2M5 5l.9.9M12 5l-.9.9"/><path d="M5.6 11.4A3.5 3.5 0 1 1 11.9 8"/><path d="M8 19.5h9.5a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8.3 13 3.3 3.3 0 0 0 8 19.5z"/>',
+    rain:'<path d="M7.5 15.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.2 3.4 3.4 0 0 1-.7 6.8z"/><path d="M8.5 18.5l-1 2M12.5 18.5l-1 2M16.5 18.5l-1 2"/>',
+    drop:'<path d="M12 3.5s-5.5 6-5.5 10a5.5 5.5 0 0 0 11 0c0-4-5.5-10-5.5-10z"/>',
+    umb:'<path d="M21 12a9 9 0 0 0-18 0z"/><path d="M12 12v6.5a2 2 0 0 0 4 0M12 3v-.5"/>',
+    pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.25"/>',
+    dog:'<path d="M8.5 5.5C6 5 3.5 7 3.5 10.5c0 1.5 1 2.5 2.5 2.5l1-1.5"/><path d="M15.5 5.5c2.5-.5 5 1.5 5 5 0 1.5-1 2.5-2.5 2.5l-1-1.5"/><path d="M8.5 5.5c2.2-1 4.8-1 7 0 1 2 1.5 4.5 1.5 7a5 5 0 0 1-10 0c0-2.5.5-5 1.5-7z"/><circle cx="10" cy="11" r=".6" fill="currentColor"/><circle cx="14" cy="11" r=".6" fill="currentColor"/><path d="M11 14.5h2l-1 1.2z" fill="currentColor"/>'
   };
   const svg=k=>P+(I[k]||I.ticket)+E;
   const GRP={concerts:"cul",classical:"cul",theatre:"cul",comedy:"cul",film:"cul",exhibitions:"cul",talks:"cul",
@@ -4326,6 +4345,14 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
   const FROMTEXT=[[/^(film|cinema)/i,"film"],[/^(concert|jazz|live music)/i,"concerts"],[/^(opera|ballet|classical)/i,"classical"],[/^(theatre|play)/i,"theatre"],[/^(stand-up|comedy)/i,"comedy"],[/^exhibition/i,"exhibitions"],[/market/i,"markets"],[/^(hike|walk)/i,"outdoors"]];
   function guessFromMeta(t){for(const [r,k] of FROMTEXT)if(r.test(t||""))return k;return null}
 
+  /* ---------- emoji → line icons (dog, weather, place) ---------- */
+  const EMI=[["🐕","dog","Dog friendly"],["☀️","sun","Sunny"],["☀","sun","Sunny"],["⛅","cloud","Some cloud"],["🌧️","rain","Rain"],["🌧","rain","Rain"],["💧","drop","Chance of rain"],["☔","umb","Rain likely"],["📍","pin","Here"]];
+  const EMRX=new RegExp("("+EMI.map(x=>x[0].replace(/[\ufe0f]/g,"\ufe0f?")).join("|")+")\ufe0f?","g");
+  const emiHTML=ch=>{const c=ch.replace(/\ufe0f/g,"");const m=EMI.find(x=>x[0].replace(/\ufe0f/g,"")===c);return m?'<span class="emi e-'+m[1]+'" role="img" aria-label="'+m[2]+'">'+svg(m[1])+'</span>':ch};
+  function swapEmoji(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName)||p.closest(".emi,#legend"))return NodeFilter.FILTER_REJECT;EMRX.lastIndex=0;return EMRX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+    const L=[];while(w.nextNode())L.push(w.currentNode);
+    L.forEach(n=>{const f=document.createElement("span");f.innerHTML=esc(n.nodeValue).replace(EMRX,m=>emiHTML(m));const fr=document.createDocumentFragment();while(f.firstChild)fr.appendChild(f.firstChild);n.parentNode.replaceChild(fr,n)})}
+
   /* ---------- empty screens ---------- */
   function oe(ic,title,text,btn,row){return '<div class="oe'+(row?' row':'')+'"><span class="oe-ic" aria-hidden="true">'+svg(ic)+'</span><div>'+(title?'<p class="oe-t">'+title+'</p>':'')+(text?'<p>'+text+'</p>':'')+(row?(btn||''):'')+'</div>'+(row?'':(btn||''))+'</div>'}
   function emptyFor(p){const t=p.textContent||"";
@@ -4346,6 +4373,7 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     document.querySelectorAll("#onb [data-mood]:not([data-oi-done]),#onb [data-dating]:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const l=document.createElement("span");l.className="oi-l";while(b.firstChild)l.appendChild(b.firstChild);b.appendChild(l);b.insertAdjacentHTML("afterbegin",tile(b.dataset.mood||"dating"))});
     document.querySelectorAll(".trip-ic:not([data-oi-done])").forEach(s=>{s.dataset.oiDone="1";const em=s.textContent.trim();const k={"⛵":"lake","⛰️":"mountain","⛰":"mountain","🏛️":"city","🏛":"city","🏡":"village","🍇":"wine"}[em];
       if(!k)return;s.className="trip-ic oi g-"+GRP[k];s.innerHTML=svg(k)});
+    swapEmoji(document.querySelector(".wrap"));swapEmoji(document.getElementById("plsheet"));swapEmoji(document.getElementById("onb"));
     document.querySelectorAll("#agenda p.empty,#trips p.empty,#myplans p.mp-empty,#cinebox p.empty,#agenda .citycol p.empty").forEach(p=>{const h=emptyFor(p);if(h)p.outerHTML=h});
     document.querySelectorAll("#agenda .citycol>.oe.row+.cutmore").forEach(c=>{c.previousElementSibling.querySelector("div").appendChild(c)});
     /* a day with nothing for you, only "+ N outside your interests" */
