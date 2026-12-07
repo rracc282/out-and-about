@@ -4584,11 +4584,19 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   function initRails(){document.querySelectorAll(".pl-rail:not([data-ready])").forEach(r=>{r.dataset.ready="1";const i=+r.dataset.i||0;
       const prev=r.style.scrollSnapType;r.style.scrollSnapType="none";r.scrollLeft=i*step(r);r.style.scrollSnapType=prev;setPos(r,i);
       let t=0;r.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const shown=+r.dataset.shown;const j=Math.round(r.scrollLeft/step(r));setPos(r,Math.min(j,shown));
-        const atEnd=r.scrollLeft>=r.scrollWidth-r.clientWidth-2;if(atEnd)setPos(r,shown);
+        const atEnd=r.scrollLeft>=r.scrollWidth-r.clientWidth-2;if(atEnd){setPos(r,shown);return}
         if(j<shown&&j!==+r.dataset.i){r.dataset.i=j;SW()[r.dataset.rail]=j;
           /* later slots depend on this one (no repeats across the day): redraw them once the swipe has settled */
-          clearTimeout(rt);rt=setTimeout(()=>{if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".pl-rail"))return;render()},450)}},120)},{passive:true})})}
-  let rt=0;
+          clearTimeout(rt);rt=setTimeout(redraw,450)}},120)},{passive:true});
+      r.addEventListener("scroll",()=>{lastScroll=Date.now()},{passive:true})})}
+  let rt=0,lastScroll=0,down=false;
+  ["pointerdown","touchstart"].forEach(t=>document.addEventListener(t,()=>{down=true},{passive:true,capture:true}));
+  ["pointerup","pointercancel","touchend","touchcancel"].forEach(t=>document.addEventListener(t,()=>{down=false},{passive:true,capture:true}));
+  /* never rebuild a rail under her finger, mid-scroll, or while she is on a rail with the keyboard */
+  function redraw(){if(down||Date.now()-lastScroll<300||(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".pl-rail"))){clearTimeout(rt);rt=setTimeout(redraw,300);return}
+    /* keep any rail she left at "See all" there */
+    const ends=[...document.querySelectorAll(".pl-rail")].filter(r=>r.scrollLeft>=r.scrollWidth-r.clientWidth-2&&r.scrollLeft>0).map(r=>r.dataset.rail);
+    render();ends.forEach(k=>{const r=document.querySelector('.pl-rail[data-rail="'+CSS.escape(k)+'"]');if(r){r.scrollLeft=r.scrollWidth;setPos(r,+r.dataset.shown)}})}
   new MutationObserver(initRails).observe(document.body,{childList:true,subtree:true});
   /* a button on card j acts on card j, even if the rail hasn't settled yet */
   document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-plj],[data-plnext]");if(!b)return;

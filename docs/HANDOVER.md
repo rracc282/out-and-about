@@ -395,6 +395,8 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   `window.OA_PLPICK(key)` = current pick. Swiping sets swaps[key]=j silently, then redraws ~0.5 s after it settles
   (later slots avoid repeats, so their lists change). A tap on card j sets swaps[key]=j and checks OA_PLPICK(key)
   is that card's event; if the list moved it searches for it, else re-renders with a toast and does nothing.
+  Redraw waits while a finger is down or a rail scrolled <300 ms ago; a rail left at "See all" stays there.
   "Next ›" scrolls one card. End of rail = "See all N".
 - Review: first pass Fix first (later rail acting on the wrong event after a swipe; Next week had no chips; chips
-  narrowed search; rail never reached "See all"). All fixed.
+  narrowed search; rail never reached "See all"). All fixed; re-check found the redraw undid "See all" and could
+  rebuild a rail mid-swipe; both fixed.
