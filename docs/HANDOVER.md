@@ -7,7 +7,7 @@ Live app: https://rracc282.github.io/out-and-about/ (repo rracc282/out-and-about
 1. Build each batch on a branch `batch-N` and push it (not live).
 2. Test with Playwright (Chromium at /opt/pw-browsers/chromium; block network with `page.route`; `page.clock.install` to fake the date). Check iPhone sizes 393, 375 and 320 px, light and dark.
 3. Independent review ("challenger"): a fresh agent does three passes: (a) the owner's phone walkthrough first, (b) a code read of the diff, (c) a data sweep, then the walkthrough again. Findings are tagged blocker / should-fix / nit; verdict Ship / Fix first. Then one short re-check after fixes. Only for batches that change looks or behaviour.
-4. Merge to `main` and push = publish. Bump the cache name in `sw.js` (currently oa-v90) on every publish.
+4. Merge to `main` and push = publish. Bump the cache name in `sw.js` (currently oa-v99) on every publish.
 5. Never put secrets in the repo (Supabase secret key, database password). Event names stay in their original language; the interface is in English.
 
 ## Code map
@@ -341,3 +341,38 @@ answer · 77 in English, as a notification: Thursday (weekend) and Sunday (week)
   Religious & spiritual, Politics & activism); old Never choices that are now interests are removed and that interest
   left unticked (prof.m14). Interests shown as 4 collapsible groups with a summary of what's picked. Dog question
   starts unanswered. Address: home city field, "+ Add an address in <other city>".
+
+## Batch 14 (PR #4, branch `batch-14`) · step 3, the new look, 6 Dec
+All in the last `<style>`+`<script>` pair at the end of index.html ("Batch 14"). It only DECORATES what the renderers
+produce (a MutationObserver on `.wrap`, body and `#onb`), so no earlier wrapper changed. Idempotent via `data-oi-done`.
+- **Icons (67):** `OA_ICON.I` holds one line set (24 box, 1.75 stroke), shown as tinted tiles (`.oi g-cul|g-ppl|g-out|g-act`,
+  light+dark vars `--t-*`). Tiles on Explore/Culture rows (40 px; 32 px under 420 px with a 56 px date column), Plan cards,
+  setup interests + Dating (hidden under 360 px, they overflowed), trip-type emoji. **Not** on cinema rows (`.cfilm`).
+  `OA_ICON.iconFor(e)`: the event's kind label `_pk` first (call `OA.tags` first, it fills `_pk`), tags only as fallback,
+  generic ticket when nothing matches. Sweep over 994 events: every kind label maps to one icon. Remaining wrong picks are
+  wrong labels in the source data (Pickleball = "Dance night", "Vide appartement" = "Wellbeing session", "Mic Drop
+  Thursday" = "Market / fair"). Tile colours are fixed per group and ignore the palette (Red/Forest…), on purpose.
+- **Empty screens (66):** `p.empty`/`.mp-empty` are swapped for `.oe` cards: My plans (button → Plan tab), search no
+  match (button → Both cities), hidden, filters ("Clear filters" only when `activeFilters()`), cinema, and "A quiet day"
+  for a day/city column with nothing for your interests (its "+ N outside your interests" moves inside). Card titles are
+  `p.oe-t`, never h3 — `.day h3` is a sticky day header. Known: a single-city day where everything is cut is not drawn
+  at all (batch-11 renderer), so the quiet card only appears in Both mode or city columns. Accepted.
+- **Welcome (68):** wraps `openSetup` (outermost). Shown once per page load only for brand-new users (no home, likes,
+  prof, oa-home); never for the prefs check or during an invite (`__inviting`; invite first, welcome after). Back while it
+  is up leaves the app, same as main's first-run setup.
+- **Motion (68):** tick pop on "In My plans · undo" and a pulse on a kept Plan card (click recorded, applied after
+  re-render), tab content slides toward the tapped tab, first 6 visible cards rise, sheets (`.pl-sheet`, filter sheet)
+  slide up. All off under prefers-reduced-motion.
+- **Spacing:** rules under "8-pt grid" in that style block. Measured with tests/space2.py: every top-level block at 16 px,
+  card content at 32 px, 16 inside sections, 24 between sections. `.pl-chips` stays full-bleed (margin 0 -16px).
+- Review: first pass "Fix first" (film rows got the mic, quiet-day title styled as a sticky header, ~45 wrong icons,
+  squeezed titles at 320/375, setup overflow at 320). All fixed; re-check **Ship**. Saved state byte-identical after load.
+- Owner follow-up (6 Dec): Plan's "⚙︎ What I like" is now a pill "My preferences" (46 px, same as the segment;
+  "Preferences" under 370 px; the segment says "Evenings" under 420 px). Settings button renamed to match. Dog, weather
+  (sun/cloud/rain/drop/umbrella) and 📍 emoji are swapped for line icons by `swapEmoji()` on text nodes (titles/attributes
+  keep the emoji). Then also 👍👎 🔔 ⚠ ☰ 🎲 🎬 🥾 ⬇ 🚶 🚋 📅 — `swapEmoji` now walks the whole body (toasts and message
+  cards live outside .wrap). WhatsApp share texts keep their emoji on purpose (they leave the app). Filter chips: no icons.
+- Owner, 6 Dec: every "＋ My plans" action is now "I’m going" (typographic ’, no escaping); the undo state stays
+  "✓ In My plans · undo"; toast "Added to My plans" unchanged. Short list (teal band) cards get white 32 px tiles
+  (phones only). "Updated …" uses the body font. Parked for step 4: three mislabelled source events (Pickleball =
+  "Dance night", "Vide appartement" = "Wellbeing session", "Mic Drop Thursday" = "Market / fair").

@@ -1050,7 +1050,7 @@ html[data-theme="dark"] .toast>span::before,html[data-theme="dark"] .toast butto
     <p class="lbl" style="margin-top:14px" id="pushlbl" hidden>Notifications</p>
     <div id="pushbox"></div>
     <p class="lbl" style="margin-top:14px">Preferences</p>
-    <button class="aclear" id="prefsbtn" style="margin:2px 0 4px">Preferences: who, interests, never show me</button>
+    <button class="aclear" id="prefsbtn" style="margin:2px 0 4px">My preferences: who, interests, never show me</button>
     <p class="lbl" style="margin-top:14px">Install</p>
     <p class="acctnote" id="installnote"></p>
   </div>
@@ -2058,7 +2058,7 @@ function evHTML(e,p){
     const also=others.length?'<p class="also">'+others.map(id=>esc((R.names[id]&&R.names[id].name)||"A friend")).join(", ")+(others.length>1?' are':' is')+' going too</p>':'';
     const site=siteOf(e);
     const tk=TICKETS[e.id]&&!isDead(TICKETS[e.id])?TICKETS[e.id]:null;const tix=tk?'<a class="lnk tix" href="'+tk+'" target="_blank" rel="noopener">'+(tk===site?'Tickets & info ↗':'Tickets ↗')+'</a>':(e.book?'<a class="lnk tix" href="'+site+'" target="_blank" rel="noopener">Book ↗</a>':'');
-    const go=g?'<button class="goundo" data-go="'+e.id+'">✓ In My plans · undo</button><a class="lnk cal" href="'+calURL(e)+'" target="_blank" rel="noopener" aria-label="Add to calendar" title="Add to calendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></a>':'<button class="gocta" data-go="'+e.id+'">＋ My plans</button>';
+    const go=g?'<button class="goundo" data-go="'+e.id+'">✓ In My plans · undo</button><a class="lnk cal" href="'+calURL(e)+'" target="_blank" rel="noopener" aria-label="Add to calendar" title="Add to calendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></a>':'<button class="gocta" data-go="'+e.id+'">I’m going</button>';
     const moreOpen=ui.more===e.id;
     det='<div class="ev-detail" id="det-'+e.id+'"><p class="desc">'+esc(e.desc)+'</p><div class="ev-meta">'+meta.map(m=>'<span>'+m+'</span>').join("")+'</div>'+clash+also+
       '<div class="acts">'+go+tix+'<a class="lnk" data-share="'+e.id+'" href="'+inviteURL(e)+'" target="_blank" rel="noopener">Share</a>'+(e.src||!TICKETS[e.id]?'':'')+'<button class="morebtn" data-more="'+e.id+'" aria-expanded="'+moreOpen+'" aria-label="More options">⋯</button></div>'+(moreOpen?moreHTML(e):'')+noteHTML(e)+'</div>';
@@ -3017,7 +3017,7 @@ document.addEventListener("click",ev=>{const n=ev.target.closest(".period-note")
 function swipeList(){const P=PERIODS.find(p=>p.id==="we1");return EVENTS.filter(e=>P&&e.day>=P.from&&e.day<=P.to&&inCity(e)&&!isPast(e)&&!hidden.has(e.id)&&!goingSet.has(e.id)&&!isDel(e)).sort((a,z)=>evScore(z)-evScore(a)).slice(0,25)}
 function openSwipe(){const L=swipeList();let i=0;const o=document.createElement("div");o.id="swipe";document.body.appendChild(o);
   const draw=()=>{const e=L[i];if(!e){o.innerHTML='<div class="sw-card sw-end"><h3>That\'s everything for this weekend</h3><p>Your saved ones are in ✓ My plans.</p><button class="sw-close">Done</button></div>';return}
-    const w=wxOf(e.day,cityOf(e));o.innerHTML='<div class="sw-top"><span>'+(i+1)+' / '+L.length+'</span><button class="sw-close" aria-label="Close">✕</button></div><div class="sw-card" id="swc"><small>'+esc(dateLbl(e))+' · '+esc((e.when.split(" · ")[1]||""))+(w?' · '+wxIcon(w[1])+' '+w[0]+'°':'')+'</small><h3>'+(e.dog&&hasDog()?'🐕 ':'')+esc(e.title)+'</h3><p class="sw-pl">'+esc(e.place||"")+' · '+(e.free?'Free':esc(e.price||""))+'</p><p>'+esc((e.desc||"").slice(0,260))+'</p></div><div class="sw-btns"><button class="sw-no">👎 Not for me</button><button class="sw-skip">Skip</button><button class="sw-yes">＋ My plans</button></div><p class="sw-hint">Swipe right to go, left for not for me</p><button class="sw-pick">🎲 Just pick one for me</button>'};
+    const w=wxOf(e.day,cityOf(e));o.innerHTML='<div class="sw-top"><span>'+(i+1)+' / '+L.length+'</span><button class="sw-close" aria-label="Close">✕</button></div><div class="sw-card" id="swc"><small>'+esc(dateLbl(e))+' · '+esc((e.when.split(" · ")[1]||""))+(w?' · '+wxIcon(w[1])+' '+w[0]+'°':'')+'</small><h3>'+(e.dog&&hasDog()?'🐕 ':'')+esc(e.title)+'</h3><p class="sw-pl">'+esc(e.place||"")+' · '+(e.free?'Free':esc(e.price||""))+'</p><p>'+esc((e.desc||"").slice(0,260))+'</p></div><div class="sw-btns"><button class="sw-no">👎 Not for me</button><button class="sw-skip">Skip</button><button class="sw-yes">I’m going</button></div><p class="sw-hint">Swipe right to go, left for not for me</p><button class="sw-pick">🎲 Just pick one for me</button>'};
   const act=v=>{const e=L[i];if(!e)return;if(v==="yes"){goingSet.add(e.id);hidden.delete(e.id);ensureHist(e.id)}else if(v==="no"){hidden.add(e.id);S.nope=S.nope||{};S.nope[e.id]={c:e.cat||[],p:e.place||"",g:e.grp||GRP[e.rep||e.id]||e.src||""}}persist();i++;draw()};
   draw();
   o.addEventListener("click",ev=>{if(ev.target.closest(".sw-close")){o.remove();render();return}if(ev.target.closest(".sw-pick")){o.remove();render();pickForMe();const pr=document.getElementById("pickresult");if(pr)setTimeout(()=>pr.scrollIntoView({block:"center",behavior:"smooth"}),50);return}if(ev.target.closest(".sw-yes"))act("yes");else if(ev.target.closest(".sw-no"))act("no");else if(ev.target.closest(".sw-skip"))act("skip")});
@@ -3158,7 +3158,7 @@ function dayWx(d,c){const w=wxOf(d,c);if(!w)return "";const wet=w[1]>=50;return 
 })();
 function placeFooter(){const plans=!!state.going,tab=plans?"plans":ui.tab;document.body.dataset.view=tab;
   if(ui.tab==="trips"&&plans){ui.tab="this"}
-  const ag=document.getElementById("agenda");if(plans&&ag&&!EVENTS.some(e=>goingSet.has(e.id)&&!isPast(e)))ag.innerHTML='<p class="empty">No plans yet. Tap <b>✓ I\'m going</b> on any event and it appears here, with a reminder on the day.</p>'}
+  const ag=document.getElementById("agenda");if(plans&&ag&&!EVENTS.some(e=>goingSet.has(e.id)&&!isPast(e)))ag.innerHTML='<p class="empty">No plans yet. Tap <b>I’m going</b> on any event and it appears here, with a reminder on the day.</p>'}
 
 setTimeout(placeFooter,50);
 
@@ -3184,7 +3184,7 @@ function tripPlanBody(t,d){const w=(TWX[t.id]||{})[d];const end=t.kind==="weeken
 function renderMyPlans(){let el=document.getElementById("myplans");if(!el){el=document.createElement("section");el.id="myplans";const ag=document.getElementById("agenda");ag.parentNode.insertBefore(el,ag)}
   const it=myItems();const city=c=>'<span class="mp-city">'+(c==="zh"?"Zurich":"Geneva")+'</span>';
   let h='<div class="mp-head"><h2>My plans</h2><span>'+(it.length?it.length+' coming up':'')+'</span></div>';
-  if(!it.length)h+='<p class="mp-empty">No plans yet. Tap <b>＋ My plans</b> on any event (in Plan or Explore) and it appears here, with a reminder on the day.</p>';
+  if(!it.length)h+='<p class="mp-empty">No plans yet. Tap <b>I’m going</b> on any event (in Plan or Explore) and it appears here, with a reminder on the day.</p>';
   else{const n=it[0];
     if(n.k==="ev"){const e=n.e;h+='<div class="mp-next"><div class="mp-k">Next up · '+dayHead(n.day)+(n.t?' · '+n.t:'')+'</div><b>'+esc(e.title)+'</b><div class="mp-pl">'+esc(e.place||"")+'</div><div class="mp-acts"><a href="'+dirURL(e)+'" target="_blank" rel="noopener">Directions</a><button data-mpdetail="'+esc(e.id)+'">Details</button><a href="'+inviteURL(e)+'" target="_blank" rel="noopener" data-share="'+esc(e.id)+'">Share</a></div></div>'}
     else if(n.k==="film"){const x=n.x,c=(window.CINE&&CINE.cinemas[x.c])||{n:x.cn,q:""};h+='<div class="mp-next"><div class="mp-k">Next up · '+dayHead(n.day)+' · '+x.tm+'</div><b>'+esc(x.t)+'</b><div class="mp-pl">'+esc(c.n+(c.q?", "+c.q:""))+'</div><div class="mp-acts"><a href="'+mapsURL(c.n+", "+(c.q||""))+'" target="_blank" rel="noopener">Directions</a>'+(x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">Book</a>':'')+'</div></div>'}
@@ -3240,7 +3240,7 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
       const sel=ui.cineSel&&ui.cineSel.startsWith(f.id+"|")?ui.cineSel.split("|"):null;
       const selShow=sel&&shows.find(s=>s[0]===sel[1]&&s[1]===sel[2]&&s[2]===sel[3]);
       const going=sel&&(S.films||[]).some(x=>x.k===ui.cineSel);
-      h+=sel&&selShow?'<div class="acts"><button data-filmgo="'+esc(ui.cineSel)+'">'+(going?'✓ In My plans · undo':'＋ My plans · '+sel[3])+'</button><a href="'+esc(selShow[4])+'" target="_blank" rel="noopener">Book ↗</a><button data-filmshare="'+esc(f.id)+'">Share</button></div>'
+      h+=sel&&selShow?'<div class="acts"><button data-filmgo="'+esc(ui.cineSel)+'">'+(going?'✓ In My plans · undo':'I’m going · '+sel[3])+'</button><a href="'+esc(selShow[4])+'" target="_blank" rel="noopener">Book ↗</a><button data-filmshare="'+esc(f.id)+'">Share</button></div>'
         :'<p class="hint">Tap a time to book it or add it to My plans.</p><div class="acts"><button data-filmshare="'+esc(f.id)+'">Share</button><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(f.t+" trailer")+'" target="_blank" rel="noopener">Trailer ↗</a></div>';
       h+='</div>'}
     return h+'</article>'}
@@ -3315,7 +3315,7 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
     return '<div class="prog"><div class="prog-h">Programme</div><div class="prog-days">'+days.map(x=>'<button class="chip" data-progday="'+esc(u.id+"|"+x)+'" aria-pressed="'+(x===d)+'">'+dl(x)+'</button>').join("")+'</div>'+
       K.filter(e=>e.day===d).map(e=>{const t=(String(e.when).match(/\d{1,2}:\d{2}/)||[""])[0];const op=ui.progOpen===e.id;const g=goingSet.has(e.id);
         return '<div class="prog-row'+(op?' open':'')+'"><button class="prog-sum" data-progopen="'+esc(e.id)+'"><span class="prog-t">'+(t||"·")+'</span><span class="prog-main"><b>'+esc(e.title)+'</b><span class="prog-d">'+esc(String(e.desc||"").replace(/^Part of [^.]{3,80}\.\s*/,""))+'</span></span></button>'+
-          '<div class="prog-acts"><button data-proggo="'+esc(e.id)+'">'+(g?'✓ In My plans · undo':'＋ My plans')+'</button>'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">Book ↗</a>':'')+'</div></div>'}).join("")+'</div>'}
+          '<div class="prog-acts"><button data-proggo="'+esc(e.id)+'">'+(g?'✓ In My plans · undo':'I’m going')+'</button>'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">Book ↗</a>':'')+'</div></div>'}).join("")+'</div>'}
   const _ev=evHTML;evHTML=function(e,p){let h=_ev(e,p);if(h.includes('aria-expanded="true"')&&EVENTS.some(x=>x.folded===e.id)){const pr=prog(e);if(pr)h=h.replace(/<\/article>$/,pr+'</article>')}return h};
   const keep=fn=>{const y=scrollY;fn();render();window.scrollTo(0,y)};
   document.addEventListener("click",ev=>{
@@ -3573,12 +3573,12 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     const e=r.pick.e;const tag=e.film?'<span class="pl-kind">Cinema</span>':e.p==="big"?'<span class="pl-kind book">Book ahead</span>':'';
     return '<div class="pl-slot pl-k-'+s.k+(r.going?' pl-on':r.kept?' pl-kept':'')+'" data-slot="'+s.key+'" data-ev="'+esc(e.id)+'">'+(r.going?'<span class="pl-badge">✓ In My plans</span>':'')+head+
       '<button class="pl-body" data-plmenu="'+s.key+'"><span class="pl-t">'+esc(e.title)+'</span>'+tag+'<span class="pl-m">'+esc(meta(e))+'</span>'+(why(e)?'<span class="pl-w">'+esc(why(e))+'</span>':'')+'</button>'+
-      '<div class="pl-acts"><button data-plswap="'+s.key+'"'+(r.n<2||r.going?' disabled':'')+'>↻ Swap'+(r.n>1?' <small>'+(r.n-1)+'</small>':'')+'</button>'+(r.going?'<button class="on" data-plunkeep="'+s.key+'">Remove</button>':'<button data-plkeep="'+s.key+'">＋ My plans</button>')+'<button class="x" data-plnope="'+s.key+'">Not for me</button></div></div>'}
+      '<div class="pl-acts"><button data-plswap="'+s.key+'"'+(r.n<2||r.going?' disabled':'')+'>↻ Swap'+(r.n>1?' <small>'+(r.n-1)+'</small>':'')+'</button>'+(r.going?'<button class="on" data-plunkeep="'+s.key+'">Remove</button>':'<button data-plkeep="'+s.key+'">I’m going</button>')+'<button class="x" data-plnope="'+s.key+'">Not for me</button></div></div>'}
   function view(){if(ui.planAuto&&ui.planCtx==="wk"&&!(prof().eves||[]).length)ui.planCtx="we";const ctx=ui.planCtx||"we";const c=cur(ctx);const P=prof();
     if(ui.planAll){const r=build(ctx).find(x=>x.s.key===ui.planAll);if(r)return allView(r,ctx)}
     const ds=ctx==="we"?weRange():wkDays();const res=build(ctx);const dm=dontMiss(ctx);
     const chips=MOODS.map(([k,n])=>'<button class="pl-chip" data-plmood="'+k+'" aria-pressed="'+c.moods.includes(k)+'">'+n+'</button>').join("");
-    let h='<div class="pl-top"><div class="pl-ctx"><button data-plctx="we" aria-pressed="'+(ctx==="we")+'">Weekend</button><button data-plctx="wk" aria-pressed="'+(ctx==="wk")+'"><span class="lg">Weekday evenings</span><span class="sm">Evenings</span></button></div><button class="pl-tune" data-pltune>⚙︎ What I like</button></div>'+
+    let h='<div class="pl-top"><div class="pl-ctx"><button data-plctx="we" aria-pressed="'+(ctx==="we")+'">Weekend</button><button data-plctx="wk" aria-pressed="'+(ctx==="wk")+'"><span class="lg">Weekday evenings</span><span class="sm">Evenings</span></button></div><button class="pl-tune" data-pltune aria-label="My preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lg">My preferences</span><span class="sm">Preferences</span></button></div>'+
       '<h2 class="pl-h">'+(ctx==="we"?"Your weekend":"Your week")+'</h2><p class="pl-sub">'+dLbl(ds[0])+' – '+dLbl(ds[ds.length-1])+' · '+(city()==="zh"?"Zurich":"Geneva")+(ctx==="wk"?" · evenings":"")+'</p>'+
       (P.legacy?'<button class="pl-ask" data-pltune><b>Make this plan yours</b><span>Who do you go out with, what you enjoy, your free evenings · 30 seconds</span></button>':'')+
       '<div class="pl-who">'+WHO.map(([k,n])=>'<button data-plwho="'+k+'" aria-pressed="'+(c.who===k)+'"><span class="lg">'+n+'</span><span class="sm">'+n.replace(/^With (my )?/,"").replace(/^./,x=>x.toUpperCase())+'</span></button>').join("")+'</div><div class="pl-chips">'+chips+'</div>'+
@@ -3589,7 +3589,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
       r._short=true;o+=card(r,ctx)});return o})():'<p class="empty">'+(ctx==="wk"?((prof().eves||[]).length?'No free evenings left this week.':'You haven\'t picked any free evenings yet.')+' Set them in <button class="pl-lnk" data-pltune>⚙︎ Preferences</button>.':'This weekend is over. The next one appears on Monday.')+'</p>';
     const n=res.filter(r=>r.pick&&!r.skip&&!r.cont).length;
     const nk=res.filter(r=>r.pick&&!r.skip&&!r.cont&&r.going).length;
-    if(n)h+=(nk?'<button class="pl-cta" data-plcal="kept"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> Put my '+nk+' plan'+(nk>1?'s':'')+' in my calendar</button><button class="pl-cal" data-plopenplans>See My plans</button>'+(nk<n?'<button class="pl-lnk pl-all" data-pladd="all">or add all '+n+' suggestions</button>':''):'<p class="pl-hint first">Tap <b>＋ My plans</b> on the ones you like.</p><button class="pl-cal" data-pladd="all">Add all '+n+' to My plans</button>')+'<p class="pl-hint">Tap a card to move it, see all options for that slot, or open details. Everything else is in Explore.</p>';
+    if(n)h+=(nk?'<button class="pl-cta" data-plcal="kept"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> Put my '+nk+' plan'+(nk>1?'s':'')+' in my calendar</button><button class="pl-cal" data-plopenplans>See My plans</button>'+(nk<n?'<button class="pl-lnk pl-all" data-pladd="all">or add all '+n+' suggestions</button>':''):'<p class="pl-hint first">Tap <b>I’m going</b> on the ones you like.</p><button class="pl-cal" data-pladd="all">Add all '+n+' to My plans</button>')+'<p class="pl-hint">Tap a card to move it, see all options for that slot, or open details. Everything else is in Explore.</p>';
     return h}
   function allView(r,ctx){const s=r.s;const c=cur(ctx);const list=cands(s,ctx,c.moods,c.who);const f=ui.planAllF||"all";
     const cnt={};list.forEach(x=>tags(x.e).forEach(t=>cnt[t]=(cnt[t]||0)+1));
@@ -3614,7 +3614,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     const kd=key?key.split("|")[0]:"";const g=e.film?filmIn(e):(goingSet.has(e.id)&&(!key||goOn(e,kd)));const elsewhere=!e.film&&goingSet.has(e.id)&&!g;const desc=String(e.desc||"").trim();const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(e.place||e.title);
     const d=document.createElement("div");d.id="plsheet";d.innerHTML='<div class="pl-dim" data-plclose></div><div class="pl-sheet" role="dialog" aria-label="'+esc(e.title)+'"><div class="pl-grab"></div><h3>'+esc(e.title)+'</h3>'+(enLine(e)?'<p class="pl-en">In English: '+esc(enLine(e))+'</p>':'')+'<p>'+esc(meta(e))+'</p>'+
       '<div class="pl-info"><div><b>When</b> '+esc(e.dayEnd&&e.dayEnd>e.day?dLbl(e.day)+' – '+dLbl(e.dayEnd)+(e.when&&/\d:\d/.test(e.when)?' · '+e.when.replace(/^[A-Z][a-z]{2} \d{1,2} · /,""):''):e.when)+'</div><div><b>Where</b> '+esc(e.place||"")+(e.trip&&!isLocal(e)?' · '+esc(e.trip):'')+'</div>'+(e.price?'<div><b>Price</b> '+esc(e.price)+'</div>':'')+
-      (desc?'<p>'+esc(desc)+'</p>':'')+'</div><div class="pl-iacts">'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+(e.film?'Book':'More info'+(needsTicketSafe(e)?' & tickets':''))+'</a>':'')+'<a href="'+map+'" target="_blank" rel="noopener">Map</a><button data-plgo="'+esc(e.id)+'" data-plgod="'+esc(kd)+'" data-plgok="'+esc(key?key.split("|")[1]:"")+'" data-plswitch="'+(elsewhere?1:"")+'">'+(g?'✓ In My plans · undo':elsewhere?'＋ My plans on this day instead':'＋ My plans')+'</button>'+(e.film?(g?'<button data-shfilm="'+esc(e.film.k)+'">Invite a friend</button>':''):'<a href="#" data-shev="'+esc(e.id)+'" data-shd="'+esc(key?key.split("|")[0]:"")+'">Invite a friend</a>')+'</div>'+menu+'</div>';
+      (desc?'<p>'+esc(desc)+'</p>':'')+'</div><div class="pl-iacts">'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+(e.film?'Book':'More info'+(needsTicketSafe(e)?' & tickets':''))+'</a>':'')+'<a href="'+map+'" target="_blank" rel="noopener">Map</a><button data-plgo="'+esc(e.id)+'" data-plgod="'+esc(kd)+'" data-plgok="'+esc(key?key.split("|")[1]:"")+'" data-plswitch="'+(elsewhere?1:"")+'">'+(g?'✓ In My plans · undo':elsewhere?'I’m going on this day instead':'I’m going')+'</button>'+(e.film?(g?'<button data-shfilm="'+esc(e.film.k)+'">Invite a friend</button>':''):'<a href="#" data-shev="'+esc(e.id)+'" data-shd="'+esc(key?key.split("|")[0]:"")+'">Invite a friend</a>')+'</div>'+menu+'</div>';
     document.body.appendChild(d)}
   /* the English title as a hint, only when it really says something different (not names, not just capitals) */
   function enLine(e){let x=String(e.titleEn||"").trim();if(!x)return "";const n=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
@@ -3693,7 +3693,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(b=t.closest("[data-plallf]")){ui.planAllF=b.dataset.plallf;render();return}
     if(t.closest("[data-plback]")){ui.planAll=null;render();window.scrollTo({top:0});return}
     /* split on the FIRST ~ only: a film id is itself "film~<film>|<cinema>|<day>|<time>" */
-    if(b=t.closest("[data-plput]")){const raw=b.dataset.plput,cut=raw.indexOf("~");if(cut<0)return;const k=raw.slice(0,cut),id=raw.slice(cut+1);Object.entries(st()).forEach(([kk,v])=>{if(v&&v.id===id)delete st()[kk]});st()[k]={id};ui.planAll=null;persist();render();window.scrollTo({top:0});toast("Swapped into this plan. Tap ＋ My plans on it to keep it");return}
+    if(b=t.closest("[data-plput]")){const raw=b.dataset.plput,cut=raw.indexOf("~");if(cut<0)return;const k=raw.slice(0,cut),id=raw.slice(cut+1);Object.entries(st()).forEach(([kk,v])=>{if(v&&v.id===id)delete st()[kk]});st()[k]={id};ui.planAll=null;persist();render();window.scrollTo({top:0});toast("Swapped into this plan. Tap “I’m going” to keep it");return}
     if(b=t.closest("[data-plopen]")){const id=b.dataset.plopen;if(/^hike-/.test(id))openEv(id);else detail(id,null);return}
     if(b=t.closest("[data-pladd]")){addAll(ctx,b.dataset.pladd);return}
     if(t.closest("[data-plopenplans]")){openPlans(true);return}
@@ -3782,7 +3782,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
       if(ev.target.closest("[data-nmgo]")){const n=d.querySelector("#nmval").value.trim();if(n){try{localStorage.setItem("oa-name",n)}catch(e){}}close("shname");send(items)}})}
   function close(id){const d=document.getElementById(id);if(d)d.remove()}
   /* --- composer (from My plans) --- */
-  function composer(){{const _t=document.getElementById("toast");if(_t)_t.hidden=true}close("shsheet");const it=myItems();if(!it.length){toast("Add something with ＋ My plans first");return}
+  function composer(){{const _t=document.getElementById("toast");if(_t)_t.hidden=true}close("shsheet");const it=myItems();if(!it.length){toast("Tap “I’m going” on something first");return}
     const sel=new Set(it.map((x,i)=>i));const d=document.createElement("div");d.id="shsheet";
     const draw=()=>{d.innerHTML='<div class="pl-dim" data-shclose></div><div class="pl-sheet" role="dialog" aria-label="Share my plans"><div class="pl-grab"></div><h3>Share my plans</h3><p>Your friends get a link. Tapping it adds these to their My plans, and gets them the app if they don\'t have it yet.</p>'+
       '<label class="sh-name">Your name <input id="shname" maxlength="30" placeholder="e.g. Alex" value="'+esc(myName())+'"></label>'+
@@ -4138,8 +4138,320 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   try{render()}catch(e){}
 })();
 </script>
+<style>
+/* ===== Batch 14 · step 3: one icon set, empty screens, welcome, motion ===== */
+:root{--t-cul:#2d5ca8;--t-cul-bg:#e7eefa;--t-ppl:#1d7346;--t-ppl-bg:#e4f2ea;--t-out:#b3442c;--t-out-bg:#fbeae5;--t-act:#86580a;--t-act-bg:#f5edda;--t-gen:var(--lake);--t-gen-bg:var(--lake-soft);--welcome:#0f6e7f}
+html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-ppl-bg:#15301f;--t-out:#f2a490;--t-out-bg:#3a221c;--t-act:#e8c27e;--t-act-bg:#352a14;--welcome:#0b4f5b}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-ppl-bg:#15301f;--t-out:#f2a490;--t-out-bg:#3a221c;--t-act:#e8c27e;--t-act-bg:#352a14;--welcome:#0b4f5b}}
+.oi{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--t-gen-bg);color:var(--t-gen)}
+.oi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.oi.g-cul{background:var(--t-cul-bg);color:var(--t-cul)}.oi.g-ppl{background:var(--t-ppl-bg);color:var(--t-ppl)}
+.oi.g-out{background:var(--t-out-bg);color:var(--t-out)}.oi.g-act{background:var(--t-act-bg);color:var(--t-act)}
+/* event rows: time | tile | text | icons */
+.ev-sum>.oi{align-self:flex-start;margin-top:2px}
+.ev-sum:has(>.oi){grid-template-columns:68px 40px minmax(0,1fr) auto!important;column-gap:12px}
+@media (max-width:419px){.ev-sum>.oi{width:32px;height:32px;border-radius:10px}.ev-sum>.oi svg{width:18px;height:18px}.ev-sum:has(>.oi){grid-template-columns:56px 32px minmax(0,1fr) auto!important;column-gap:8px}.ev-sum .when{font-size:12px!important}}
+.cfilm .ev-sum>.oi{display:none}
+.cfilm .ev-sum:has(>.oi){grid-template-columns:58px minmax(0,1fr) auto!important}
+@media (max-width:359px){.ev-sum>.oi{width:32px;height:32px;border-radius:10px}.ev-sum>.oi svg{width:18px;height:18px}.ev-sum:has(>.oi){grid-template-columns:52px 32px minmax(0,1fr) auto!important;column-gap:8px}}
+/* plan cards: tile beside the title */
+.pl-slot>.pl-body{position:relative}
+.pl-body.has-oi{display:grid!important;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:start}
+.pl-body.has-oi>.oi{grid-row:1 / span 4}
+.pl-body.has-oi>:not(.oi){grid-column:2}
+/* setup: every interest has its icon */
+#onb :is([data-mood],[data-dating]){display:flex!important;align-items:center;gap:12px;text-align:left!important;justify-content:flex-start!important}
+#onb :is([data-mood],[data-dating])>.oi{width:32px;height:32px;border-radius:10px}
+#onb :is([data-mood],[data-dating])>.oi svg{width:18px;height:18px}
+@media (max-width:359px){#onb :is([data-mood],[data-dating])>.oi{display:none}}
+#onb .oi-l{display:flex;flex-direction:column;min-width:0}
+#onb .oi-l small{display:block;margin:2px 0 0!important;position:static!important}
+.trip-ic.oi{width:32px;height:32px;border-radius:10px;vertical-align:middle;margin-right:4px;font-size:0}
+.trip-ic.oi svg{width:18px;height:18px}
+/* empty screens */
+.oe{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 24px;margin:0 0 24px}
+.oe .oe-ic{width:64px;height:64px;border-radius:32px;background:var(--lake-soft);color:var(--lake);display:flex;align-items:center;justify-content:center}
+.oe .oe-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.oe .oe-t{margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:28px;color:var(--ink)}
+.oe p:not(.oe-t){margin:8px 0 0;font-size:15px;line-height:22px;color:var(--muted)}
+.oe .oe-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:var(--lake);color:var(--on-lake,#fff);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.oe.row{flex-direction:row;align-items:center;text-align:left;padding:16px;gap:16px;margin:0 0 8px}
+.oe.row .oe-ic{flex:0 0 48px;width:48px;height:48px;border-radius:24px}
+.oe.row .oe-ic svg{width:24px;height:24px}
+.oe.row .oe-t{font-family:var(--body);font-weight:700;font-size:16px;line-height:22px}
+.oe.row p:not(.oe-t){margin:4px 0 0;font-size:14px;line-height:20px}
+.oe.row .oe-go{margin-top:12px;min-height:40px;padding:0 16px;font-size:14px}
+.oe.row .cutmore{margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;color:var(--lake)!important;font:inherit;font-size:14px;line-height:20px;font-weight:600;text-align:left;min-height:0}
+/* welcome */
+#oawelcome{position:fixed;inset:0;z-index:2000;background:var(--welcome);color:#fff;overflow:auto;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 64px) 32px calc(env(safe-area-inset-bottom,0px) + 32px);font-family:var(--body)}
+#oawelcome .w-top{flex:1 0 auto;display:flex;flex-direction:column;gap:24px}
+#oawelcome img{width:88px;height:88px;border-radius:20px;display:block}
+#oawelcome h1{margin:0;font-family:var(--display);font-weight:400;font-size:40px;line-height:48px;color:#fff}
+#oawelcome .w-lede{margin:16px 0 0;font-size:18px;line-height:28px;color:#d6e9ed}
+#oawelcome ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+#oawelcome li{display:flex;gap:16px;align-items:center;font-size:16px;line-height:24px}
+#oawelcome li svg{flex:0 0 24px;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#oawelcome .w-bot{display:flex;flex-direction:column;gap:16px;padding-top:32px}
+#oawelcome .w-go{height:52px;border:0;border-radius:26px;background:#fff;color:#0f6e7f;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+#oawelcome .w-note{font-size:14px;line-height:20px;color:#bcdbe1;text-align:center}
+@media (max-height:700px){#oawelcome{padding-top:calc(env(safe-area-inset-top,0px) + 32px)}#oawelcome h1{font-size:34px;line-height:40px}#oawelcome .w-top{gap:16px}}
+#oawelcome.out{animation:oafadeout .22s ease-in both}
+/* 8-pt grid: 16 px edges and card padding, 16 inside a section, 24 between sections */
+.wrap>header.top{margin-bottom:16px!important}
+#planview,#exseg,#myplans,#trips,#filterpanel,#agenda,#picks{margin-top:0!important}
+#exseg{margin-bottom:16px!important}
+#picks{margin-bottom:24px!important;padding-left:16px!important;padding-right:16px!important}
+#picks{row-gap:16px!important}
+#picks .pick-block{margin-top:0!important}
+#picks .pick-block{row-gap:8px!important}#picks .picks-grid{margin-top:0!important}
+#filterpanel{margin-bottom:16px!important}
+#weekly{margin-top:24px!important}
+#agenda>.seg3{margin:0 0 16px!important}
+.period{padding-left:15px!important;padding-right:15px!important}
+#agenda>.period:first-child,#agenda>.searchnote+.period{margin-top:0!important}
+#picks>div:first-child{margin-bottom:0!important}
+.period>.period-note{margin:4px 0 0!important}
+.period>.day{margin-top:16px!important}
+#planview>.pl-top{margin:0!important}
+#planview>.pl-h{margin:16px 0 4px!important}
+#planview>.pl-sub{margin:0 0 16px!important}
+#planview>.pl-who{margin:0 0 8px!important}
+#planview>.pl-chips{margin:0 -16px 24px!important}
+#planview>.pl-day{margin:0 0 8px!important;padding-left:0!important;padding-right:0!important}
+#planview>.pl-slot{margin:0 0 12px!important}
+#planview>.pl-day:not(:first-of-type){margin-top:12px!important}
+#planview>.pl-hint.first{margin:12px 0 8px!important}
+#planview>.pl-cal{margin:0 0 8px!important}
+#planview>.pl-hint{margin-top:0!important}
+#trips>.tripfold{margin:8px 0 0!important}
+#trips>.tripgrid{margin-top:16px!important}
+#trips>.alltrips{margin-top:16px!important}
+#trips>.hikes{margin-top:24px!important}
+#myplans>.mp-head{margin:0 0 16px!important}
+#myplans>.sh-bar{margin:0 0 16px!important}
+/* "My preferences" on the Plan tab: a proper pill, same height as the segment beside it */
+#planview .pl-tune{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+#planview .pl-tune svg{width:18px;height:18px;fill:none;stroke:var(--lake);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#planview .pl-tune .sm{display:none}
+@media (max-width:419px){#planview .pl-ctx .lg{display:none}#planview .pl-ctx .sm{display:inline}}
+@media (max-width:369px){#planview .pl-tune .lg{display:none}#planview .pl-tune .sm{display:inline}#planview .pl-tune{padding:0 10px 0 8px;gap:4px;font-size:13px}#planview .pl-ctx button{padding-inline:10px!important;font-size:13px!important}}
+/* dog, weather and place markers: line icons instead of emoji */
+.emi{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;vertical-align:-.2em;flex:0 0 auto}
+.emi svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.emi.e-sun{color:var(--sun)}.emi.e-rain,.emi.e-drop,.emi.e-umb,.emi.e-cloud{color:var(--lake)}.emi.e-pin{color:var(--red)}
+#picks .emi,.pick .emi,.todayplan .emi,[class*="band"] .emi{color:inherit}
+.ev-ic .emi,.dogicon .emi{width:20px;height:20px;color:var(--muted)}
+.emi.e-warn{color:inherit}.emi.e-up{color:var(--go)}.emi.e-down{color:var(--red)}
+.toast .emi{color:inherit!important}
+/* short list tiles */
+.pick>.oi.on-band{background:rgba(255,255,255,.16);color:#fff;width:32px;height:32px;border-radius:10px}
+.pick>.oi.on-band svg{width:18px;height:18px}
+@media (max-width:640px){
+  .pick.has-oi{grid-template-columns:32px minmax(0,1fr) auto!important;column-gap:12px!important;padding:12px!important}
+  .pick.has-oi>.oi{grid-column:1;grid-row:1/4;align-self:center}
+  .pick.has-oi>.k,.pick.has-oi>b,.pick.has-oi>span:not(.oi){grid-column:2!important}
+  .pick.has-oi>.oi{grid-column:1!important}
+  .pick.has-oi::after{grid-column:3!important}
+}
+@media (min-width:641px){.pick>.oi.on-band{display:none}}
+/* "Updated …" in the normal font, not the typewriter one */
+.top .stamp,.top .stamp *{font-family:var(--body)!important;letter-spacing:0!important}
+/* motion */
+@keyframes oainR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes oainL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes oaup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes oasheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes oafade{from{opacity:0}to{opacity:1}}
+@keyframes oafadeout{from{opacity:1}to{opacity:0}}
+@keyframes oapop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes oarise{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes oakept{0%{box-shadow:0 0 0 0 var(--go)}100%{box-shadow:0 0 0 6px transparent}}
+.oa-inR{animation:oainR .28s ease-out both}.oa-inL{animation:oainL .28s ease-out both}
+.oa-up{animation:oaup .3s ease-out both}
+.pl-sheet,body.sheet-open #chipbox{animation:oasheet .32s cubic-bezier(.2,.8,.2,1) both}
+.pl-dim,#sheetbg:not([hidden]){animation:oafade .2s ease-out both}
+#oawelcome{animation:oafade .25s ease-out both}
+.oa-tick{display:inline-flex;vertical-align:-3px;margin-right:6px}
+.oa-tick svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.oa-just .oa-tick{animation:oapop .45s ease-out both}
+.oa-just .oa-txt{display:inline-block;animation:oarise .35s ease-out .12s both}
+.pl-slot.oa-just{animation:oakept .6s ease-out}
+@media (prefers-reduced-motion:reduce){
+  .oa-inR,.oa-inL,.oa-up,.pl-sheet,body.sheet-open #chipbox,.pl-dim,#sheetbg,#oawelcome,#oawelcome.out,.oa-just .oa-tick,.oa-just .oa-txt,.pl-slot.oa-just{animation:none!important}
+}
+</style>
+<script>
+/* ===== Batch 14 · step 3 =====
+   Decorates what the renderers produce (it never changes their HTML strings), so every earlier
+   wrapper keeps working: icon tiles, empty screens, the "In My plans" tick, tab motion, and the
+   one-time welcome screen in front of the first setup. */
+(function(){
+  const P='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">',E='</svg>';
+  const I={
+    concerts:'<path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+    classical:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 19v-5M12 19v-5M16 19v-5M7 5v9h2V5M15 5v9h2V5"/>',
+    theatre:'<path d="M5 4h14v7a7 7 0 0 1-14 0z"/><path d="M8.5 9h2M13.5 9h2M9 13.5a3.5 3.5 0 0 0 6 0"/>',
+    comedy:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
+    film:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M8.5 5l-2 4.5M13.5 5l-2 4.5M18.5 5l-2 4.5"/>',
+    exhibitions:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 16 5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="8.5" r="1.5"/>',
+    talks:'<path d="M4 5h16v10.5H10L6 19v-3.5H4z"/><path d="M8 9h8M8 12h5"/>',
+    meet:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a4.5 4.5 0 0 1 4.5 5"/>',
+    networking:'<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 7h7M7.3 9.2l3.5 6.6M16.7 9.2l-3.5 6.6"/>',
+    language:'<path d="M3.5 4.5h11v7.5h-6L5.5 14.5V12h-2z"/><path d="M14.5 8.5h6V16h-2v2.5L15.5 16h-5v-2"/>',
+    games:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>',
+    dating:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    party:'<circle cx="12" cy="13" r="6.5"/><path d="M12 3v3.5M5.5 13h13M12 6.5c-2.2 2-2.2 11 0 13M12 6.5c2.2 2 2.2 11 0 13"/>',
+    food:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2 1-3.5 4-3.5 8h3.5"/>',
+    festivals:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+    markets:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    sportsplay:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6.2 5.8c2.6 2.2 2.6 10.2 0 12.4M17.8 5.8c-2.6 2.2-2.6 10.2 0 12.4"/>',
+    sportswatch:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3.2 4M16 6h3a3 3 0 0 1-3.2 4M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/>',
+    outdoors:'<path d="M3 19l6-10 4 6 3-4 5 8z"/>',
+    yoga:'<circle cx="12" cy="5.5" r="2"/><path d="M12 8.5v5.5M6 11l6 3 6-3M5 19.5c2-2 4.5-3 7-3s5 1 7 3"/>',
+    creative:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.5-2.2-.5-1.3.3-2.3 1.7-2.3H17a3.5 3.5 0 0 0 3.5-3.5c0-4.9-3.8-9-8.5-9z"/><circle cx="8" cy="11" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/>',
+    /* trips */
+    lake:'<path d="M3 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M12 3.5v10M12 3.5l5.5 8H12M11 6.5 7 11.5h4"/>',
+    mountain:'<path d="M3 19l6-10 4 6 3-4 5 8z"/>',
+    city:'<path d="M3.5 9 12 4l8.5 5M5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8M3.5 20h17"/>',
+    village:'<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+    wine:'<path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M12 13v7M8.5 20.5h7"/>',
+    /* screens */
+    plan:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+    hidden:'<path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.4 6.4C4.6 7.6 3.2 9.6 2.5 12c1 2.5 4.5 7 9.5 7 1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    ticket:'<path d="M4 8.5V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3.5a2.5 2.5 0 0 0 0-5z"/>',
+    check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    cloud:'<path d="M8.5 3.5v1.2M3.5 8.5h1.2M5 5l.9.9M12 5l-.9.9"/><path d="M5.6 11.4A3.5 3.5 0 1 1 11.9 8"/><path d="M8 19.5h9.5a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8.3 13 3.3 3.3 0 0 0 8 19.5z"/>',
+    rain:'<path d="M7.5 15.5a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.2 3.4 3.4 0 0 1-.7 6.8z"/><path d="M8.5 18.5l-1 2M12.5 18.5l-1 2M16.5 18.5l-1 2"/>',
+    drop:'<path d="M12 3.5s-5.5 6-5.5 10a5.5 5.5 0 0 0 11 0c0-4-5.5-10-5.5-10z"/>',
+    umb:'<path d="M21 12a9 9 0 0 0-18 0z"/><path d="M12 12v6.5a2 2 0 0 0 4 0M12 3v-.5"/>',
+    pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.25"/>',
+    up:'<path d="M7 10.5v9.5H4.5v-9.5zM7 10.5l3.5-6.5a1.8 1.8 0 0 1 3.3 1.3L13 9.5h5.3a2 2 0 0 1 2 2.4l-1.3 6.4a2 2 0 0 1-2 1.7H7"/>',
+    down:'<g transform="rotate(180 12 12)"><path d="M7 10.5v9.5H4.5v-9.5zM7 10.5l3.5-6.5a1.8 1.8 0 0 1 3.3 1.3L13 9.5h5.3a2 2 0 0 1 2 2.4l-1.3 6.4a2 2 0 0 1-2 1.7H7"/></g>',
+    bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    warn:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+    list:'<path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/>',
+    dl:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>',
+    walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6-2.5-2.5L11 8l3 3 3 1M9.5 12.5 7 15M12 15l2.5 2 1 4"/>',
+    tram:'<rect x="5.5" y="3.5" width="13" height="14" rx="3"/><path d="M5.5 11h13M9 20.5l1.5-3M15 20.5l-1.5-3"/><circle cx="9" cy="14.5" r=".6" fill="currentColor"/><circle cx="15" cy="14.5" r=".6" fill="currentColor"/>',
+    dog:'<path d="M8.5 5.5C6 5 3.5 7 3.5 10.5c0 1.5 1 2.5 2.5 2.5l1-1.5"/><path d="M15.5 5.5c2.5-.5 5 1.5 5 5 0 1.5-1 2.5-2.5 2.5l-1-1.5"/><path d="M8.5 5.5c2.2-1 4.8-1 7 0 1 2 1.5 4.5 1.5 7a5 5 0 0 1-10 0c0-2.5.5-5 1.5-7z"/><circle cx="10" cy="11" r=".6" fill="currentColor"/><circle cx="14" cy="11" r=".6" fill="currentColor"/><path d="M11 14.5h2l-1 1.2z" fill="currentColor"/>'
+  };
+  const svg=k=>P+(I[k]||I.ticket)+E;
+  const GRP={concerts:"cul",classical:"cul",theatre:"cul",comedy:"cul",film:"cul",exhibitions:"cul",talks:"cul",
+    meet:"ppl",networking:"ppl",language:"ppl",games:"ppl",dating:"ppl",
+    party:"out",food:"out",festivals:"out",markets:"out",
+    sportsplay:"act",sportswatch:"act",outdoors:"act",yoga:"act",creative:"act",
+    lake:"cul",mountain:"act",city:"ppl",village:"act",wine:"out"};
+  const tile=(k,cls)=>'<span class="oi'+(GRP[k]?' g-'+GRP[k]:'')+(cls?' '+cls:'')+'" aria-hidden="true" data-oi="'+k+'">'+svg(k)+'</span>';
+  /* the most specific interest wins, so a jazz night reads as a concert, not as "meet people" */
+  /* the event's own kind label wins; tags are only the fallback (the review found tags alone gave
+     a photography course the stand-up mic and a play the film icon) */
+  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk)/,"theatre"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
+    [/^film/,"film"],[/^(exhibition|guided tour)/,"exhibitions"],[/^(talk|reading|discussion)/,"talks"],[/^language exchange/,"language"],[/^(singles)/,"dating"],[/^(social meetup|meeting people|pub crawl)/,"meet"],
+    [/^board games/,"games"],[/^(christmas market|market|craft market|flea market|farmers)/,"markets"],[/^festival/,"festivals"],[/^(party|dance night)/,"party"],[/^food/,"food"],
+    [/^(walk|hike)/,"outdoors"],[/^(wellbeing|dance class)/,"yoga"],[/^sport/,"sportsplay"],[/^(workshop|painting|drawing|craft|ceramics|photography|writing|arts)/,"creative"]];
+  const ORDER=["film","classical","concerts","theatre","comedy","exhibitions","talks","language","networking","games","dating","markets","festivals","party","food","sportswatch","sportsplay","yoga","creative","outdoors","meet"];
+  let idx=null,idxN=-1;
+  function evById(id){try{if(!idx||idxN!==ALL_EVENTS.length){idx=new Map();(ALL_EVENTS||EVENTS).forEach(e=>idx.set(e.id,e));idxN=ALL_EVENTS.length}}catch(x){return null}return idx.get(id)||null}
+  function iconFor(e){if(!e)return null;if(e.film)return "film";if(e.hike)return "outdoors";
+    let s=null;try{s=window.OA&&OA.tags?OA.tags(e):null}catch(x){}
+    const pk=String(e._pk||"").replace(/&amp;/g,"&").toLowerCase();for(const [r,k] of PK)if(r.test(pk))return k;
+    if(s&&s.size){for(const k of ORDER)if(s.has(k))return k}
+    const t=((e._pk||"")+" "+(e.cat||[]).join(" ")).toLowerCase();
+    if(/film|cin/.test(t))return "film";if(/concert|music|jazz/.test(t))return "concerts";if(/theat/.test(t))return "theatre";if(/exhib|culture/.test(t))return "exhibitions";if(/march|market/.test(t))return "markets";if(/fete|festival/.test(t))return "festivals";if(/rencontre/.test(t))return "meet";if(/corps|sport/.test(t))return "sportsplay";
+    return null}
+  window.OA_ICON={svg,tile,I,iconFor};
+  const FROMTEXT=[[/^(film|cinema)/i,"film"],[/^(concert|jazz|live music)/i,"concerts"],[/^(opera|ballet|classical)/i,"classical"],[/^(theatre|play)/i,"theatre"],[/^(stand-up|comedy)/i,"comedy"],[/^exhibition/i,"exhibitions"],[/market/i,"markets"],[/^(hike|walk)/i,"outdoors"]];
+  function guessFromMeta(t){for(const [r,k] of FROMTEXT)if(r.test(t||""))return k;return null}
 
+  /* ---------- emoji → line icons (dog, weather, place) ---------- */
+  const EMI=[["🐕","dog","Dog friendly"],["☀️","sun","Sunny"],["☀","sun","Sunny"],["⛅","cloud","Some cloud"],["🌧️","rain","Rain"],["🌧","rain","Rain"],["💧","drop","Chance of rain"],["☔","umb","Rain likely"],["📍","pin","Here"],["👍","up","Liked it"],["👎","down","Not for me"],["🔔","bell","Notification"],["⚠️","warn","Warning"],["⚠","warn","Warning"],["☰","list","List"],
+    ["🎲","games","Dice"],["🎬","film","Film"],["🥾","outdoors","Hike"],["⬇","dl","Download"],["🚶","walk","On foot"],["🚋","tram","By tram"],["📅","plan","Calendar"],["🗓️","plan","Calendar"],["🗓","plan","Calendar"]];
+  const EMRX=new RegExp("("+EMI.map(x=>x[0].replace(/[\ufe0f]/g,"\ufe0f?")).join("|")+")\ufe0f?","g");
+  const emiHTML=ch=>{const c=ch.replace(/\ufe0f/g,"");const m=EMI.find(x=>x[0].replace(/\ufe0f/g,"")===c);return m?'<span class="emi e-'+m[1]+'" role="img" aria-label="'+m[2]+'">'+svg(m[1])+'</span>':ch};
+  function swapEmoji(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName)||p.closest(".emi,#legend,#oawelcome"))return NodeFilter.FILTER_REJECT;EMRX.lastIndex=0;return EMRX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+    const L=[];while(w.nextNode())L.push(w.currentNode);
+    L.forEach(n=>{const f=document.createElement("span");f.innerHTML=esc(n.nodeValue).replace(EMRX,m=>emiHTML(m));const fr=document.createDocumentFragment();while(f.firstChild)fr.appendChild(f.firstChild);n.parentNode.replaceChild(fr,n)})}
 
+  /* ---------- empty screens ---------- */
+  function oe(ic,title,text,btn,row){return '<div class="oe'+(row?' row':'')+'"><span class="oe-ic" aria-hidden="true">'+svg(ic)+'</span><div>'+(title?'<p class="oe-t">'+title+'</p>':'')+(text?'<p>'+text+'</p>':'')+(row?(btn||''):'')+'</div>'+(row?'':(btn||''))+'</div>'}
+  function emptyFor(p){const t=p.textContent||"";
+    if(/No events match your search/.test(t)){const q=(typeof state!=="undefined"&&state.q)||"";
+      return oe("search",'No match for “'+esc(q)+'”',"Try a shorter word"+(ui.city!=="both"?", or search both cities":"")+".",ui.city!=="both"?'<button class="oe-go" data-oeboth>Search both cities</button>':'',true)}
+    if(/No plans yet/.test(t))return oe("plan","Nothing planned yet","Tap “I’m going” on anything you like and it lands here, with a reminder on the day.",'<button class="oe-go" data-oeplan>See this weekend’s plan</button>');
+    if(/Everything here is hidden/.test(t))return oe("hidden","Everything here is hidden","Turn on “Hidden events” in Filters to see them again.",'',true);
+    if(/Nothing (here with these filters|listed for your interests)/.test(t)||/No trips match/.test(t)){const af=typeof activeFilters==="function"&&!!activeFilters();
+      return oe(/interests/.test(t)?"moon":"filter",/interests/.test(t)?"A quiet day":af?"Nothing with these filters":"Nothing here yet",/interests/.test(t)?"Nothing for your interests here.":(typeof activeFilters==="function"&&activeFilters()?"Try removing a filter.":"Nothing listed here yet."),af&&/filters/.test(t)&&!/trips/i.test(t)?'<button class="oe-go" data-clearfilters="1">Clear filters</button>':'',true);}
+    if(/aren't out yet|No English screenings/.test(t))return oe("film",/aren't out/.test(t)?"Not out yet":"No English screenings left",t.replace(/^No English screenings left on this day\.?/,"Try another day."),'',true);
+    return null}
 
+  /* ---------- decorate ---------- */
+  let busy=false;
+  function decorate(){if(busy)return;busy=true;try{
+    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const k=b.dataset.film||b.closest(".cfilm")?"film":(iconFor(evById(id))||guessFromMeta((b.querySelector(".ev-s")||{}).textContent)||"ticket");const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k))});
+    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const k=iconFor(evById(s&&s.dataset.ev))||guessFromMeta((b.querySelector(".pl-m")||{}).textContent)||"ticket";b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k))});
+    document.querySelectorAll("#onb [data-mood]:not([data-oi-done]),#onb [data-dating]:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const l=document.createElement("span");l.className="oi-l";while(b.firstChild)l.appendChild(b.firstChild);b.appendChild(l);b.insertAdjacentHTML("afterbegin",tile(b.dataset.mood||"dating"))});
+    document.querySelectorAll(".trip-ic:not([data-oi-done])").forEach(s=>{s.dataset.oiDone="1";const em=s.textContent.trim();const k={"⛵":"lake","⛰️":"mountain","⛰":"mountain","🏛️":"city","🏛":"city","🏡":"village","🍇":"wine"}[em];
+      if(!k)return;s.className="trip-ic oi g-"+GRP[k];s.innerHTML=svg(k)});
+    swapEmoji(document.body);
+    /* short list: the same tiles, in white on the teal band */
+    document.querySelectorAll("#picks .pick:not([data-oi-done])").forEach(p=>{p.dataset.oiDone="1";const k=iconFor(evById(p.dataset.ev))||guessFromMeta((p.querySelector(".k")||{}).textContent)||"ticket";p.classList.add("has-oi");p.insertAdjacentHTML("afterbegin",tile(k,"on-band"))});
+    document.querySelectorAll("#agenda p.empty,#trips p.empty,#myplans p.mp-empty,#cinebox p.empty,#agenda .citycol p.empty").forEach(p=>{const h=emptyFor(p);if(h)p.outerHTML=h});
+    document.querySelectorAll("#agenda .citycol>.oe.row+.cutmore").forEach(c=>{c.previousElementSibling.querySelector("div").appendChild(c)});
+    /* a day with nothing for you, only "+ N outside your interests" */
+    document.querySelectorAll("#agenda .day:not(.allwe)").forEach(d=>{if(d.dataset.oiQuiet||d.querySelector(".ev,.oe,.citycols"))return;const c=d.querySelector(":scope>.cutmore");if(!c)return;d.dataset.oiQuiet="1";
+      const w=document.createElement("div");w.innerHTML=oe("moon","A quiet day","Nothing for your interests today.","",true);const card=w.firstChild;card.querySelector("div").appendChild(c);d.appendChild(card)});
+    /* "In My plans": a tick instead of the ✓ character, and a pop when it was just added */
+    document.querySelectorAll(".goundo:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const t=b.textContent.replace(/^✓\s*/,"");b.innerHTML='<span class="oa-tick" aria-hidden="true">'+svg("check")+'</span><span class="oa-txt">'+esc(t)+'</span>';
+      if(just&&Date.now()-just.t<2500&&b.dataset.go===just.id){b.classList.add("oa-just");just=null}});
+    if(just&&just.slot&&Date.now()-just.t<2500){const u=document.querySelector('[data-plunkeep="'+CSS.escape(just.slot)+'"]');if(u){const s=u.closest(".pl-slot");if(s){s.classList.remove("oa-just");void s.offsetWidth;s.classList.add("oa-just")}just=null}}
+  }catch(x){console.warn("b14 decorate",x)}finally{busy=false}}
+  let just=null;
+  document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest(".gocta[data-go],[data-plkeep],[data-oeplan],[data-oeboth]");if(!t)return;
+    if(t.matches(".gocta"))just={id:t.dataset.go,t:Date.now()};
+    else if(t.dataset.plkeep)just={slot:t.dataset.plkeep,t:Date.now()};
+    else if(t.hasAttribute("data-oeplan")){ev.preventDefault();const b=document.querySelector('nav.tabs [data-tab="plan"]');if(b)b.click()}
+    else if(t.hasAttribute("data-oeboth")){ev.preventDefault();const b=document.querySelector('#cityseg [data-city="both"]');if(b)b.click()}},true);
+  let q=0;const mo=new MutationObserver(()=>{if(busy||q)return;q=requestAnimationFrame(()=>{q=0;decorate()})});
+  mo.observe(document.querySelector(".wrap")||document.body,{childList:true,subtree:true});
+  mo.observe(document.body,{childList:true});
+  /* #onb lives on body; watch its subtree as soon as it appears */
+  const mo2=new MutationObserver(()=>{const o=document.getElementById("onb");if(o&&!o.dataset.oiWatch){o.dataset.oiWatch="1";mo.observe(o,{childList:true,subtree:true})}});mo2.observe(document.body,{childList:true});
+  decorate();
+
+  /* ---------- motion: tabs slide toward the side you tapped, cards rise in ---------- */
+  const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){return false}};
+  const order=b=>{const L=[...document.querySelectorAll("nav.tabs button")];return L.indexOf(b)};
+  let cur=null;
+  function curBtn(){return document.querySelector('nav.tabs .tab-plans[aria-pressed="true"]')||document.querySelector('nav.tabs [aria-selected="true"]')}
+  document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("nav.tabs button");if(!b)return;cur=curBtn();
+    const from=order(cur),to=order(b);if(from===to||RM())return;const dir=to>from?"oa-inR":"oa-inL";
+    setTimeout(()=>{const els=["planview","agenda","trips","myplans","picks"].map(i=>document.getElementById(i)).filter(x=>x&&!x.hidden&&x.offsetParent!==null);
+      els.forEach(x=>{x.classList.remove("oa-inR","oa-inL");void x.offsetWidth;x.classList.add(dir);x.addEventListener("animationend",()=>x.classList.remove(dir),{once:true})});
+      rise()},0)},true);
+  function rise(){if(RM())return;const L=[...document.querySelectorAll("#planview .pl-slot,#agenda .ev,#trips .trip,#myplans .mp-item,#myplans .mp-next")].filter(x=>x.offsetParent!==null);
+    const vh=innerHeight;let n=0;L.forEach(x=>{const r=x.getBoundingClientRect();if(r.top>vh||r.bottom<0||n>=6)return;x.style.animationDelay=(40+n*50)+"ms";n++;x.classList.remove("oa-up");void x.offsetWidth;x.classList.add("oa-up");
+      x.addEventListener("animationend",()=>{x.classList.remove("oa-up");x.style.animationDelay=""},{once:true})})}
+
+  /* ---------- welcome screen, once, before the very first setup ---------- */
+  function isNew(){try{return !S.home&&!(S.likes||[]).length&&!S.prof&&!localStorage.getItem("oa-home")}catch(x){return !S.home}}
+  let welcomed=false;
+  const _os=openSetup;
+  openSetup=function(){if(window.__inviting||welcomed||!isNew()||document.getElementById("onb"))return _os.apply(this,arguments);
+    welcomed=true;const args=arguments,self=this;
+    const w=document.createElement("div");w.id="oawelcome";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-labelledby","oaw-h");
+    w.innerHTML='<div class="w-top"><img src="icon-192.png" alt="" width="88" height="88"><div><h1 id="oaw-h">Out &amp; About</h1><p class="w-lede">Everything on in Geneva and Zurich, picked for you.</p></div>'+
+      '<ul><li>'+svg("plan")+'<span>Ready-made plans for evenings and weekends</span></li><li>'+svg("heart")+'<span>Only what matches your interests</span></li><li>'+svg("meet")+'<span>Invite friends with one link</span></li></ul></div>'+
+      '<div class="w-bot"><button class="w-go" type="button">Get started</button><span class="w-note">Takes one minute. No account needed.</span></div>';
+    document.body.appendChild(w);
+    const go=w.querySelector(".w-go");try{go.focus({preventScroll:true})}catch(x){}
+    go.addEventListener("click",()=>{_os.apply(self,args);if(RM()){w.remove();return}w.classList.add("out");setTimeout(()=>w.remove(),230)});
+  };
+})();
+</script>
 
 </body></html>
