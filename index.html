@@ -4339,7 +4339,10 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     language:'<path d="M3.5 4.5h11v7.5h-6L5.5 14.5V12h-2z"/><path d="M14.5 8.5h6V16h-2v2.5L15.5 16h-5v-2"/>',
     games:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>',
     dating:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    party:'<circle cx="12" cy="13" r="6.5"/><path d="M12 3v3.5M5.5 13h13M12 6.5c-2.2 2-2.2 11 0 13M12 6.5c2.2 2 2.2 11 0 13"/>',
+    /* owner, 8 Dec: the disco ball read as an odd globe: a glass with a music note for clubs and parties */
+    party:'<path d="M4 5h11l-5.5 6.5z"/><path d="M9.5 11.5V19M6.5 19.5h6"/><path d="M17.5 4v8"/><circle cx="16" cy="12.5" r="1.6"/><path d="M17.5 4l2.5 1"/>',
+    /* and a dancer for dance classes and dance nights (shown in the colour of the interest they belong to) */
+    dance:'<circle cx="14" cy="4.5" r="1.8"/><path d="M13 7.5l-2 6 3 3v4.5M11 13.5 7.5 20M12.5 9 8 7l-2.5 2M13 8.5l3.5 3L20 10"/>',
     food:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2 1-3.5 4-3.5 8h3.5"/>',
     festivals:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
     markets:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
@@ -4385,7 +4388,9 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     party:"out",food:"out",festivals:"out",markets:"out",
     sportsplay:"act",sportswatch:"act",outdoors:"act",yoga:"act",creative:"act",
     lake:"cul",mountain:"act",city:"ppl",village:"act",wine:"out"};
-  const tile=(k,cls)=>'<span class="oi'+(GRP[k]?' g-'+GRP[k]:'')+(cls?' '+cls:'')+'" aria-hidden="true" data-oi="'+k+'">'+svg(k)+'</span>';
+  const tile=(k,cls,v)=>'<span class="oi'+(GRP[k]?' g-'+GRP[k]:'')+(cls?' '+cls:'')+'" aria-hidden="true" data-oi="'+(v||k)+'">'+svg(v||k)+'</span>';
+  /* the picture can be more precise than the interest: a salsa night is "Nightclubs & parties" but shows a dancer */
+  const vis=e=>{const k=String((e&&e._pk)||"").toLowerCase();return /dance (night|class)|social danc|^bal\b|salsa|tango|swing|bachata|kizomba|ceilidh|folk danc/.test(k)?"dance":null};
   /* the most specific interest wins, so a jazz night reads as a concert, not as "meet people" */
   /* the event's own kind label wins; tags are only the fallback (the review found tags alone gave
      a photography course the stand-up mic and a play the film icon) */
@@ -4431,14 +4436,14 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
   /* ---------- decorate ---------- */
   let busy=false;
   function decorate(){if(busy)return;busy=true;try{
-    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const k=b.dataset.film||b.closest(".cfilm")?"film":(iconFor(evById(id))||guessFromMeta((b.querySelector(".ev-s")||{}).textContent)||"ticket");const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k))});
-    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const k=iconFor(evById(s&&s.dataset.ev))||guessFromMeta((b.querySelector(".pl-m")||{}).textContent)||"ticket";b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k))});
+    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const ev0=evById(id);const k=b.dataset.film||b.closest(".cfilm")?"film":(iconFor(ev0)||guessFromMeta((b.querySelector(".ev-s")||{}).textContent)||"ticket");const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k,null,vis(ev0)))});
+    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const ev0=evById(s&&s.dataset.ev);const k=iconFor(ev0)||guessFromMeta((b.querySelector(".pl-m")||{}).textContent)||"ticket";b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k,null,vis(ev0)))});
     document.querySelectorAll("#onb [data-mood]:not([data-oi-done]),#onb [data-dating]:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const l=document.createElement("span");l.className="oi-l";while(b.firstChild)l.appendChild(b.firstChild);b.appendChild(l);b.insertAdjacentHTML("afterbegin",tile(b.dataset.mood||"dating"))});
     document.querySelectorAll(".trip-ic:not([data-oi-done])").forEach(s=>{s.dataset.oiDone="1";const em=s.textContent.trim();const k={"⛵":"lake","⛰️":"mountain","⛰":"mountain","🏛️":"city","🏛":"city","🏡":"village","🍇":"wine"}[em];
       if(!k)return;s.className="trip-ic oi g-"+GRP[k];s.innerHTML=svg(k)});
     swapEmoji(document.body);
     /* short list: the same tiles, in white on the teal band */
-    document.querySelectorAll("#picks .pick:not([data-oi-done])").forEach(p=>{p.dataset.oiDone="1";const k=iconFor(evById(p.dataset.ev))||guessFromMeta((p.querySelector(".k")||{}).textContent)||"ticket";p.classList.add("has-oi");p.insertAdjacentHTML("afterbegin",tile(k,"on-band"))});
+    document.querySelectorAll("#picks .pick:not([data-oi-done])").forEach(p=>{p.dataset.oiDone="1";const k=iconFor(evById(p.dataset.ev))||guessFromMeta((p.querySelector(".k")||{}).textContent)||"ticket";p.classList.add("has-oi");p.insertAdjacentHTML("afterbegin",tile(k,"on-band",vis(evById(p.dataset.ev))))});
     document.querySelectorAll("#agenda p.empty,#trips p.empty,#myplans p.mp-empty,#cinebox p.empty,#agenda .citycol p.empty").forEach(p=>{const h=emptyFor(p);if(h)p.outerHTML=h});
     document.querySelectorAll("#agenda .citycol>.oe.row+.cutmore").forEach(c=>{c.previousElementSibling.querySelector("div").appendChild(c)});
     /* a day with nothing for you, only "+ N outside your interests" */
@@ -4646,5 +4651,17 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
 .tline .tlnk{display:inline-flex;align-items:center;gap:4px;color:var(--lake);font-weight:600;text-decoration:none;white-space:nowrap}
 .tline .tlnk .emi{color:inherit}
 </style>
+<style>
+/* owner, 8 Dec: Plan is the fast, decided-for-you view; choosing types and browsing belong in Explore.
+   Who you go out with and your interests live in My preferences. */
+#planview>.pl-who,#planview>.pl-chips,#planview>.pl-usual,#planview>.pl-hint.first{display:none!important}
+#planview>.pl-sub{margin-bottom:24px!important}
+</style>
+<script>
+/* "Don't miss · on now" moves below the plan: the plan comes first */
+(function(){const mv=()=>{const v=document.getElementById("planview");if(!v)return;const d=v.querySelector(":scope>.pl-dm");if(!d||d.dataset.moved)return;
+  const last=[...v.querySelectorAll(":scope>.pl-rs,:scope>.pl-slot,:scope>.pl-day")].pop();if(last){d.dataset.moved="1";last.after(d)}};
+  new MutationObserver(mv).observe(document.body,{childList:true,subtree:true});mv()})();
+</script>
 
 </body></html>
