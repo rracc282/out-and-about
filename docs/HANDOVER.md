@@ -441,6 +441,12 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   kursaal); each returns `{title,start,url,kind?,soldOut?}` and never throws. `place`/`geo` in sources.json are the
   hall's address, used for all its events (also for the Geneva Arena ICS feed). `curl:true` = fetch with curl
   (Z7, St. Jakobshalle, Kursaal answer Node's fetch with 403 / a stub page). One retry per hall page.
+  Raw items sort pin > far > rest, so the hall's copy wins duplicates every night. Far events in the next two weeks
+  go to their week period like everything else; later ones to "big" (`exhibit` never applies to far sources).
+  Same-URL nights within 14 days become one row with `dayEnd` and "Nights: …" in the description (`mergedRuns`
+  in the report). `inRun` only matches hand-written entries in the same city (Zurich ones sit after `const EVENTS_ZH`).
+  Hallenstadion reads `page/N/` until no new links (≤12 pages, 120 links) — but the live run still finds only ~12
+  events to late January; its later dates probably load another way. Worth a probe.
   `ev.so = 1` when the hall says sold out ("Complet", "Ausverkauft"). Hall concerts never get the dog tag.
   A hall night within 3 days of a hand-written entry with the same title (e.g. "Indochine", 15–17 Dec) is dropped
   (`inRun`); venue+day duplicates too.
@@ -449,6 +455,6 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   sport/fairs, filtered by title words.
 - **App** (index.html, "Batch 17" block). The big period is now "Book ahead · next 12 months". `book()` runs after
   render on Culture → Concerts & theatre: regroups the rows by month ("January 2027"), 6 per month + "Show N more",
-  region chips (ge → Geneva / Lausanne & Montreux; zh → Zurich / Basel & Bern; both → all four; remembered in
+  region by postcode, then map position, then the address's last part; rows open via focusEvent are never hidden; region chips (ge → Geneva / Lausanne & Montreux; zh → Zurich / Basel & Bern; both → all four; remembered in
   `oa-bkreg`), town after the type ("Concert · Lausanne"), "Sold out" tag. `isBigName` (highlighted rows) also
   covers St. Jakobshalle and Vaudoise aréna. Cache oa-v101.
