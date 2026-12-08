@@ -18,3 +18,11 @@ tsdb_zsc 403 https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=ZSC_Lio
 tsdb_fcz 403 https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=FC_Zurich 153
 tsdb_gc 403 https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=Grasshoppers 153
 geneve_com_sport 404 https://www.geneve.com/en/events?category=sport 225188
+servette_cal 200 https://servettefc.ch/equipe-premiere/calendrier/ 214684
+gshc_games 200 https://www.gshc.ch/game-center 362031
+zsc_spielplan 200 https://www.zsclions.ch/1-mannschaft/spielplan/ 186479
+fcz_spielplan 200 https://www.fcz.ch/pages/spielplan 707675
+amr_perf 200 https://www.amr-geneve.ch/performance?id=5656 31045
+amr_prog_next 200 https://www.amr-geneve.ch/programme?date=2027-01 41607
+nl_api 200 https://www.nationalleague.ch/api/games?season=2027 349371
+sfl_sched 404 https://sfl.ch/superleague/spielplan 101920
