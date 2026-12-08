@@ -1,8 +1,2 @@
-servette_cal https://servettefc.ch/equipe-premiere/calendrier/
-gshc_games https://www.gshc.ch/game-center
-zsc_spielplan https://www.zsclions.ch/1-mannschaft/spielplan/
-fcz_spielplan https://www.fcz.ch/pages/spielplan
-amr_perf https://www.amr-geneve.ch/performance?id=5656
-amr_prog_next https://www.amr-geneve.ch/programme?date=2027-01
-nl_api https://www.nationalleague.ch/api/games?season=2027
-sfl_sched https://www.sfl.ch/superleague/spielplan/
+fcz_api https://app.aico.swiss/19838/api/v1/aico-matches?filter[season.name]=2026/2027&filter[gender]=man&filter[isUpcoming]=true&page[size]=40
+fcz_api2 https://app.aico.swiss/19838/api/v1/aico-matches/next?filter[gender]=man
