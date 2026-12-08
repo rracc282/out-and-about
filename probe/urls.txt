@@ -1,2 +1,3 @@
 fcz_api https://app.aico.swiss/19838/api/v1/aico-matches?filter[season.name]=2026/2027&filter[gender]=man&filter[isUpcoming]=true&page[size]=40
 fcz_api2 https://app.aico.swiss/19838/api/v1/aico-matches/next?filter[gender]=man
+fcz_api3 https://app.aico.swiss/19838/api/v1/aico-matches/next?filter[gender]=man&page[size]=20

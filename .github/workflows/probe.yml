@@ -14,7 +14,7 @@ jobs:
           mkdir -p probe/out
           while read -r name url; do
             [ -z "$name" ] && continue
-            code=$(curl -sL -m 30 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36" -H "Accept-Language: fr,en;q=0.8" -o "probe/out/$name.txt" -w "%{http_code} %{url_effective} %{size_download}" "$url" || echo "ERR")
+            code=$(curl -gsL -m 30 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36" -H "Accept-Language: fr,en;q=0.8" -o "probe/out/$name.txt" -w "%{http_code} %{url_effective} %{size_download}" "$url" || echo "ERR")
             echo "$name $code" >> probe/out/_index.txt
           done < probe/urls.txt
       - run: |
