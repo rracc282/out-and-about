@@ -360,11 +360,14 @@ async function harvest(src) {
      clean start, so read the listing for links and the dates off the pages themselves. */
   if (src.kind === "hallenstadion") {
     const seen = new Map(); let st = 0, bytes = 0, followed = 0; const links = new Set();
-    for (const p of ["", "page/2/"]) {
-      const r0 = await get("https://hallenstadion.ch/events/" + p); st = r0.status; bytes += r0.body.length;
+    /* every listing page, a year ahead: stop at the first page that adds no new link */
+    for (let n = 1; n <= 12; n++) {
+      const r0 = await get("https://hallenstadion.ch/events/" + (n > 1 ? `page/${n}/` : "")); if (n === 1) st = r0.status; bytes += r0.body.length;
+      const before = links.size;
       for (const m of r0.body.matchAll(/href="(https:\/\/hallenstadion\.ch\/events\/[a-z0-9-]+\?availability_id=\d+)"/g)) links.add(m[1]);
+      if (links.size === before) break;
     }
-    for (const u of [...links].slice(0, 30)) {
+    for (const u of [...links].slice(0, 120)) {
       const d = await get(u); bytes += d.body.length; followed++;
       const m = d.body.match(/<span class="start">\s*(\d{2})\.(\d{2})\.(\d{4})\s+(\d{1,2}):(\d{2})\s*<\/span>/);
       const t = (d.body.match(/<span class="title">\s*([^<]+?)\s*<\/span>/) || [])[1];
@@ -413,7 +416,7 @@ async function harvest(src) {
   /* "Book ahead" (owner, 8 Dec): a concert hall's own programme, read up to a year out (venues.mjs) */
   if (src.kind === "venue") {
     /* a few halls answer Node's fetch with 403 but serve curl normally */
-    const fetchHall = async () => src.curl ? await new Promise(res => execFile("curl", ["-gsL", "-m", "30", "-A", UA["user-agent"], "-H", "Accept-Language: " + UA["accept-language"], src.url], { maxBuffer: 2e7 }, (err, out) => res({ status: err ? "curl failed" : 200, body: err ? "" : String(out) })))
+    const fetchHall = async () => src.curl ? await new Promise(res => execFile("curl", ["-fgsL", "-m", "30", "-A", UA["user-agent"], "-H", "Accept-Language: " + UA["accept-language"], src.url], { maxBuffer: 2e7 }, (err, out) => res({ status: err ? "curl failed" : 200, body: err ? "" : String(out) })))
       : await get(src.url);
     /* one retry: a hall's page that fails tonight would otherwise drop its whole year from the app */
     let r0 = await fetchHall(); if (!r0.body) { await new Promise(r => setTimeout(r, 5000)); r0 = await fetchHall(); }
@@ -536,12 +539,14 @@ const slug = s => clean(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const SRCNAME = { "meetup.com": "Meetup", "eventbrite.ch": "Eventbrite", "eventbrite.com": "Eventbrite", "eventfrog.ch": "Eventfrog", "songkick.com": "Songkick" };
 /* a hand-written multi-night run ("Indochine", 15–17 Dec, often without a dayEnd) covers the hall's one-row-per-night listing */
+const ZH_AT = html.indexOf("const EVENTS_ZH"); /* hand-written Zurich entries live in their own list */
 const existingRun = [...html.matchAll(/\{[^{}]*?"day": ?"\d{4}-\d{2}-\d{2}"[^{}]*\}/g)].map(m => { const o = m[0], f = k => (o.match(new RegExp('"' + k + '": ?"([^"]+)"')) || [])[1];
-  return [norm(f("title") || "").slice(0, 12), f("day"), f("dayEnd") || f("day")]; });
-const inRun = (title, day) => { const t = norm(title).slice(0, 12); return t.length >= 4 && existingRun.some(([n, a, b]) => n === t && day >= a && day <= (b > addD(a, 3) ? b : addD(a, 3))); };
+  return [norm(f("title") || "").slice(0, 12), f("day"), f("dayEnd") || f("day"), m.index > ZH_AT ? "zh" : "ge"]; });
+const inRun = (title, day, city) => { const t = norm(title).slice(0, 12); return t.length >= 4 && existingRun.some(([n, a, b, c]) => n === t && c === city && day >= a && day <= (b > addD(a, 3) ? b : addD(a, 3))); };
 const out = new Map(), seenVenue = new Set();
 /* a pinned source (AMR's own programme) wins any duplicate: it has the right venue and price */
-raw.sort((a, b) => (b.src.pin ? 1 : 0) - (a.src.pin ? 1 : 0));
+/* then the halls' own listings (right venue, sold-out flag), so the same copy wins every night */
+raw.sort((a, b) => (b.src.pin ? 2 : b.src.far ? 1 : 0) - (a.src.pin ? 2 : a.src.far ? 1 : 0));
 for (const x of raw) {
   const s = when(x.start); if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s.day)) { drop("no date"); continue; }
   const e = when(x.end); const title = clean(x.title).slice(0, 110);
@@ -560,8 +565,8 @@ for (const x of raw) {
   if (ptmp && ptmp.city === "zh") { const t = title + " " + clean(x.desc).slice(0, 400); if (DEONLY.test(t) || (SPOKEN.test(t) && langOf(t) === "de" && !/english|englisch|übertitel|surtit/i.test(t))) { drop("Zurich: German-only spoken event", x); continue; } }
   const pl = placeOf(x.geo, x.place, gc, title) || (gc && /^\s*$/.test(x.place || "") ? null : null); if (!pl) { drop(x.geo ? "too far" : "unknown place", x); continue; }
   let p, day = s.day < TODAY && multi ? TODAY : s.day;
-  if (exhibit) { p = "on"; }
-  else if (x.src.far) p = "big"; /* the whole year sits in "Book ahead", tonight included */
+  if (x.src.far && day > LAST) p = "big"; /* a year of concerts in "Book ahead"; the next two weeks stay in their week */
+  else if (exhibit && !x.src.far) { p = "on"; }
   else if (day <= LAST) { p = periodOf(day); if (!p) { drop("outside weeks"); continue; } }
   else if (x.src.big && day <= BIG_UNTIL) p = "big";
   else { drop("later than 2 weeks"); continue; }
@@ -569,7 +574,7 @@ for (const x of raw) {
   const url = urlKey(x.url || x.src.url);
   const key = day + "|" + norm(title);
   if (existing.has(key) || existingUrl.has(url)) { drop("already in app"); continue; }
-  if (x.src.far && inRun(title, day)) { drop("already in app"); continue; }
+  if (x.src.far && inRun(title, day, pl.city)) { drop("already in app"); continue; }
   if ((x.src.kind === "hallenstadion" || x.src.far) && existingVenueDay.has(day + "|" + norm(String(x.place || "").split(",")[0]))) { drop("already in app"); continue; }
   if (out.has(key)) { drop("duplicate: same title and day", x); continue; }
   /* 33 · forum threads that Meetup lists as if they were events. */
@@ -623,7 +628,18 @@ for (const x of raw) {
   if (x.src.far) { delete ev.dog; if (Array.isArray(ev.cat)) ev.cat = ev.cat.filter(c => c !== "chien"); } /* a source that knows what it lists (AMR, club fixtures) says so */
   out.set(key, ev);
 }
+const FARH = new Set((cfg.pages || []).filter(p => p.far).map(p => host(p.url)).filter(Boolean));
 let events = [...out.values()];
+/* A hall's run of nights (Cirque du Soleil ×4, Disney sur Glace ×3) shares one page: one row with its nights listed */
+{ const runs = new Map();
+  for (const e of events) if (e.p === "big" && FARH.has(host(e.url))) { const k = e.url + "|" + norm(e.title); (runs.get(k) || runs.set(k, []).get(k)).push(e); }
+  const gone = new Set();
+  for (const L of runs.values()) { if (L.length < 2) continue; L.sort((a, b) => a.day.localeCompare(b.day));
+    const days = [...new Set(L.map(e => e.day))]; if (Date.parse(days[days.length - 1]) - Date.parse(days[0]) > 14 * 864e5) continue;
+    const a = L[0]; a.dayEnd = days[days.length - 1]; a.when = nice(a.day) + " – " + nice(a.dayEnd);
+    a.desc = ("Nights: " + days.map(d => nice(d)).join(", ") + ". " + (a.desc || "")).trim(); if (L.some(e => !e.so)) delete a.so;
+    L.slice(1).forEach(e => gone.add(e)); }
+  if (gone.size) { events = events.filter(e => !gone.has(e)); report.mergedRuns = gone.size; } }
 /* the same event listed by two sites (e.g. a Meetup group and lesgenevois): same city, day and start time, and their words overlap.
    Runs again after descriptions are enriched and translated. */
 function dedupeSites() { const STOP = new Set("the and for with from your this that every each will des les une pour avec dans sur par aux est qui que vous nous gratuit gratuite free".split(" "));

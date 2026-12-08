@@ -4672,9 +4672,15 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   const PER=6;
   const ui2={reg:"all",open:new Set()};
   try{ui2.reg=localStorage.getItem("oa-bkreg")||"all"}catch(e){}
-  const regOf=e=>{const t=String(e.place||"")+" "+String(e.trip||"");
-    if(/lausanne|montreux|vevey|prilly|malley|morges|\bnyon\b|cully/i.test(t))return"vd";
-    if(/basel|b[aâ]le|pratteln|muttenz|\bbern\b|\bberne\b/i.test(t))return"bb";
+  /* the town, not any word in the address: "Rue de Lausanne 80, 1202 Genève" is Geneva. Postcode first, then the
+     map position, then the address's last part. */
+  const CEN={ge:[46.20,6.14],vd:[46.52,6.63],zh:[47.38,8.54],bb:[47.25,7.52]};
+  const regOf=e=>{const pl=String(e.place||"");const pc=+((pl.match(/(?:^|,)\s*(\d{4})\s+\D/)||[])[1]||0);
+    if(pc){if(pc>=1000&&pc<1200||pc>=1800&&pc<1900)return"vd";if(pc>=1200&&pc<1300)return"ge";if(pc>=3000&&pc<3200||pc>=4000&&pc<5000)return"bb";if(pc>=8000&&pc<9000)return"zh"}
+    if(Array.isArray(e.geo)&&e.geo.length===2){let best="",bd=1e9;for(const k in CEN){const d=(CEN[k][0]-e.geo[0])**2+(CEN[k][1]-e.geo[1])**2;if(d<bd){bd=d;best=k}}if(bd<0.25)return best}
+    const last=pl.split(",").pop();
+    if(/lausanne|montreux|vevey|prilly|malley/i.test(last))return"vd";
+    if(/basel|b[aâ]le|pratteln|\bbern\b|\bberne\b/i.test(last))return"bb";
     return cityOf(e)==="zh"?"zh":"ge"};
   const town=e=>{const t=String(e.place||"");const m=t.match(/\b(Lausanne|Montreux|Vevey|Prilly|Basel|Pratteln|Bern|Dübendorf)\b/);return m?(m[1]==="Prilly"?"Lausanne":m[1]==="Pratteln"?"Basel":m[1]):""};
   const find=id=>{for(const L of [EVENTS,ALL_EVENTS||[]]){const e=L.find(x=>x&&x.id===id);if(e)return e}return null};
@@ -4693,25 +4699,28 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     const by=new Map();
     rows.forEach(({a,e})=>{
       const t=town(e),sub=a.querySelector(".ev-s.ev-en");
-      if(t&&sub&&!sub.dataset.town&&!(cityOf(e)==="ge"&&/Gen[eè]v/.test(t))){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
-      if(e.so&&!a.querySelector(".bk-so")){const tt=a.querySelector(".ev-t");if(tt)tt.insertAdjacentHTML("beforeend",' <span class="bk-so">Sold out</span>')}
-      if(ui2.reg!=="all"&&regOf(e)!==ui2.reg){a.remove();return}
+      if(t&&sub&&!sub.dataset.town){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
+      if(e.so&&sub&&!a.querySelector(".bk-so"))sub.insertAdjacentHTML("afterbegin",'<span class="bk-so">Sold out</span> ');
+      /* an open row (jumped to from My plans or a link) always stays, whatever the chip or month limit */
+      const keep=ui.open.has(e.id);
+      if(!keep&&ui2.reg!=="all"&&regOf(e)!==ui2.reg){a.remove();return}
       const k=(e.day<TODAY?TODAY:e.day).slice(0,7);if(!by.has(k))by.set(k,[]);by.get(k).push(a)});
     const keys=[...by.keys()].sort();
     const wrap=document.createElement("div");wrap.className="bk-list";
-    if(!keys.length)wrap.innerHTML='<p class="empty">Nothing announced here yet.</p>';
     keys.forEach((k,i)=>{const L=by.get(k);const y=+k.slice(0,4),m=+k.slice(5,7)-1;
       const h=document.createElement("h3");h.className="bk-month";h.textContent=MONTHS[m]+(y!==+TODAY.slice(0,4)?" "+y:"");
       const n=document.createElement("span");n.className="bk-n";n.textContent=L.length+(L.length===1?" event":" events");h.appendChild(n);wrap.appendChild(h);
-      const open=ui2.open.has(k);L.forEach((a,j)=>{if(!open&&j>=PER)a.hidden=true;wrap.appendChild(a)});
-      if(L.length>PER)wrap.insertAdjacentHTML("beforeend",'<button class="bk-more" data-bkmonth="'+k+'">'+(open?'Show fewer':'Show '+(L.length-PER)+' more in '+MONTHS[m])+'</button>')});
+      const open=ui2.open.has(k);let hid=0;L.forEach((a,j)=>{if(!open&&j>=PER&&!ui.open.has(a.id.slice(3))){a.hidden=true;hid++}wrap.appendChild(a)});
+      if(L.length>PER&&(open||hid))wrap.insertAdjacentHTML("beforeend",'<button class="bk-more" data-bkmonth="'+k+'" aria-expanded="'+open+'">'+(open?'Show fewer':'Show '+hid+' more in '+MONTHS[m])+'</button>')});
     day.replaceWith(wrap);
     if(chips)wrap.insertAdjacentHTML("beforebegin",chips);
   }
   const _r=render;render=function(){const r=_r.apply(this,arguments);try{book()}catch(e){console.error(e)}return r};
   document.addEventListener("click",ev=>{
-    const c=ev.target.closest("[data-bkreg]");if(c){ui2.reg=c.dataset.bkreg;try{localStorage.setItem("oa-bkreg",ui2.reg)}catch(e){}const y=scrollY;render();scrollTo(0,y);return}
-    const m=ev.target.closest("[data-bkmonth]");if(m){const k=m.dataset.bkmonth;ui2.open.has(k)?ui2.open.delete(k):ui2.open.add(k);const y=scrollY;render();scrollTo(0,y)}
+    /* the page is rebuilt, so put keyboard focus back on the same control */
+    const back=sel=>{const b=document.querySelector(sel);if(b)try{b.focus({preventScroll:true})}catch(e){}};
+    const c=ev.target.closest("[data-bkreg]");if(c){ui2.reg=c.dataset.bkreg;try{localStorage.setItem("oa-bkreg",ui2.reg)}catch(e){}const y=scrollY;render();scrollTo(0,y);back('[data-bkreg="'+ui2.reg+'"]');return}
+    const m=ev.target.closest("[data-bkmonth]");if(m){const k=m.dataset.bkmonth;ui2.open.has(k)?ui2.open.delete(k):ui2.open.add(k);const y=scrollY;render();scrollTo(0,y);back('[data-bkmonth="'+k+'"]')}
   });
   const st=document.createElement("style");st.textContent=
    ".bk-chips{display:flex;gap:8px;overflow-x:auto;margin:16px 0 8px;padding:0 0 4px;scrollbar-width:none}.bk-chips::-webkit-scrollbar{display:none}"+
@@ -4720,7 +4729,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
    ".bk-month{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 8px;font-size:18px}.bk-list>.bk-month:first-child{margin-top:8px}"+
    ".bk-n{font-size:13px;font-weight:500;color:var(--muted)}"+
    ".bk-more{display:block;width:100%;min-height:44px;margin:8px 0 0;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--lake);font:inherit;font-size:14px;font-weight:600;cursor:pointer}"+
-   ".bk-so{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--muted);font-size:12px;font-weight:600;vertical-align:2px}";
+   ".bk-so{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--muted);font-size:12px;font-weight:600;vertical-align:2px}";
   document.head.appendChild(st);
   if(document.getElementById("agenda"))try{render()}catch(e){}
 })();
