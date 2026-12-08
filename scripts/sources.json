@@ -408,17 +408,6 @@
     7.4486
    ],
    "curl": true
-  },
-  {
-   "url": "https://www.dachstock.ch/",
-   "city": "zh",
-   "big": true,
-   "far": true,
-   "place": "Dachstock, Reitschule, Neubrückstrasse 8, 3012 Bern",
-   "geo": [
-    46.9515,
-    7.4384
-   ]
   }
  ],
  "meetupSkip": [

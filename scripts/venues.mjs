@@ -109,7 +109,7 @@ const READ = {
       const cls = b.slice(0, b.indexOf('"')), u = (b.match(/href="(\/de\/eventkalender\/[^"]+)"/) || [])[1];
       const day = wordDate(txt((b.match(/c-tile__text">([\s\S]*?)<\/span>/) || [])[1])), ti = (b.match(/c-tile__title">([\s\S]*?)<\/h5>/) || [])[1];
       if (!u || !day || !ti) continue;
-      out.push({ title: tidy(ti), start: day, url: abs(u, base), kind: /comedy/.test(cls) ? "Comedy show" : /musical/.test(cls) ? "Musical" : /show|dinner/.test(cls) ? "Show" : /konzert|concert|music/.test(cls) ? "Concert" : undefined });
+      out.push({ title: tidy(ti), start: day, url: abs(u, base), kind: /comedy/.test(cls) ? "Comedy show" : /musical/.test(cls) ? "Musical" : /show|dinner/.test(cls) ? "Show" : /theater|theatre|ballett|ballet|tanz|dance/.test(cls) ? undefined : "Concert" });
     }
     if (out.length) return out;
     for (const b of h.split('c-keyvisual__title').slice(1)) {
