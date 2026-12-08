@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>AMR</title>
+	<atom:link href="https://www.amr-geneve.ch/feed" rel="self" type="application/rss+xml" />
+	<link>https://www.amr-geneve.ch</link>
+	<description>association pour l&#039;encouragement de la musique improvisée</description>
+	<lastBuildDate>Mon, 30 Nov 2026 09:01:43 +0000</lastBuildDate>
+	<language>fr-FR</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=6.1.17</generator>
+	<item>
+		<title>LES ATELIERS DE L&#8217;AMR EN CONCERT</title>
+		<link>https://www.amr-geneve.ch/les-ateliers-de-lamr-en-concert-224</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Thu, 28 Jan 2027 09:15:46 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14869</guid>
+
+					<description><![CDATA[19h00&#160;: l’atelier spécial guitare de David Robin avec : Paul Herbert, Sylvain Louveau, Alexandra Severe, Blaise Extermann, Grégoire Post, Gilbert Broye, guitare. Accompagnateurs, Morgane Gauthier, contrebasse. Martin Walther, batterie. 20h00&#160;:&#160;l’atelier jazz moderne de David Robin avec : David Cottet Dumoulin, trompette. Jérôme Eschbach, saxophone alto. David Zanni, guitare électrique. Lucas Vuagnoux, piano. Dehlia Moussaoui, contrebasse. [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>19h00&nbsp;: l’atelier spécial guitare de David Robin avec : Paul Herbert, Sylvain Louveau, Alexandra Severe, Blaise Extermann, Grégoire Post, Gilbert Broye, guitare.</p>
+
+
+
+<p>Accompagnateurs, Morgane Gauthier, contrebasse. Martin Walther, batterie.</p>
+
+
+
+<p>20h00&nbsp;:&nbsp;l’atelier jazz moderne de David Robin avec : David Cottet Dumoulin, trompette. Jérôme Eschbach, saxophone alto. David Zanni, guitare électrique. Lucas Vuagnoux, piano. Dehlia Moussaoui, contrebasse. François Bouchy, batterie.</p>
+
+
+
+<p>21h00&nbsp;: l’atelier jazz moderne de Mona Creisson avec : Emelie Larrodé, chant. Xavier Paternot, flûte. Sebastian Corrales Rivera, piano. Annabel Buchholz, contrebasse. Gaston Cabané, batterie.</p>
+
+
+
+<p>22h00&nbsp;: l’atelier jazz moderne 2 de Valentin Liechti avec : Belén Martin Miguez, chant. Yann Bonvin, trompette. Marco Forti, saxophone alto. Bruno Fontaine, guitare électrique.&nbsp;Peter Cattan, piano. Anthony Dearden, contrebasse. Sven Itas Bravo, batterie.</p>
+
+
+
+<p></p>
+
+
+
+<p></p>
+
+
+
+<p></p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>CONCERT ET JAM DES ATELIERS</title>
+		<link>https://www.amr-geneve.ch/concert-et-jam-des-ateliers-70</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Wed, 27 Jan 2027 09:13:19 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14866</guid>
+
+					<description><![CDATA[19h30&#160;: l’atelier Impro libre de Gregor Vidic avec : Stefano Politi, flûte. Martin Rieder, Stéphane Emery, saxophone ténor. Frédéric Schmutz, trombone. Laura Bertholon, piano. 20h30&#160;: jam des ateliers]]></description>
+										<content:encoded><![CDATA[
+<p>19h30&nbsp;: l’atelier Impro libre de Gregor Vidic avec : Stefano Politi, flûte. Martin Rieder, Stéphane Emery, saxophone ténor. Frédéric Schmutz, trombone. Laura Bertholon, piano.</p>
+
+
+
+<p>20h30&nbsp;: jam des ateliers</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>LES ATELIERS DE L&#8217;AMR EN CONCERT</title>
+		<link>https://www.amr-geneve.ch/les-ateliers-de-lamr-en-concert-223</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Thu, 21 Jan 2027 09:11:02 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14864</guid>
+
+					<description><![CDATA[19h00 : l&#8217;atelier jazz moderne 1 de Anthony Dietrich Buclin avec : Wanda Stryjenska, flûte. Manuel Schibler, Jean Pierre Gachoud, saxophone ténor. Giovanni Saponara Teutonico, guitare électrique. Guillaume Salbreux, piano. Helmut Hulliger, basse&#160;électrique. Stéphan Strub, batterie. 20h00 : l&#8217;atelier jazz moderne 1 de Benoit Gautier avec : Hatem Elnemr, trompette. Claire Avenel, flûte. Laurent Ciavalino, [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>19h00 : l&rsquo;atelier jazz moderne 1 de Anthony Dietrich Buclin avec : Wanda Stryjenska, flûte. Manuel Schibler, Jean Pierre Gachoud, saxophone ténor. Giovanni Saponara Teutonico, guitare électrique. Guillaume Salbreux, piano. Helmut Hulliger, basse&nbsp;électrique. Stéphan Strub, batterie.</p>
+
+
+
+<p>20h00 : l&rsquo;atelier jazz moderne 1 de Benoit Gautier avec : Hatem Elnemr, trompette. Claire Avenel, flûte. Laurent Ciavalino, saxophone ténor. Jérôme Amoudruz, guitare électrique. Danaé Van Der Straten Ponthoz, piano. Ivan Sizonenko, basse&nbsp;électrique. Simon Burkhardt, batterie.</p>
+
+
+
+<p>21h00 : l’atelier Stan Getz de Emilie Bugnion avec : Véronique Lattion, chant. Miguel Angel Vidal, saxophone alto. Tim Giles, saxophone ténor. Filippo Cattafi, guitare électrique. Alex C., piano. Luc Vincent, contrebasse. Lorena Parini, batterie.</p>
+
+
+
+<p>22h00&nbsp;:&nbsp;l’atelier jazz moderne 3 de Gregor Vidic avec : Marina Salzmann, chant. Jérôme Palfi, saxophone alto. Matthias Schulz, guitare électrique. Nicolas Goulart, piano. Alicia Ten Dam, basse électrique. Jeremy Marozeau, batterie</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>CONCERT ET JAM DES ATELIERS</title>
+		<link>https://www.amr-geneve.ch/concert-et-jam-des-ateliers-69</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Wed, 20 Jan 2027 09:08:37 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14861</guid>
+
+					<description><![CDATA[19h30 : l&#8217;atelier Joe Zawinul de Juliane Rickenmann avec : Patrizia Birchler Emery, Véronique Lattion, chant. Jacques Ferrier, flûte. Stéphane Cecconi, saxophone ténor. David Jaques, guitare électrique. Lionel Noetzlin, piano. Mattia Polvanesi, basse électrique. Gaston Cabané, batterie. 20h30&#160;: jam des ateliers]]></description>
+										<content:encoded><![CDATA[
+<p>19h30 : l&rsquo;atelier Joe Zawinul de Juliane Rickenmann avec : Patrizia Birchler Emery, Véronique Lattion, chant. Jacques Ferrier, flûte. Stéphane Cecconi, saxophone ténor. David Jaques, guitare électrique. Lionel Noetzlin, piano. Mattia Polvanesi, basse électrique. Gaston Cabané, batterie.</p>
+
+
+
+<p>20h30&nbsp;: jam des ateliers</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Le petit Noël des ateliers junior</title>
+		<link>https://www.amr-geneve.ch/le-petit-noel-des-ateliers-junior-6</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 07:35:35 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14844</guid>
+
+					<description><![CDATA[Fidèles à la tradition, les Ateliers Junior se présentent comme à chaque fin d&#8217;année dans une formule spéciale et festive. Les groupes alterneront sur scène en petits sets d&#8217;environ 20 minutes. Ainsi chaque atelier fera plusieurs passages.&#160; Dans l&#8217;intervalle, musiciens et musiciennes pourront se désaltérer et manger un morceau au buffet canadien. Et s&#8217;il n&#8217;est [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Fidèles à la tradition, les Ateliers Junior se présentent comme à chaque fin d&rsquo;année dans une formule spéciale et festive. Les groupes alterneront sur scène en petits sets d&rsquo;environ 20 minutes. Ainsi chaque atelier fera plusieurs passages.&nbsp;</p>
+
+
+
+<p>Dans l&rsquo;intervalle, musiciens et musiciennes pourront se désaltérer et manger un morceau au buffet canadien. Et s&rsquo;il n&rsquo;est pas trop tard et qu&rsquo;il leur reste du jus, la soirée pourra se conclure par une petite jam session.&nbsp;</p>
+
+
+
+<p>Avec:</p>
+
+
+
+<p>Lisa Campanell, Alexander Heenan,&nbsp;chant.</p>
+
+
+
+<p>Elena Bonhote, trompette.</p>
+
+
+
+<p>Shayma Zabi,&nbsp;Emma Bernaschina,&nbsp;Symeon Tsiamitas Kourtis, Yassine Awad,&nbsp;Honoré De Dianous,&nbsp;Thorsten Gillet,&nbsp;saxophone.</p>
+
+
+
+<p>Terrence Makhlouf,&nbsp;Mathias Mörn,&nbsp;Thomas Serodes,&nbsp;guitare électrique.</p>
+
+
+
+<p>Valentin Jacquemond, vibraphone.</p>
+
+
+
+<p>Naomi Ohanessian,&nbsp;Salomé Fuehrer,&nbsp;Gianluca Caldognetto,&nbsp;Mathys Le Roy,&nbsp;piano.</p>
+
+
+
+<p>Louisette Gabioud,&nbsp;Maxime Casalini,&nbsp;basse électrique.</p>
+
+
+
+<p>August Castell,&nbsp;Leny Hirzel,&nbsp;Basile Phaneuf, batterie.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>CONCERT ET JAM DES ATELIERS</title>
+		<link>https://www.amr-geneve.ch/concert-et-jam-des-ateliers-68</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 16:07:10 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14830</guid>
+
+					<description><![CDATA[19h30: l’atelier Jazz moderne de Stéphane Metraux avec : Orphée Religieux, trompette. Viviane Montarnal, flûte. Arnaud Picard, guitare électrique. Nora Zufferey, basse électrique. Sven Itas Bravo, batterie. 20h30: jam des ateliers]]></description>
+										<content:encoded><![CDATA[
+<p>19h30: l’atelier Jazz moderne de Stéphane Metraux avec : Orphée Religieux, trompette. Viviane Montarnal, flûte. Arnaud Picard, guitare électrique. Nora Zufferey, basse électrique. Sven Itas Bravo, batterie.</p>
+
+
+
+<p>20h30: jam des ateliers</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>LES ATELIERS DE L&#8217;AMR EN CONCERT</title>
+		<link>https://www.amr-geneve.ch/les-ateliers-de-lamr-en-concert-222</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 16:05:30 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14827</guid>
+
+					<description><![CDATA[20h : l’atelier jazz moderne de Mathieu Rossignelly avec : Maïa Vandelli, chant. Ariane Morin, saxophone alto. Jessica Quenot, piano. Jérémy Marozeau, contrebasse. Gaston Cabané, batterie. 21h : l’atelier jazz moderne 1 de Matteo Agostini avec : Christelle Iskander, violon. Owen Tucker, saxophone alto. Iain Barson, guitare électrique. Jean Francois Lauri, piano. Frédéric Bellaire, contrebasse. [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>20h : l’atelier jazz moderne de Mathieu Rossignelly avec : Maïa Vandelli, chant. Ariane Morin, saxophone alto. Jessica Quenot, piano. Jérémy Marozeau, contrebasse. Gaston Cabané, batterie.</p>
+
+
+
+<p>21h : l’atelier jazz moderne 1 de Matteo Agostini avec : Christelle Iskander, violon. Owen Tucker, saxophone alto. Iain Barson, guitare électrique. Jean Francois Lauri, piano. Frédéric Bellaire, contrebasse. Marco Clerc, batterie.</p>
+
+
+
+<p>22h : l’atelier jazz moderne de Thomas Florin avec : Philippa Welch, violon alto. Regis Larrode, saxophone ténor. Fiona Hulliger, saxophone baryton. Christophe Suchet, guitare électrique. Jean Matthieu Lacroix, piano. Helmut Hulliger, basse électrique. Davide Cortorreal, batterie</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>LES ATELIERS DE L&#8217;AMR EN CONCERT</title>
+		<link>https://www.amr-geneve.ch/les-ateliers-de-lamr-en-concert-221</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 16:03:41 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14824</guid>
+
+					<description><![CDATA[20h : l’atelier Jazz moderne de Maurizio Bionda avec : Rémi Borgeaud, clarinette. Nuno Rufino,Javier Quijano Herrero, saxophone alto. Fulvia Torricelli, violon. Andrea Bosman, saxophone baryton. Jimmy Dubuisson, guitare électrique. Hatem Elnemr, piano. Morgane Gauthier, contrebasse. Noam Kestin, batterie. 21h :&#160;l’atelier Big band de John Aram avec : Yann Bonvin, Oscar Urquidi,&#160;Manuel Ibarra,&#160;Denis Félix, trompette. Owen [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>20h : l’atelier Jazz moderne de Maurizio Bionda avec : Rémi Borgeaud, clarinette. Nuno Rufino,Javier Quijano Herrero, saxophone alto. Fulvia Torricelli, violon. Andrea Bosman, saxophone baryton. Jimmy Dubuisson, guitare électrique. Hatem Elnemr, piano. Morgane Gauthier, contrebasse. Noam Kestin, batterie.</p>
+
+
+
+<p>21h :&nbsp;l’atelier Big band de John Aram avec : Yann Bonvin, Oscar Urquidi,&nbsp;Manuel Ibarra,&nbsp;Denis Félix, trompette. Owen Tucker, Julia Hasse, saxophone alto. Jennifer Philpot Nissen, Regis Larrode, Fiona Hulliger, Martin Rieder, saxophone ténor. Frédéric Schmutz, trombone. Basile Pattusch,&nbsp;Blaise Dewale,&nbsp;trombone. Andrea Bosman, saxophone baryton.&nbsp;Jimmy Dubuisson, guitare électrique. Anouk Chenaille Langerock, piano. Jeremy Marozeau, contrebasse. Ismael Villarraga, batterie.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>CONCERT ET JAM DES ATELIERS</title>
+		<link>https://www.amr-geneve.ch/concert-et-jam-des-ateliers-de-lamr</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 16:00:06 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14822</guid>
+
+					<description><![CDATA[19h30 : l’atelier spécial piano de Michel Bastet avec : Hiroko Kuramochi, Gisèle Devanthéry, Patrick Linnecar, Anne Franklé-Laplace, Rogier Huizenga, Carole Weil Franck, Olivier Favre, Mauro Vergari, Bruno Duval, Philippe Munger, Jessica Quenot, piano. Accompagnateurs : Nicolas Stäuble, Arnaud Mathieu-Meslé, contrebasse. Patrick Fontaine, Stéphane Gauthier, batterie. 20h30 : jam des ateliers]]></description>
+										<content:encoded><![CDATA[
+<p>19h30 : l’atelier spécial piano de Michel Bastet avec : Hiroko Kuramochi, Gisèle Devanthéry, Patrick Linnecar, Anne Franklé-Laplace, Rogier Huizenga, Carole Weil Franck, Olivier Favre, Mauro Vergari, Bruno Duval, Philippe Munger, Jessica Quenot, piano.</p>
+
+
+
+<p>Accompagnateurs : Nicolas Stäuble, Arnaud Mathieu-Meslé, contrebasse. Patrick Fontaine, Stéphane Gauthier, batterie.</p>
+
+
+
+<p>20h30 : jam des ateliers</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>JAM DES ATELIERS</title>
+		<link>https://www.amr-geneve.ch/jam-des-ateliers-57</link>
+		
+		<dc:creator><![CDATA[Christophe]]></dc:creator>
+		<pubDate>Wed, 18 Nov 2026 16:29:20 +0000</pubDate>
+				<category><![CDATA[Jam session]]></category>
+		<guid isPermaLink="false">https://www.amr-geneve.ch/?p=14841</guid>
+
+					<description><![CDATA[20h30: jam des ateliers]]></description>
+										<content:encoded><![CDATA[
+<p>20h30: jam des ateliers</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>
