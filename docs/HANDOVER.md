@@ -426,3 +426,4 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   shown when ≥1.2 km; "≈ N min on foot" → Google Maps walking, shown up to 45 min. Straight line ×1.3.
 - **Hikes** `hikeMapLinks(t)`: "Start in Google Maps" (transit directions to hike.start, from her Geneva address
   if saved) and "SwitzerlandMobility map" (LV95 from WGS84, swisstopo approximation; skipped when area says France).
+- Known, not new: an older rule reads "escalade" as climbing, so Escalade chocolate workshops / escape game show as Sport.
