@@ -3538,7 +3538,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   function setCur(ctx,c){try{localStorage.setItem("oa-mood-"+wkey(ctx),JSON.stringify(c))}catch(x){}}
   try{const keep=new Set(["we","wk"].map(c=>"oa-mood-"+wkey(c)));Object.keys(localStorage).filter(k=>k.startsWith("oa-mood-")&&!keep.has(k)&&!keep.has(k.replace(/\|(ge|zh)$/,""))).forEach(k=>{const m=k.match(/\|(\d{4}-\d{2}-\d{2})\|/);if(m&&m[1]<isoAdd(TODAY,-7))localStorage.removeItem(k)})}catch(x){}
   function clearCur(){try{Object.keys(localStorage).filter(k=>k.startsWith("oa-mood-")).forEach(k=>localStorage.removeItem(k))}catch(x){}}
-  const swaps={};
+  const swaps={};window.OA_PLSWAPS=swaps;window.OA_PLPICK=k=>{const r=build(ui.planCtx||"we").find(x=>x.s.key===k);return r&&r.pick&&r.pick.e||null};
   function build(ctx){const {who,moods}=cur(ctx);const st=store(ctx);const sl=slots(ctx);const used=new Set(),usedTags={},usedT=new Set(),usedV=new Set();let usedHike=false,nFilm=0;const maxFilm=ctx==="we"?2:1;const nz=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();const tn=e=>nz(e.title).split(" ").slice(0,4).join(" ");const vn=e=>e.hike?"":nz(String(e.place||"").split(",")[0]).replace(/\b(geneve|geneva|zurich|genf)\b/g,"").trim();const res=[];
     sl.forEach(s=>{const o=st[s.key];if(o&&o.id){used.add(o.id)}});
     for(const s of sl){const o=st[s.key]||{};
@@ -3571,6 +3571,17 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(r.cont)return '<div class="pl-slot pl-cont">'+head+'<div class="pl-m">↳ Still on '+esc(r.cont.e.title)+'</div></div>';
     if(!r.pick)return '<div class="pl-slot">'+head+'<div class="pl-m">Nothing listed for this '+SL[s.k][2]+' yet nearby. New events arrive every night; <button class="pl-lnk" data-plall="'+s.key+'">see all options</button> or browse Explore.</div></div>';
     const e=r.pick.e;const tag=e.film?'<span class="pl-kind">Cinema</span>':e.p==="big"?'<span class="pl-kind book">Book ahead</span>':'';
+    /* Batch 15 · owner, 7 Dec: one card per slot, swipe sideways for the next option (the old Swap, as a gesture).
+       Card j is list[j]; swiping sets swaps[key]=j silently, so "I'm going" / "Not for me" act on the card shown. */
+    if(!r.going&&!r.kept&&r.all&&r.all.length>1){const L=r.all,n=L.length;let ci=L.findIndex(x=>x.e.id===e.id);if(ci<0)ci=0;
+      const show=L.slice(0,Math.max(10,ci+1));const tg=x=>x.film?'<span class="pl-kind">Cinema</span>':x.p==="big"?'<span class="pl-kind book">Book ahead</span>':'';
+      const rc=(x,j)=>'<div class="pl-slot pl-rc pl-k-'+s.k+'" data-ev="'+esc(x.id)+'" data-j="'+j+'" role="group" aria-roledescription="option" aria-label="'+(j+1)+' of '+n+'">'+
+        '<button class="pl-body" data-plmenu="'+s.key+'" data-plj="'+j+'"><span class="pl-t">'+esc(x.title)+'</span>'+tg(x)+'<span class="pl-m">'+esc(meta(x))+'</span>'+(why(x)?'<span class="pl-w">'+esc(why(x))+'</span>':'')+'</button>'+
+        '<div class="pl-acts"><button data-plkeep="'+s.key+'" data-plj="'+j+'">I’m going</button><button class="pl-next" data-plnext="'+s.key+'">Next ›</button><button class="x" data-plnope="'+s.key+'" data-plj="'+j+'">Not for me</button></div></div>';
+      return '<div class="pl-rs" data-slot="'+s.key+'" data-ev="'+esc(e.id)+'">'+head+
+        '<div class="pl-rail" data-rail="'+s.key+'" data-i="'+ci+'" data-n="'+n+'" data-shown="'+show.length+'">'+show.map((x,j)=>rc(x.e,j)).join("")+
+        '<button class="pl-rall" data-plall="'+s.key+'"><b>See all '+n+' options</b><span>the full list for this '+SL[s.k][2]+'</span></button></div>'+
+        '<div class="pl-rpos"><span class="pl-rcount">'+(ci+1)+' of '+n+'</span><span class="pl-dots" aria-hidden="true">'+show.map((x,j)=>'<i'+(j===ci?' class="on"':'')+'></i>').join("")+'<i class="all"></i></span></div></div>'}
     return '<div class="pl-slot pl-k-'+s.k+(r.going?' pl-on':r.kept?' pl-kept':'')+'" data-slot="'+s.key+'" data-ev="'+esc(e.id)+'">'+(r.going?'<span class="pl-badge">✓ In My plans</span>':'')+head+
       '<button class="pl-body" data-plmenu="'+s.key+'"><span class="pl-t">'+esc(e.title)+'</span>'+tag+'<span class="pl-m">'+esc(meta(e))+'</span>'+(why(e)?'<span class="pl-w">'+esc(why(e))+'</span>':'')+'</button>'+
       '<div class="pl-acts"><button data-plswap="'+s.key+'"'+(r.n<2||r.going?' disabled':'')+'>↻ Swap'+(r.n>1?' <small>'+(r.n-1)+'</small>':'')+'</button>'+(r.going?'<button class="on" data-plunkeep="'+s.key+'">Remove</button>':'<button data-plkeep="'+s.key+'">I’m going</button>')+'<button class="x" data-plnope="'+s.key+'">Not for me</button></div></div>'}
@@ -4451,6 +4462,154 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     const go=w.querySelector(".w-go");try{go.focus({preventScroll:true})}catch(x){}
     go.addEventListener("click",()=>{_os.apply(self,args);if(RM()){w.remove();return}w.classList.add("out");setTimeout(()=>w.remove(),230)});
   };
+})();
+</script>
+<style>
+/* ===== Batch 15 · owner, 7 Dec: Explore filter chips (no short list), Plan swipe cards ===== */
+/* Explore: the short list is gone; Plan does that job */
+#picks{display:none!important}
+#exchips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#exchips::-webkit-scrollbar{display:none}
+#exchips button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+#exchips button.ex-mode{padding:0 14px}
+#exchips button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:0 0 18px}
+#exchips button.g-cul svg{color:var(--t-cul)}#exchips button.g-ppl svg{color:var(--t-ppl)}#exchips button.g-out svg{color:var(--t-out)}#exchips button.g-act svg{color:var(--t-act)}
+#exchips button[aria-pressed="true"]{background:var(--lake);border-color:var(--lake);color:var(--on-lake,#fff)}
+#exchips button[aria-pressed="true"] svg{color:inherit!important}
+#exchips .ex-sep{flex:0 0 1px;align-self:stretch;margin:8px 4px;background:var(--line)}
+#exstatus{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px;font-size:14px;line-height:20px;color:var(--muted)}
+#exstatus b{color:var(--ink)}
+#exstatus button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--lake);cursor:pointer;white-space:nowrap;min-height:44px}
+body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-view="this"]):not([data-view="next"]) #exstatus,body.ex-q #exchips,body.ex-q #exstatus{display:none!important}
+.day>h3 .dcount{margin-left:8px;font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+#filtersbtn .sm{display:none}
+@media (max-width:359px){.day>h3 .dcount .dw{display:none}}
+@media (max-width:389px){#filtersbtn .lg{display:none}#filtersbtn .sm{display:inline}}
+/* Explore's Type filter moved onto the screen; the sheet keeps the rarer filters (and "Dog friendly") */
+#chipbox .chip[data-f="cat"]:not([data-v="chien"]){display:none!important}
+
+/* Plan: swipe sideways through the options of each slot */
+#planview>.pl-rs{margin:0 0 16px!important}
+.pl-rs>.pl-sl{margin:0 0 8px}
+.pl-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.pl-rail::-webkit-scrollbar{display:none}
+.pl-rail>.pl-rc{flex:0 0 calc(100% - 40px);box-sizing:border-box;scroll-snap-align:start;margin:0!important;display:flex;flex-direction:column}
+.pl-rail>.pl-rc>.pl-body{flex:1 0 auto}
+.pl-rail>.pl-rall{flex:0 0 160px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--lake);font:inherit;font-size:15px;text-align:center;cursor:pointer}
+.pl-rail>.pl-rall span{font-size:13px;color:var(--muted)}
+.pl-rpos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:13px;line-height:16px;color:var(--muted)}
+.pl-dots{display:flex;gap:6px;align-items:center}
+.pl-dots i{display:block;width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s}
+.pl-dots i.on{width:18px;background:var(--lake)}
+.pl-dots i.all{background:none;border:1px solid var(--muted);box-sizing:border-box}
+.pl-acts .pl-next{background:none!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+@media (prefers-reduced-motion:reduce){.pl-dots i{transition:none}}
+</style>
+<script>
+/* ===== Batch 15 =====
+   Explore: "My interests" (default, every time the app opens) · "Everything" · one chip per interest.
+   Picking chips shows ONLY those types, with nothing cut ("+ N outside your interests" is for My interests).
+   Plan: the rails built in card(); here the scroll ↔ swap index sync, "Next ›" and the 2-of-N counter. */
+(function(){
+  const EX={mode:"mine",picked:[]};window.OA_EX=EX;
+  const onEx=()=>{try{return (ui.tab==="this"||ui.tab==="next")&&!ui.plans}catch(x){return false}};
+  const groups=()=>{try{return OA.MGROUPS}catch(x){return []}};
+  const GK={Culture:"cul",People:"ppl","Going out":"out","Active & creative":"act"};
+  const label=k=>{for(const [,L] of groups())for(const [kk,l] of L)if(kk===k)return l;return k};
+  const mine=()=>{try{const p=OA.prof();return [...new Set([].concat(p.we.moods||[],p.wk.moods||[]))]}catch(x){return []}};
+
+  /* nothing is cut outside "My interests" (Never-show, hidden and deleted still apply) */
+  const _ad=applyDeleted;
+  applyDeleted=function(){if(EX.mode==="mine"||!onEx()||!ALL_EVENTS||state.q)return _ad.apply(this,arguments);
+    EVENTS.length=0;ALL_EVENTS.forEach(e=>{if(isDel(e))return;try{if(S.prof&&OA.never(e))return}catch(x){}EVENTS.push(e)})};
+  const _cb=window.OA_cutBtn;if(_cb)window.OA_cutBtn=function(){if(EX.mode!=="mine"&&onEx())return "";return _cb.apply(this,arguments)};
+  const _fo=filterOk;
+  filterOk=function(e){if(!_fo.apply(this,arguments))return false;
+    if(EX.mode==="pick"&&onEx()&&EX.picked.length&&!state.q){
+      /* match on the event's main kind, the same one its icon shows: a Christmas market with craft stalls is a market,
+         not "Arts & crafts". Only events with no clear kind fall back to every tag they have. */
+      let k=null;try{k=window.OA_ICON&&OA_ICON.iconFor(e)}catch(x){}
+      if(k)return EX.picked.includes(k);let t;try{t=OA.tags(e)}catch(x){return true}return EX.picked.some(x=>t.has(x))}return true};
+  /* a picked type lists everything that day; otherwise up to 5 per day before "+ N more" (was 2) */
+  const _tp=topPicks;
+  topPicks=function(arr,key,n){if(onEx()){if(EX.mode==="pick"&&!state.q)return {show:arr,rest:0,far:0,open:false};n=Math.max(n,5)}return _tp.call(this,arr,key,n)};
+  let sig="";
+  const _r=render;
+  render=function(){const g=EX.mode+"|"+EX.picked.join(",")+"|"+onEx()+"|"+!!state.q;if(g!==sig){sig=g;try{applyDeleted()}catch(x){console.warn(x)}}
+    const out=_r.apply(this,arguments);try{paint()}catch(x){console.warn("b15",x)}return out};
+
+  function chipHTML(){const sv=k=>(window.OA_ICON?OA_ICON.svg(k):"");const M=mine();
+    let h='<button class="ex-mode" data-exmode="mine" aria-pressed="'+(EX.mode==="mine")+'">My interests</button>'+
+      '<button class="ex-mode" data-exmode="all" aria-pressed="'+(EX.mode==="all")+'">Everything</button><span class="ex-sep" aria-hidden="true"></span>';
+    /* her own interests first, then the rest, each group in setup order */
+    const L=[];groups().forEach(([g,ks])=>ks.forEach(([k,l])=>L.push([k,l,GK[g]||""])));
+    L.sort((a,b)=>(M.includes(b[0])?1:0)-(M.includes(a[0])?1:0));
+    L.forEach(([k,l,g])=>{h+='<button class="g-'+g+'" data-excat="'+k+'" aria-pressed="'+(EX.mode==="pick"&&EX.picked.includes(k))+'">'+sv(k)+esc(l)+'</button>'});
+    return h}
+  function ensure(){let c=document.getElementById("exchips");if(c)return c;const a=document.getElementById("agenda");if(!a)return null;
+    c=document.createElement("div");c.id="exchips";c.setAttribute("role","group");c.setAttribute("aria-label","Show these types");
+    const s=document.createElement("div");s.id="exstatus";s.setAttribute("aria-live","polite");
+    a.parentNode.insertBefore(c,a);a.parentNode.insertBefore(s,a);return c}
+  let lastChips="";
+  function paint(){
+    const fb=document.getElementById("filtersbtn");if(fb&&!fb.querySelector(".lg")){const m=/\((\d+)\)/.exec(fb.textContent),n=m?" ("+m[1]+")":"";fb.innerHTML='<span class="lg">More filters'+n+'</span><span class="sm">Filters'+n+'</span>'}
+    document.body.classList.toggle("ex-q",!!state.q);
+    if(!onEx())return;const c=ensure();if(!c)return;
+    const h=chipHTML();if(h!==lastChips){const x=c.scrollLeft;c.innerHTML=h;c.scrollLeft=x;lastChips=h}
+    /* the line under the chips: what you're looking at, and how many */
+    const ids=new Set();document.querySelectorAll("#agenda .ev-sum[data-toggle]").forEach(b=>ids.add(b.dataset.toggle));
+    let more=0;document.querySelectorAll("#agenda .moreday").forEach(b=>{const m=/^\+\s*(\d+)/.exec(b.textContent.trim());if(m)more+=+m[1]});
+    const n=ids.size+more;const per=(document.querySelector('#exseg [aria-pressed="true"]')||{}).textContent||"";
+    const what=EX.mode==="mine"?"My interests":EX.mode==="all"?"Everything":EX.picked.map(label).join(", ");
+    const st=document.getElementById("exstatus");
+    if(st)st.innerHTML='<span><b>'+esc(what)+'</b> · '+n+' event'+(n===1?'':'s')+(/next/i.test(per)?' next week':' this week')+'</span>'+(EX.mode!=="mine"?'<button data-exmode="mine">Back to my interests</button>':'');
+    /* how many on each day */
+    document.querySelectorAll("#agenda .day:not(.allwe)").forEach(d=>{const h3=d.querySelector(":scope>h3");if(!h3)return;
+      const k=new Set();d.querySelectorAll(".ev-sum[data-toggle]").forEach(b=>k.add(b.dataset.toggle));let m=0;d.querySelectorAll(".moreday").forEach(b=>{const r=/^\+\s*(\d+)/.exec(b.textContent.trim());if(r)m+=+r[1]});
+      const t=k.size+m;let sp=h3.querySelector(".dcount");if(!t){if(sp)sp.remove();return}
+      if(!sp){sp=document.createElement("span");sp.className="dcount";const wx=h3.querySelector(".daywx,.wx");wx?h3.insertBefore(sp,wx):h3.appendChild(sp)}sp.innerHTML=t+'<span class="dw">'+(t===1?" event":" events")+'</span>'})}
+  document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-exmode],[data-excat]");if(!b)return;ev.preventDefault();
+    if(b.dataset.exmode){EX.mode=b.dataset.exmode;EX.picked=[]}
+    else{const k=b.dataset.excat;if(EX.mode!=="pick"){EX.mode="pick";EX.picked=[k]}
+      else{const i=EX.picked.indexOf(k);if(i>=0)EX.picked.splice(i,1);else EX.picked.push(k);if(!EX.picked.length)EX.mode="mine"}}
+    /* the sheet's single Type filter would fight the chips: chips win */
+    if(state.cat!=="all"&&state.cat!=="chien")state.cat="all";
+    render();const a=document.getElementById("exchips");if(a&&b.dataset.excat){const t=a.querySelector('[data-excat="'+b.dataset.excat+'"]');if(t&&t.scrollIntoView)try{t.scrollIntoView({block:"nearest",inline:"nearest"})}catch(x){}}});
+
+  /* ---------- Plan rails ---------- */
+  const SW=()=>window.OA_PLSWAPS||{};
+  const step=r=>{const c=r.querySelector(".pl-rc");return c?c.offsetWidth+12:300};
+  function setPos(r,j){const n=+r.dataset.n,shown=+r.dataset.shown;const box=r.parentNode;const cnt=box&&box.querySelector(".pl-rcount");
+    if(cnt)cnt.textContent=j>=shown?"See all "+n:(j+1)+" of "+n;box&&box.querySelectorAll(".pl-dots i").forEach((d,k)=>d.classList.toggle("on",k===j))}
+  function initRails(){document.querySelectorAll(".pl-rail:not([data-ready])").forEach(r=>{r.dataset.ready="1";const i=+r.dataset.i||0;
+      const prev=r.style.scrollSnapType;r.style.scrollSnapType="none";r.scrollLeft=i*step(r);r.style.scrollSnapType=prev;setPos(r,i);
+      let t=0;r.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const shown=+r.dataset.shown;const j=Math.round(r.scrollLeft/step(r));setPos(r,Math.min(j,shown));
+        const atEnd=r.scrollLeft>=r.scrollWidth-r.clientWidth-2;if(atEnd){setPos(r,shown);return}
+        if(j<shown&&j!==+r.dataset.i){r.dataset.i=j;SW()[r.dataset.rail]=j;
+          /* later slots depend on this one (no repeats across the day): redraw them once the swipe has settled */
+          clearTimeout(rt);rt=setTimeout(redraw,450)}},120)},{passive:true});
+      r.addEventListener("scroll",()=>{lastScroll=Date.now()},{passive:true})})}
+  let rt=0,lastScroll=0,down=false;
+  ["pointerdown","touchstart"].forEach(t=>document.addEventListener(t,()=>{down=true},{passive:true,capture:true}));
+  ["pointerup","pointercancel","touchend","touchcancel"].forEach(t=>document.addEventListener(t,()=>{down=false},{passive:true,capture:true}));
+  /* never rebuild a rail under her finger, mid-scroll, or while she is on a rail with the keyboard */
+  function redraw(){if(down||Date.now()-lastScroll<300||(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".pl-rail"))){clearTimeout(rt);rt=setTimeout(redraw,300);return}
+    /* keep any rail she left at "See all" there */
+    const ends=[...document.querySelectorAll(".pl-rail")].filter(r=>r.scrollLeft>=r.scrollWidth-r.clientWidth-2&&r.scrollLeft>0).map(r=>r.dataset.rail);
+    render();ends.forEach(k=>{const r=document.querySelector('.pl-rail[data-rail="'+CSS.escape(k)+'"]');if(r){r.scrollLeft=r.scrollWidth;setPos(r,+r.dataset.shown)}})}
+  new MutationObserver(initRails).observe(document.body,{childList:true,subtree:true});
+  /* a button on card j acts on card j, even if the rail hasn't settled yet */
+  document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-plj],[data-plnext]");if(!b)return;
+    if(b.dataset.plnext!==undefined&&b.hasAttribute("data-plnext")){ev.preventDefault();ev.stopPropagation();const r=b.closest(".pl-rail");if(!r)return;
+      const sm=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){return false}})();
+      r.scrollBy({left:step(r),behavior:sm?"auto":"smooth"});return}
+    const key=b.dataset.plmenu||b.dataset.plkeep||b.dataset.plnope;if(!key)return;
+    const want=(b.closest(".pl-rc")||{}).dataset;const id=want&&want.ev;const sw=SW();sw[key]=+b.dataset.plj;
+    /* the lists below a slot change when an earlier slot changes: find this card's event in the current list */
+    const P=window.OA_PLPICK;if(!P||!id)return;let p=P(key);
+    if(!p||p.id!==id){let ok=false;for(let j=0;j<60;j++){sw[key]=j;p=P(key);if(p&&p.id===id){ok=true;break}}
+      if(!ok){ev.preventDefault();ev.stopPropagation();sw[key]=0;render();try{toast("That option has moved; here are the updated choices")}catch(x){}}}},true);
+  initRails();
 })();
 </script>
 

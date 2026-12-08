@@ -7,7 +7,7 @@ Live app: https://rracc282.github.io/out-and-about/ (repo rracc282/out-and-about
 1. Build each batch on a branch `batch-N` and push it (not live).
 2. Test with Playwright (Chromium at /opt/pw-browsers/chromium; block network with `page.route`; `page.clock.install` to fake the date). Check iPhone sizes 393, 375 and 320 px, light and dark.
 3. Independent review ("challenger"): a fresh agent does three passes: (a) the owner's phone walkthrough first, (b) a code read of the diff, (c) a data sweep, then the walkthrough again. Findings are tagged blocker / should-fix / nit; verdict Ship / Fix first. Then one short re-check after fixes. Only for batches that change looks or behaviour.
-4. Merge to `main` and push = publish. Bump the cache name in `sw.js` (currently oa-v99) on every publish.
+4. Merge to `main` and push = publish. Bump the cache name in `sw.js` (currently oa-v100) on every publish.
 5. Never put secrets in the repo (Supabase secret key, database password). Event names stay in their original language; the interface is in English.
 
 ## Code map
@@ -376,3 +376,27 @@ produce (a MutationObserver on `.wrap`, body and `#onb`), so no earlier wrapper 
   "✓ In My plans · undo"; toast "Added to My plans" unchanged. Short list (teal band) cards get white 32 px tiles
   (phones only). "Updated …" uses the body font. Parked for step 4: three mislabelled source events (Pickleball =
   "Dance night", "Vide appartement" = "Wellbeing session", "Mic Drop Thursday" = "Market / fair").
+
+## Batch 15 (branch `batch-15`) · Explore chips + Plan swipe cards, 7 Dec
+Owner, 7 Dec: "I miss options and want to use filters more; the short list duplicates Plan." Mockups approved on the
+canvas (boards PlanSwipe / Explore / ExploreCrafts).
+- **Explore (This week + Next week):** `#picks` (short list) hidden. `#exchips` + `#exstatus` inserted before `#agenda`.
+  `OA_EX={mode:"mine"|"all"|"pick",picked:[]}`, in memory only, so every app open starts on My interests.
+  - mine = batch-11 behaviour (cut to her interests, "+ N outside your interests"), but up to 5 per day before
+    "+ N more" (was 2; `topPicks` wrapper) — tell the owner.
+  - all / pick: nothing cut (applyDeleted wrapper; Never-show, hidden, deleted, dating still apply), OA_cutBtn → "".
+  - pick matches the event's MAIN kind = `OA_ICON.iconFor(e)` (what its icon shows), tags only when no kind. So a
+    Christmas market with craft stalls is Markets, not Arts & crafts.
+  - Searching ignores the chips and hides them (`body.ex-q`); search still looks through everything.
+  - Status line counts unique `.ev-sum` ids + "+N more"; day headers get `.dcount`. Sheet Type chips hidden except Dog.
+  - The mode never leaks: `onEx()` gates every wrapper; Plan/Culture/OA_visibleFor see the normal cut.
+- **Plan rails:** in card() (Plan IIFE): a slot that isn't kept/going and has >1 option renders `.pl-rs` with a
+  `.pl-rail` of up to 10 `.pl-rc` cards (list[j]) + "See all N options". `window.OA_PLSWAPS` = swaps,
+  `window.OA_PLPICK(key)` = current pick. Swiping sets swaps[key]=j silently, then redraws ~0.5 s after it settles
+  (later slots avoid repeats, so their lists change). A tap on card j sets swaps[key]=j and checks OA_PLPICK(key)
+  is that card's event; if the list moved it searches for it, else re-renders with a toast and does nothing.
+  Redraw waits while a finger is down or a rail scrolled <300 ms ago; a rail left at "See all" stays there.
+  "Next ›" scrolls one card. End of rail = "See all N".
+- Review: first pass Fix first (later rail acting on the wrong event after a swipe; Next week had no chips; chips
+  narrowed search; rail never reached "See all"). All fixed; re-check found the redraw undid "See all" and could
+  rebuild a rail mid-swipe; both fixed.
