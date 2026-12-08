@@ -1,5 +1,6 @@
 /* Nightly, free: collects events for Geneva and Zurich, works out this week / next week, adds the weather,
    merges the weekly curation (data/curated.json) and writes auto.js (read by the app) + data/auto.json + data/report.json. */
+import { venueRead } from "./venues.mjs";
 import fs from "node:fs";
 const root = new URL("../", import.meta.url);
 const rd = p => fs.readFileSync(new URL(p, root), "utf8");
@@ -35,6 +36,8 @@ const periods = [
   { id: "we2", kind: "weekend", title: "Next weekend", from: addD(MON, 11), to: addD(MON, 13) },
 ].map(p => ({ ...p, range: range(p.from, p.to), note: "" }));
 const LAST = periods[3].to, BIG_UNTIL = addD(TODAY, 150);
+/* concert halls marked "far" in sources.json are read a full year ahead: big names sell out months early */
+const FAR_UNTIL = addD(TODAY, 366);
 const periodOf = d => { const p = periods.find(q => d >= q.from && d <= q.to); return p ? p.id : null; }; /* weekends run Fri–Sun */
 
 /* ---------- places ---------- */
@@ -406,6 +409,14 @@ async function harvest(src) {
     report.sources.push({ url: src.url, status: st, bytes, found: seen.size, followed, markers: "amr programme" });
     seen.forEach(x => raw.push({ ...x, src })); return;
   }
+  /* "Book ahead" (owner, 8 Dec): a concert hall's own programme, read up to a year out (venues.mjs) */
+  if (src.kind === "venue") {
+    const r0 = await get(src.url); const got = venueRead(src.venue, r0.body, src.url);
+    for (const x of got) raw.push({ ...x, place: src.place, geo: src.geo, price: null,
+      desc: [x.support && !/^&|special guests?$|support$/i.test(x.support) ? "With " + x.support + "." : "", x.room ? "At " + x.room + "." : ""].filter(Boolean).join(" "), src });
+    report.sources.push({ url: src.url, status: r0.status, bytes: r0.body.length, found: got.length, followed: 1, markers: "venue:" + src.venue });
+    return;
+  }
   /* Ice hockey: the National League's own fixture list covers Genève-Servette (Les Vernets) and the ZSC Lions
      (Swiss Life Arena). Only their home games, regular season and play-offs, not pre-season friendlies. */
   if (src.kind === "nlhockey") {
@@ -474,7 +485,8 @@ async function harvest(src) {
   }
   const mk = r.body ? ["ld+json", "schema.org/Event", "__NEXT_DATA__", "__NUXT__", "tribe-events", ".ics", "wp-json"].filter(k => r.body.includes(k)).join(" ") : "";
   report.sources.push({ url: src.url, status: r.status, bytes: r.body.length, found: items.length, followed, markers: mk });
-  items.forEach(x => raw.push({ ...x, src: src }));
+  /* a hall listed in sources.json with its own address: its events are there, whatever the feed says */
+  items.forEach(x => raw.push({ ...x, ...(src.place ? { place: src.place, geo: src.geo } : {}), src: src }));
 }
 /* meetupSkip holds slugs meetup.com answers with its "Group not found" placeholder. They are
    fetched from the group links inside index.html, so removing them from meetupExtra isn't enough. */
@@ -531,7 +543,7 @@ for (const x of raw) {
   const multi = e && e.day > s.day && !overnight;
   const lastDay = multi ? e.day : s.day;
   if (lastDay < TODAY) { drop("past"); continue; }
-  if (s.day > BIG_UNTIL) { drop("far future"); continue; }
+  if (s.day > (x.src.far ? FAR_UNTIL : BIG_UNTIL)) { drop("far future"); continue; }
   const exhibit = /Exhibition/i.test(x.type || "") || (multi && (Date.parse(e.day) - Date.parse(s.day)) / 864e5 >= 6);
   const gc = x.src.kind === "meetup" ? (/z[uü]e?rich/i.test(x.src.url) ? "zh" : /lausanne/i.test(x.src.url) ? null : /gen[eè]v|geneva/i.test(x.src.url) ? "ge" : x.src.city) : x.src.city;
   const ptmp = placeOf(x.geo, x.place, gc, title);
@@ -539,6 +551,7 @@ for (const x of raw) {
   const pl = placeOf(x.geo, x.place, gc, title) || (gc && /^\s*$/.test(x.place || "") ? null : null); if (!pl) { drop(x.geo ? "too far" : "unknown place", x); continue; }
   let p, day = s.day < TODAY && multi ? TODAY : s.day;
   if (exhibit) { p = "on"; }
+  else if (x.src.far) p = "big"; /* the whole year sits in "Book ahead", tonight included */
   else if (day <= LAST) { p = periodOf(day); if (!p) { drop("outside weeks"); continue; } }
   else if (x.src.big && day <= BIG_UNTIL) p = "big";
   else { drop("later than 2 weeks"); continue; }
@@ -546,7 +559,7 @@ for (const x of raw) {
   const url = urlKey(x.url || x.src.url);
   const key = day + "|" + norm(title);
   if (existing.has(key) || existingUrl.has(url)) { drop("already in app"); continue; }
-  if (x.src.kind === "hallenstadion" && existingVenueDay.has(day + "|" + norm(String(x.place || "").split(",")[0]))) { drop("already in app"); continue; }
+  if ((x.src.kind === "hallenstadion" || x.src.far) && existingVenueDay.has(day + "|" + norm(String(x.place || "").split(",")[0]))) { drop("already in app"); continue; }
   if (out.has(key)) { drop("duplicate: same title and day", x); continue; }
   /* 33 · forum threads that Meetup lists as if they were events. */
   if (NOTEVENT.test(title)) { drop("a forum post, not an event", x); continue; }
@@ -593,7 +606,8 @@ for (const x of raw) {
   if (x.geo) ev.geo = x.geo.map(v => Math.round(v * 1e4) / 1e4);
   if (multi) ev.dayEnd = e.day; if (free) ev.free = true; if (cat.includes("chien")) ev.dog = true;
   if (x.src.kind === "meetup" && x.organizer) ev.grp = clean(x.organizer);
-  if (x.kind) { ev.kind = x.kind; ev.ks = 1; } /* a source that knows what it lists (AMR, club fixtures) says so */
+  if (x.kind) { ev.kind = x.kind; ev.ks = 1; }
+  if (x.soldOut) ev.so = 1; /* a source that knows what it lists (AMR, club fixtures) says so */
   out.set(key, ev);
 }
 let events = [...out.values()];

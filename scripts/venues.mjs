@@ -1,0 +1,161 @@
+/* "Book ahead" (owner, 8 Dec): the concert halls' own programmes, up to a year out, so the big
+   names that sell out months early are in the app before they do. One small reader per hall:
+   each takes the page's HTML and returns [{ title, start, url, kind?, soldOut? }]. The hall's
+   address and coordinates come from sources.json, so a reader only has to find names and dates.
+   Readers never throw on a changed page: they return fewer items, and the nightly report shows
+   the count dropping. */
+
+const ent = s => String(s || "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;|&rsquo;/g, "'").replace(/&laquo;/g, "«").replace(/&raquo;/g, "»").replace(/&ndash;/g, "–").replace(/&mdash;/g, "—")
+  .replace(/&nbsp;|&shy;/g, " ").replace(/&uuml;/g, "ü").replace(/&ouml;/g, "ö").replace(/&auml;/g, "ä").replace(/&eacute;/g, "é").replace(/&egrave;/g, "è");
+const txt = s => ent(String(s || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+/* SHOUTED TITLES → Title Case, but short ones (MIKA, AC/DC, PLK) stay as the band writes them */
+const tidy = t => { t = txt(t); if (t.length > 6 && t === t.toUpperCase() && /[A-Z]{3}/.test(t) && t.split(" ").length > 1)
+  t = t.toLowerCase().replace(/(^|[\s(\-–/+&])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\((\p{L}{2})([,)])/gu, (m, c, e) => "(" + c.toUpperCase() + e).replace(/, (\p{L}{2})\)/gu, (m, c) => ", " + c.toUpperCase() + ")"); return t; };
+const MON = { jan: 1, janv: 1, janvier: 1, january: 1, januar: 1, "jän": 1, feb: 2, "fév": 2, "févr": 2, fevr: 2, "février": 2, fevrier: 2, february: 2, februar: 2,
+  mar: 3, mars: 3, march: 3, "märz": 3, maerz: 3, apr: 4, avr: 4, avril: 4, april: 4, mai: 5, may: 5, jun: 6, juin: 6, june: 6, juni: 6,
+  jul: 7, juil: 7, juillet: 7, july: 7, juli: 7, aug: 8, "août": 8, aout: 8, august: 8, sep: 9, sept: 9, septembre: 9, september: 9,
+  oct: 10, okt: 10, octobre: 10, october: 10, oktober: 10, nov: 11, novembre: 11, november: 11, dec: 12, "déc": 12, dez: 12, "décembre": 12, decembre: 12, december: 12, dezember: 12 };
+const p2 = n => String(n).padStart(2, "0");
+/* "12 décembre 2026", "26. November 2027", "December 11th, 2027", "06 févr. 2027" → 2026-12-12 */
+const wordDate = s => {
+  s = String(s || "").toLowerCase();
+  let m = s.match(/(\d{1,2})(?:st|nd|rd|th|er)?\.?\s+([a-zéûä]+)\.?,?\s+(\d{4})/);
+  if (m && MON[m[2]]) return `${m[3]}-${p2(MON[m[2]])}-${p2(m[1])}`;
+  m = s.match(/([a-zéûä]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);
+  if (m && MON[m[1]]) return `${m[3]}-${p2(MON[m[1]])}-${p2(m[2])}`;
+  return "";
+};
+/* "12.03.2027", "12/03/27" */
+const numDate = s => { const m = String(s || "").match(/(\d{1,2})[./](\d{1,2})[./](\d{2}|\d{4})\b/); if (!m) return ""; const y = m[3].length === 2 ? "20" + m[3] : m[3]; return `${y}-${p2(m[2])}-${p2(m[1])}`; };
+/* "| 19h50", "21H00", "7:30 pm" */
+const timeOf = s => { s = String(s || ""); let m = s.match(/\b(\d{1,2})\s*[hH:.]\s*(\d{2})?\s*(am|pm)?\b/); if (!m) return ""; let h = +m[1]; if (m[3] === "pm" && h < 12) h += 12; if (h > 23) return ""; return p2(h) + ":" + (m[2] || "00"); };
+const at = (day, time) => day + (time ? "T" + time : "");
+const abs = (u, base) => { try { return new URL(ent(u), base).href; } catch { return base; } };
+
+const READ = {
+  /* Les Docks, Lausanne: programme cards, the date in the link and "Complet" when sold out */
+  docks(h, base) {
+    const out = [];
+    for (const b of h.split('<div class="mix ').slice(1)) {
+      const u = (b.match(/<a href="([^"]+)"/) || [])[1], ti = (b.match(/programme-item-title">([\s\S]*?)<\/div>/) || [])[1];
+      const sub = txt((b.match(/programme-item-subtitle">([\s\S]*?)<\/div>/) || [])[1]), dt = txt((b.match(/programme-item-date">([\s\S]*?)<\/div>/) || [])[1]);
+      const day = numDate(dt); if (!u || !ti || !day || /exposition|\/expositions\//i.test(ti + u)) continue;
+      const cls = (b.match(/^[^"]*/) || [""])[0];
+      out.push({ title: tidy(ti), start: day, url: abs(u, base), soldOut: /complet/i.test(dt), kind: /concert/.test(cls) || !/club|soir/.test(cls) ? "Concert" : "Party", support: sub.replace(/^\+\s*/, "") });
+    }
+    return out;
+  },
+  /* Le Romandie, Lausanne: <article> cards with "06 févr. 2027 · 21H00" */
+  romandie(h, base) {
+    const out = [];
+    for (const b of h.split("<article").slice(1)) {
+      const sp = [...b.matchAll(/<span class="leading-none">([^<]+)<\/span>/g)].map(m => m[1]);
+      const u = (b.match(/href="(https:\/\/www\.leromandie\.ch\/event\/[^"]+)"/) || [])[1], ti = (b.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1];
+      const day = wordDate(sp[0]); if (!u || !ti || !day) continue;
+      out.push({ title: tidy(ti), start: at(day, timeOf(sp[1])), url: u, kind: "Concert" });
+    }
+    return out;
+  },
+  /* Salle Métropole, Lausanne: event blocks with a list of dates */
+  metropole(h, base) {
+    const out = [];
+    for (const b of h.split('<h2 class="wp-block-post-title">').slice(1)) {
+      const ti = b.slice(0, b.indexOf("</h2>")); const ds = [...b.slice(0, 1500).matchAll(/<li>(\d{2}\.\d{2}\.\d{4})<\/li>/g)].map(m => numDate(m[1]));
+      const u = (b.slice(0, 3000).match(/href="(https:\/\/(?:www\.)?sallemetropole\.ch\/evenements\/[^"]+)"/) || [])[1] || base;
+      if (!ti || !ds.length) continue;
+      out.push({ title: tidy(ti), start: ds[0], end: ds.length > 1 ? ds[ds.length - 1] : null, url: u });
+    }
+    return out;
+  },
+  /* Vaudoise aréna, Lausanne: "12 juin 2027", "6 et 7 novembre 2027", "Du 11 au 13 février 2028" */
+  vaudoise(h, base) {
+    const out = [];
+    for (const m of h.matchAll(/<a href="(\/events\/[^"]+)">([\s\S]*?)<\/a>/g)) {
+      const ti = (m[2].match(/<h4>([\s\S]*?)<\/h4>/) || [])[1], dt = txt((m[2].match(/<h4 class="lead">([\s\S]*?)<\/h4>/) || [])[1]);
+      if (!ti || /championnat|patinage|hockey|\blhc\b|tennis|escrime|natation/i.test(ti)) continue;
+      const r = dt.toLowerCase().match(/(\d{1,2})\s+(?:au|et)\s+(\d{1,2})\s+([a-zéû]+)\s+(\d{4})/);
+      let day = wordDate(dt), end = null;
+      if (r && MON[r[3]]) { day = `${r[4]}-${p2(MON[r[3]])}-${p2(r[1])}`; end = `${r[4]}-${p2(MON[r[3]])}-${p2(r[2])}`; }
+      if (!day) continue;
+      out.push({ title: tidy(ti), start: day, end, url: abs(m[1], base) });
+    }
+    return out;
+  },
+  /* L'Usine, Geneva (PTR, Le Rez, Le Zoo…): concerts only, not the DJ nights */
+  usine(h, base) {
+    const out = [];
+    for (const b of h.split('class="agenda_item').slice(1)) {
+      const u = (b.match(/href="([^"]+)"/) || [])[1], day = numDate((b.match(/agenda_date">([^<]+)</) || [])[1]);
+      const ti = (b.match(/agenda_h3">([\s\S]*?)<\/h2>/) || [])[1], sp = txt((b.match(/agenda_espace">([\s\S]*?)<\/p>/) || [])[1]);
+      const cats = [...b.matchAll(/fs-cmsfilter-field="categorie" class="category">([^<]+)</g)].map(m => m[1].toLowerCase()).join(" ");
+      if (!u || !ti || !day) continue;
+      if (!/concert|live|rock|jazz|rap|hip|metal|punk|pop|folk|chanson|world|electro live/.test(cats) || /dj set|clubbing/.test(cats) && !/concert/.test(cats)) continue;
+      out.push({ title: tidy(ti), start: day, url: abs(u, base), kind: "Concert", room: sp });
+    }
+    return out;
+  },
+  /* The Hall, Dübendorf: the big names it puts in its header carousel */
+  thehall(h, base) {
+    const out = [];
+    for (const b of h.split('c-keyvisual__title').slice(1)) {
+      const ti = b.slice(b.indexOf(">") + 1, b.indexOf("</h2>")), day = wordDate(txt(b.slice(0, 600)));
+      const u = (b.match(/href="(https:\/\/www\.thehall\.ch\/[^"]+)"/) || [])[1];
+      if (!ti || !day || !u) continue;
+      out.push({ title: tidy(ti), start: day, url: u });
+    }
+    return out;
+  },
+  /* St. Jakobshalle, Basel: WordPress JSON; the date is written in the text ("📅 Saturday, 13 May 2028") */
+  sjh(h, base) {
+    let L = []; try { L = JSON.parse(h); } catch { return []; }
+    const out = [];
+    for (const e of Array.isArray(L) ? L : []) {
+      const cls = (e.class_list || []).join(" "); if (/event_type-(sport|messe|fair|kongress)/.test(cls)) continue;
+      const ti = tidy(e.title && e.title.rendered); if (!ti || /\b(fair|messe|cup|championship|meisterschaft|turnier|tournament|jumps|swiss indoors|kongress|congress|economy|wirtschaft|forum|summit|award|gala|expo|ausstellung)\b/i.test(ti)) continue;
+      const c = txt(e.content && e.content.rendered); const dm = c.match(/📅\s*([^|📍]{6,60})/u); const day = dm && wordDate(dm[1]); if (!day) continue;
+      const tm = c.match(/(?:show|concert|event|programme|beginn?|start)\w*\s*(?:begins|starts|:)?\s*:?\s*(\d{1,2}[:.]\d{2}\s*(?:am|pm)?)/i);
+      out.push({ title: ti, start: at(day, tm ? timeOf(tm[1]) : ""), url: e.link || base });
+    }
+    return out;
+  },
+  /* Z7 Konzertfabrik, Pratteln: the full list is <article> rows with a <time datetime> */
+  z7(h, base) {
+    const out = [];
+    for (const b of h.split("<article").slice(1)) {
+      const day = (b.match(/<time datetime="(\d{4}-\d{2}-\d{2})/) || [])[1], u = (b.match(/href="(https:\/\/z-7\.ch\/event\/[^"]+)"/) || [])[1];
+      const ti = (b.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1];
+      if (!day || !u || !ti) continue;
+      out.push({ title: tidy(ti), start: day, url: u, kind: "Concert" });
+    }
+    return out;
+  },
+  /* Bierhübeli, Bern: "Samstag, 16.01.2027" + the act's name; "Ausverkauft" when sold out */
+  bierhuebeli(h, base) {
+    const out = [];
+    for (const b of h.split('class="datumlink"').slice(1)) {
+      const u = (b.match(/href="([^"]+)"/) || [])[1], day = numDate((b.match(/ed-mobile"\s*>\s*<font[^>]*>([^<]+)</) || [])[1]);
+      const ti = (b.match(/class="eventtitel"\s*>([\s\S]*?)<\/div>/) || [])[1];
+      if (!u || !day || !ti) continue;
+      /* shows it promotes at other halls ("… (im Kursaal Bern)") are left to those halls */
+      if (/\((?:im|in der|in|at)\s+(?!bierh)[^)]+\)\s*$/i.test(txt(ti))) continue;
+      if (/silvester|party|disco|tanz|ü30|ue30|90s|80s|femmetastique/i.test(ti + " " + b.slice(0, 3000).replace(/<[^>]+>/g, " ").match(/stiltag24">[^<]*/g))) continue;
+      out.push({ title: tidy(ti), start: day, url: u, kind: "Concert", soldOut: /ausverkauft/i.test(b.slice(0, 4000)) });
+    }
+    return out;
+  },
+  /* Kursaal Bern: <time datetime="2027-03-02 22:00"> rows with categories; concerts, comedy and shows */
+  kursaal(h, base) {
+    const out = [];
+    for (const b of h.split('class="tx_eventcalendar__event ').slice(1)) {
+      const dt = (b.match(/datetime="(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?"/) || []); const a = b.match(/<h2 class="event_title">\s*<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+      const cats = [...b.matchAll(/class="event_category">([^<]+)</g)].map(m => m[1]).join(" ");
+      if (!dt[1] || !a) continue;
+      if (!/concert|konzert|comedy|show|musical|kabarett/i.test(cats)) continue;
+      out.push({ title: tidy(a[2]), start: at(dt[1], dt[2] && dt[2] !== "00:00" ? dt[2] : ""), url: abs(a[1], base), kind: /comedy|kabarett/i.test(cats) ? "Comedy show" : /musical/i.test(cats) ? "Musical" : /show/i.test(cats) ? "Show" : "Concert" });
+    }
+    return out;
+  },
+};
+export const venueRead = (name, html, base) => { const f = READ[name]; if (!f || !html) return []; try { return f(html, base); } catch { return []; } };
+export const venueNames = Object.keys(READ);
