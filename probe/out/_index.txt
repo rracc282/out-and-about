@@ -28,3 +28,6 @@ nl_api 200 https://www.nationalleague.ch/api/games?season=2027 349371
 sfl_sched 404 https://sfl.ch/superleague/spielplan 101920
 fcz_api ERR
 fcz_api2 ERR
+fcz_api 200 https://aicoapp.aico.swiss/19838/aico-neo 7603
+fcz_api2 200 https://aicoapp.aico.swiss/19838/aico-neo 7603
+fcz_api3 200 https://aicoapp.aico.swiss/19838/aico-neo 7603
