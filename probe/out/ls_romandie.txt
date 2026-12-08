@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="T8AcoWwRSn1Zqqmz2b6LvCvVLB008Pd9xwbmYAh1">
+    <!-- Le header HTTP Referrer-Policy: same-origin de nginx casse les embeds YouTube (erreur 153) -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="">
+
+    <title>Salle de concert, club ou encore espace culturel, Le Romandie est un lieu incontournable de la scène culturelle lausannoise | Le Romandie</title>
+<meta name="description" content="Le Romandie est une salle de concert axée sur les musiques actuelles exploitée par l’association à but non lucratif ...e la nave va depuis 2004.">
+
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <link rel="shortcut icon" href="https://www.leromandie.ch/build/assets/favicon.5646b5ea.png" type="image/x-icon">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=Nunito:wght@400;600;700&display=swap">
+
+    <!-- Scripts -->
+    <link rel="preload" as="style" href="https://www.leromandie.ch/build/assets/app.4010645b.css" /><link rel="modulepreload" as="script" href="https://www.leromandie.ch/build/assets/app.9e7501a5.js" /><link rel="stylesheet" href="https://www.leromandie.ch/build/assets/app.4010645b.css" /><script type="module" src="https://www.leromandie.ch/build/assets/app.9e7501a5.js"></script>    <style>
+  :root {
+          --color-primary:0 0 0;
+          --color-secondary-light:0 20 137;
+          --color-secondary:0 0 0;
+          --color-primary-dark:92 92 92;
+          --color-button-text:255 255 255;
+      }
+</style>
+
+          <!-- Google Tag Manager -->
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-WJQJ3VHP');</script>
+      <!-- End Google Tag Manager -->
+          </head>
+  <body class="font-sans antialiased">
+          <!-- Google Tag Manager (noscript) -->
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJQJ3VHP"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+      <!-- End Google Tag Manager (noscript) -->
+        <div class="min-h-screen">
+      <header class="sticky top-0 z-10">
+  <nav x-data="{ menuIsOpen: false, filterIsOpen: false }" class="bg-primary shadow">
+    <div class="px-3 py-3">
+      <div class="flex h-16 justify-between">
+        <div class="flex items-center">
+          <a href="https://www.leromandie.ch">
+            <img src="https://www.leromandie.ch/build/assets/logo-le-romandie.092a5afc.svg" class="w-auto h-16" alt="Logo Le Romandie Club">
+          </a>
+        </div>
+        <div class="flex items-center gap-x-8">
+          <div class="relative ml-3">
+                        <div
+              x-show="filterIsOpen"
+              @click.outside="filterIsOpen = false"
+              x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="transform opacity-0 scale-95"
+              x-transition:enter-end="transform opacity-100 scale-100"
+              x-transition:leave="transition ease-in duration-75"
+              x-transition:leave-start="transform opacity-100 scale-100"
+              x-transition:leave-end="transform opacity-0 scale-95"
+              class="absolute right-0 z-10 mt-2 w-48 origin-top-right bg-white border-4 border-primary"
+              role="menu"
+              aria-orientation="vertical"
+              aria-labelledby="filter-dropdown"
+              tabindex="-1"
+            >
+                          </div>
+          </div>
+            <!-- Mobile menu button -->
+          <button
+            @click="menuIsOpen = !menuIsOpen"
+            type="button"
+            class="grid text-center gap-y-1 text-white hover:text-secondary-light"
+            aria-controls="mobile-menu"
+          >
+            <svg class="w-10 mx-auto" viewBox="0 0 40 23" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="3"/>
+              <rect y="10" width="40" height="3"/>
+              <rect y="20" width="30" height="3"/>
+            </svg>
+            <span class="text-lg font-bold uppercase ">Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile menu, show/hide based on menu state. -->
+    <div x-cloak x-show="menuIsOpen" class="relative z-10" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+      <!-- Background backdrop, show/hide based on slide-over state.  -->
+      <div 
+        x-show="menuIsOpen"
+        x-transition:enter="ease-in-out duration-500"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="ease-in-out duration-500"
+        x-transition:leave-start="pacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+      ></div>
+
+      <div class="fixed inset-0 overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+          <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+            <!-- Slide-over panel, show/hide based on slide-over state.  -->
+            <div
+              x-show="menuIsOpen"
+              @click.outside="menuIsOpen = false"
+              x-transition:enter="transform transition ease-in-out duration-500 sm:duration-700"
+              x-transition:enter-start="translate-x-full"
+              x-transition:enter-end="translate-x-0"
+              x-transition:leave="transform transition ease-in-out duration-500 sm:duration-700"
+              x-transition:leave-start="translate-x-0"
+              x-transition:leave-end="translate-x-full"
+              class="pointer-events-auto w-screen max-w-[34rem]"
+            >
+              <div class="flex h-full flex-col bg-secondary text-white overflow-y-scroll py-6 shadow-xl">
+                <div class="px-4 sm:px-4">
+                  <div class="text-right">
+                    <button @click="menuIsOpen = !menuIsOpen" type="button" class="text-white px-2">
+                      <span class="sr-only">Close panel</span>
+                      <i class="fa-sharp fa-solid fa-xmark text-4xl"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="flex-1 grid content-start mt-6">
+                                                            <a href="/programmation" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase px-4 py-2 hover:bg-white hover:text-secondary" >
+                        Programme
+                      </a>
+                                                                                <a href="/association" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase px-4 py-2 hover:bg-white hover:text-secondary" >
+                        Association
+                      </a>
+                                                                                <a href="/infos" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase px-4 py-2 hover:bg-white hover:text-secondary" >
+                        Informations
+                      </a>
+                                                                                <a href="/press" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase px-4 py-2 hover:bg-white hover:text-secondary" >
+                        Presse
+                      </a>
+                                                                                <a href="/staff" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase px-4 py-2 hover:bg-white hover:text-secondary" >
+                        Staff
+                      </a>
+                                                                                <a href="/shop" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase px-4 py-2 hover:bg-white hover:text-secondary" >
+                        Boutique
+                      </a>
+                                                                                <a href="/contact" class="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase px-4 py-2 hover:bg-white hover:text-secondary" >
+                        Contact
+                      </a>
+                                                      </div>
+                <div class="flex flex-wrap justify-between gap-2 px-4">
+                  <address class="text-lg uppercase not-italic">
+                    <span class="text-2xl font-bold">Le Romandie Music Club</span><br>
+                    Place de l’Europe 1a - 1003 Lausanne
+                  </address>
+                  <div class="flex items-start gap-x-3">
+                    <a href="https://www.facebook.com/LeRomandie" class="hover:opacity-75 hover:scale-110" target="blank">
+                      <span class="sr-only">notre page facebook</span>
+                      <i class="fa-brands fa-square-facebook text-3xl"></i>
+                    </a>
+                    <a href="https://twitter.com/leRomandie" class="hover:opacity-75 hover:scale-110" target="blank">
+                      <span class="sr-only">notre page twitter</span>
+                      <i class="fa-brands fa-square-twitter text-3xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/leromandie/" class="hover:opacity-75 hover:scale-110" target="blank">
+                      <span class="sr-only">notre page instagram</span>
+                      <i class="fa-brands fa-instagram text-3xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>      <main x-data="eventApp()">
+  <div x-show="showMessage" x-init="setTimeout(() => showMessage = false, 3000)">
+      </div>
+</main>      <!-- Page Content -->
+        <main x-data="eventApp()" class="px-2.5">
+    <h1 class="sr-only">Le Romandie Club programmation</h1>
+    <section>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5 py-2.5">
+                <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">10 déc. 2026</span>
+      <span class="leading-none">20H30</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/humus-wine-follakzoid-cl-support-degustation-catherine-cruchon-ch"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3914/conversions/event_36tEYu2TzQ-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">HUMUS &amp; WINE : FÖLLAKZOID (CL) + COCON JAVEL (CH) + DEGUSTATION : CATHERINE CRUCHON (CH)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/humus-wine-follakzoid-cl-support-degustation-catherine-cruchon-ch"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/64641-le-romandie-humus-wine-follakzoid-cl-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">20 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">12 déc. 2026</span>
+      <span class="leading-none">21H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/coilguns-vernissage-ch-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3955/conversions/event_FgCl2Zn3ya-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">COILGUNS (VERNISSAGE, CH) + COLD TOUCH (CH)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/coilguns-vernissage-ch-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                          <div class="flex items-center justify-center text-white bg-red-600 px-4 py-1">
+          <svg  class="h-6 mr-2"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+          </svg>
+          <span>Complet</span>
+        </div>
+          </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">13 déc. 2026</span>
+      <span class="leading-none">19H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/coilguns-vernissage2-ch-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3954/conversions/event_H9ZZk7I8Gg-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">COILGUNS (VERNISSAGE, CH) + SOUR SHOTS (CH)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/coilguns-vernissage2-ch-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65032-le-romandie-coilguns-vernissage-ch-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">17 déc. 2026</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/tara-itps-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3904/conversions/event_XylxN70c1t-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">TÄRA (IT/PS) + MANÉ (CH)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/tara-itps-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/64504-le-romandie-tara-itps-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">18 déc. 2026</span>
+      <span class="leading-none">21H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/le-teuf-de-piotr-et-la-ruse-ch-vernissage-glaascats-ch-aftershow-trqer-b2b-rebelca-garancina-yanneck"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3907/conversions/event_5NLYrwkunP-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">LE TEUF DE PIOTR ET LA RUSE (CH, VERNISSAGE) + GLAASCATS (CH) + AFTERSHOW : TRQER B2B REBELCA + GARANCINA + YANNECK</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/le-teuf-de-piotr-et-la-ruse-ch-vernissage-glaascats-ch-aftershow-trqer-b2b-rebelca-garancina-yanneck"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/64689-le-romandie-le-teuf-de-piotr-et-la-ruse-ch-vernissage-glaascats-ch-aftershow-trqer-b2b-rebelca-garancina-yanneck/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">15 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">19 déc. 2026</span>
+      <span class="leading-none">22H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/paradykes-club4"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3974/conversions/event_3Oje8XDCUZ-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">ParaDykes Club</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/paradykes-club4"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+              <a href="https://www.leromandie.ch/event/paradykes-club4"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+          <div class="flex items-center justify-center gap-x-2">          
+            <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+            </svg>
+          <span class="flex-[1_0_auto]">CAISSE DU SOIR</span>
+          </div>
+        </a>
+                      </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">06 févr. 2027</span>
+      <span class="leading-none">21H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/sheng-fr-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4019/conversions/event_prBY0ZMfSX-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">SHENG (FR) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/sheng-fr-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65605-le-romandie-sheng-fr-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">11 févr. 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/ditter-fr-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3916/conversions/event_H3yT4iTpCO-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">DITTER (FR) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/ditter-fr-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/64720-le-romandie-ditter-fr-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">20 févr. 2027</span>
+      <span class="leading-none">21H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/mothermary-us-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3965/conversions/event_wMa3KOdT9p-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">MOTHERMARY (US) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/mothermary-us-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65115-le-romandie-mothermary-us-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">26 févr. 2027</span>
+      <span class="leading-none">21H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/creme-solaire-ch-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4016/conversions/event_aUCANehoL0-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">CRÈME SOLAIRE (CH) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/creme-solaire-ch-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65534-le-romandie-creme-solaire-ch-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">11 mars 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/youssef-swatts-be-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4027/conversions/event_lNK0b1jFLw-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">YOUSSEF SWATT&#039;S (BE) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/youssef-swatts-be-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65798-le-romandie-youssef-swatts-be-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">29 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">16 mars 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/fat-dog-uk-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3957/conversions/event_AU6ZgWT2xg-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">FAT DOG (UK) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/fat-dog-uk-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65043-le-romandie-fat-dog-uk-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">35 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">19 mars 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/chanpan-us-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3966/conversions/event_Kz5fFIM750-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">CHANPAN (US) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/chanpan-us-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65300-le-romandie-chanpan-us-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">25 mars 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/lushe-fr-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3936/conversions/event_Z9Ldrt18dh-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">LUSHE (FR) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/lushe-fr-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                          <div class="flex items-center justify-center text-white bg-red-600 px-4 py-1">
+          <svg  class="h-6 mr-2"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+          </svg>
+          <span>Complet</span>
+        </div>
+          </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">26 mars 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/slift-fr-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3972/conversions/event_lUQqnrZR4Q-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">SLIFT (FR) + HEEKA (FR)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/slift-fr-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65299-le-romandie-slift-fr-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">32 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">01 avr. 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/sunday-june-ch-citron-citron-ch"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3995/conversions/event_JQr9LDyop9-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">SUNDAY, JUNE (CH) + CITRON CITRON (CH)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/sunday-june-ch-citron-citron-ch"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65365-le-romandie-sunday-june-ch-citron-citron-ch/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">14 avr. 2027</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/aymce-fr-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4024/conversions/event_uFELHVibBm-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">AYMCE (FR) + SUPPORT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/aymce-fr-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                              <a href="https://www.petzi.ch/fr/events/65787-le-romandie-aymce-fr-support/" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="_blank">
+            <div class="flex items-center justify-center gap-x-2">
+              <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+              </svg>
+              <span class="flex-[1_0_auto]">25 CHF</span>              
+            </div>
+          </a>
+                        </div>
+  </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="bg-old-date text-center text-xl text-white font-bold uppercase py-2">Dates passées</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5 py-2.5">
+        <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">05 déc. 2026</span>
+      <span class="leading-none">01H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/les-urbaines-2026-samedi"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4023/conversions/event_Gv6k6KpFFB-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">Les Urbaines 2026 - Samedi</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/les-urbaines-2026-samedi"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+              <a href="https://www.leromandie.ch/event/les-urbaines-2026-samedi"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+          <div class="flex items-center justify-center gap-x-2">          
+            <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+            </svg>
+          <span class="flex-[1_0_auto]">GRATUIT</span>
+          </div>
+        </a>
+                      </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">04 déc. 2026</span>
+      <span class="leading-none">01H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/les-urbaines-2026-vendredi"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4022/conversions/event_fEiv0mXamD-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">Les Urbaines 2026 - Vendredi</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/les-urbaines-2026-vendredi"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+              <a href="https://www.leromandie.ch/event/les-urbaines-2026-vendredi"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+          <div class="flex items-center justify-center gap-x-2">          
+            <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+            </svg>
+          <span class="flex-[1_0_auto]">GRATUIT</span>
+          </div>
+        </a>
+                      </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">03 déc. 2026</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/theo-juice-and-the-sexy-music-live-band-fr-support"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3884/conversions/event_J7Krxzsq8g-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">THÉO JUICE AND THE SEXY MUSIC LIVE BAND (FR) + 7ÈME CIEL (CH)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/theo-juice-and-the-sexy-music-live-band-fr-support"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                      </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">28 nov. 2026</span>
+      <span class="leading-none">23H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/le-grand-remplacement"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4010/conversions/event_sQOfO4M5xn-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">LE GRAND REMPLACEMENT</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/le-grand-remplacement"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+              <a href="https://www.leromandie.ch/event/le-grand-remplacement"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+          <div class="flex items-center justify-center gap-x-2">          
+            <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+            </svg>
+          <span class="flex-[1_0_auto]">CAISSE DU SOIR</span>
+          </div>
+        </a>
+                      </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">27 nov. 2026</span>
+      <span class="leading-none">20H00</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/ashen-fr-alchemists-vernissage-ch-fallen-skies-ch"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3872/conversions/event_lc5QM6P34a-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">ASHEN (FR) + ALCHEMISTS (VERNISSAGE, CH) + FALLEN SKIES (CH)</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/ashen-fr-alchemists-vernissage-ch-fallen-skies-ch"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+                      </div>
+  </article>
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none">26 nov. 2026</span>
+      <span class="leading-none">20H30</span>
+    </time>
+
+    <a href="https://www.leromandie.ch/event/on-stage-namir-faustine"  class="mb-2">
+              <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3979/conversions/event_TixkyhSLa3-thumb.jpg" class="w-full h-72 object-cover" alt="" loading="lazy">
+      
+      
+          </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+              <h3 class="flex-1 text-center leading-none pb-3">On Stage : Namir + Faustine</h3>
+            <div class="text-center leading-none">
+        
+      </div>
+    </div>
+
+    <div class="grid gap-y-2 px-2.5">
+      <a href="https://www.leromandie.ch/event/on-stage-namir-faustine"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+        <div class="flex items-center justify-center gap-x-2">
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>         
+          <span class="flex-[1_0_auto]">+ d'infos</span>             
+        </div>
+      </a>
+              <a href="https://www.leromandie.ch/event/on-stage-namir-faustine"  class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1">
+          <div class="flex items-center justify-center gap-x-2">          
+            <svg class="h-6"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+            </svg>
+          <span class="flex-[1_0_auto]">GRATUIT</span>
+          </div>
+        </a>
+                      </div>
+  </article>
+      </div>
+      <template x-if="events.length">
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2 mb-2">
+          <template x-for="event in events">
+  <article class="flex flex-col bg-primary text-white font-bold text-xl uppercase py-3">
+    <time datetime="" class="flex justify-between px-2.5 pb-3">
+      <span class="leading-none" x-text="event.when"></span>
+      <span class="leading-none" x-text="event.doors_open_formatted"></span>
+    </time>
+
+    <a x-bind:href="event.slug ? 'event/' + event.slug : ''" class="mb-2">
+      <template x-if="event.availability <= 2">
+        <img :src="event.first_image" class="w-full h-72 object-cover" alt="" loading="lazy">
+      </template>
+
+      <template x-if="event.availability === 3">
+        <div class="h-full h-72 grid place-items-center bg-red-500 text-white text-2xl lg:text-3-5xl font-bold">Annulé</div>
+      </template>
+
+      <template x-if="event.availability === 4">
+        <div class="h-full h-72 grid place-items-center bg-gray-500 text-white text-2xl lg:text-3-5xl font-bold">Reporté</div>
+      </template>
+    </a>
+
+    <div class="flex-1 flex flex-col items-center px-2.5 mb-2">
+      <template x-if="event.title">
+        <h3 class="flex-1 text-center leading-none pb-3" x-text="event.title"></h3>
+      </template>
+      <div class="text-center leading-none" x-text="event.subtitle"></div>
+    </div>
+    <div class="grid gap-y-2 px-2.5">
+      <a x-bind:href="event.slug ? 'event/' + event.slug : ''" class="flex items-center justify-center text-button-text bg-secondary-light hover:bg-secondary hover:text-white px-4 py-1" target="blank">
+        <div class="flex items-center justify-center gap-x-2">        
+          <i class="text-2xl leading-none fa-solid fa-square-info"></i>
+          <span class="flex-[1_0_auto]">+ d'infos</span>
+        </div>
+      </a>
+    </div>
+  </article>
+</template>
+        </div>
+      </template>
+      <a href="https://www.leromandie.ch/programmation" class="block w-full bg-primary text-xl text-white font-bold uppercase hover:bg-primary-dark py-2 mb-2 text-center">
+        <span>Voir plus de dates</span>
+        <i class="fa-sharp fa-solid fa-arrow-right text-xl"></i>
+      </a>
+    </section>
+    <!-- Modal buy ticket -->
+<div x-cloak x-show="modalOpen" class="relative z-10" aria-labelledby="modal-ticket-title" role="dialog" aria-modal="true">
+  <div
+    x-show="modalOpen"
+    x-transition:enter="ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="ease-in duration-200"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="fixed inset-0 bg-primary bg-opacity-75 transition-opacity">
+  </div>
+
+  <div class="fixed inset-0 z-10 overflow-y-auto">
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+      <div
+        x-show="modalOpen"
+        @click.outside="modalOpen = false"
+        x-transition:enter="ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave="ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        class="relative transform overflow-hidden transition-all bg-secondary-light text-white font-bold uppercase sm:w-full sm:max-w-sm sm:my-8 p-8 pt-12  lg:py-12 lg:pt-16">
+        <div class="text-center">
+          <button @click="modalOpen = false" class="absolute top-0 right-0 w-12 h-12 hover:text-primary" type="button">
+            <span class="sr-only">Close modal</span>
+            <i class="text-2xl fa-sharp fa-solid fa-xmark"></i>
+          </button>
+          <h3 class="text-lg mb-8" id="modal-ticket-title">choisissez votre billeterie en ligne favorite</h3>
+          <div class="grid gap-y-4">
+            <template x-for="ticket in tickets">
+              <a :href="ticket.url" class="flex items-center justify-center text-lg text-gray-600 bg-white hover:text-primary px-4 py-1" target="blank">
+                <svg  class="h-6 mr-2"  viewBox="0 0 33 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M29.15 5.26h-2.84l.79 1.36c1.39 2.41.57 5.47-1.84 6.86l-9.37 5.42h13.26c2.01 0 3.66-1.65 3.66-3.66V8.91c0-2.03-1.65-3.66-3.66-3.66m-7.07 3.18c-.48.29-.88.38-1.36.24l.17-.6c.31.07.6 0 .88-.17.36-.22.45-.45.33-.69a.485.485 0 00-.26-.22c-.07 0-.17 0-.31.07l-.41.14c-.29.12-.53.14-.74.09-.24-.05-.43-.21-.57-.48-.31-.55-.12-1.17.52-1.55.43-.24.79-.31 1.2-.21l-.14.6c-.31-.07-.55.02-.76.17-.31.17-.36.43-.24.65.05.07.1.14.22.17.07.02.22 0 .36-.05l.38-.14c.29-.12.52-.14.72-.12.26.07.45.26.62.52.33.6.02 1.22-.6 1.58m-2.75 1.55l-1.46-2.53-.81.48-.29-.55 2.17-1.27.34.53-.81.48 1.46 2.51-.6.36v-.01zm-3.18 1.84l-1.77-3.06 2.03-1.17.29.52-1.41.81.43.74 1.19-.72.31.55-1.22.69.43.74 1.43-.81.29.52-2.01 1.17.01.02zm-1.07.62l-1.6-.93-.12.69.55.93-.62.33-1.77-3.06.6-.36.79 1.34.29-1.96.74-.41-.31 1.79 2.15 1.22-.69.41-.01.01zm-3.39 1.98c-.36.22-.69.24-1.03.17-.5-.14-.69-.53-1.03-1.05-.29-.55-.52-.91-.41-1.39.1-.36.31-.65.65-.84.57-.31 1.19-.26 1.67.31l-.6.36c-.19-.19-.45-.31-.76-.12-.17.1-.26.22-.29.38-.05.19 0 .36.36.93.33.6.45.72.64.79.14.05.31.02.45-.07.31-.17.36-.45.29-.74l.6-.33c.26.69 0 1.29-.55 1.6m-2.36 1.34L7.56 12.7l.6-.34 1.77 3.06-.6.33v.01zm-1.89 1.1l-1.46-2.53-.79.45-.31-.55 2.2-1.27.31.55-.81.45 1.46 2.53-.6.36v.01zm18.48-9.55l-1.2-2.05-1.96-3.44A3.66 3.66 0 0019.59 0c-.65 0-1.27.17-1.84.48L2.84 9.1a3.627 3.627 0 00-1.34 5l3.13 5.5a3.685 3.685 0 003.2 1.82c.62 0 1.24-.17 1.82-.48l14.93-8.62c1.74-1 2.34-3.25 1.34-4.99" />
+                </svg>
+                <span x-text="ticket.shop_name"></span>
+              </a>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </main>
+      <footer class="md:grid grid-cols-2 gap-x-2.5 space-y-2.5 px-2.5 mb-2.5">
+  <section class="col-span-2 bg-secondary-light text-white uppercase space-y-8 py-8 px-4 lg:px-8 lg:py-8 xl:py-12">
+          <div>
+                <ul class="flex flex-wrap items-end justify-center gap-x-16 gap-y-8">
+                      <li>
+              <a href="-" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3040/event_hiX335jl2a.svg" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="Heineken">
+              </a>
+            </li>
+                      <li>
+              <a href="https://www.leromandie.ch/" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3041/event_H6QJpj1oYk.svg" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="Lausanne">
+              </a>
+            </li>
+                      <li>
+              <a href="https://www.leromandie.ch/" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3045/event_flxU9vAm6K.svg" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="Loterie Romande">
+              </a>
+            </li>
+                      <li>
+              <a href="https://www.leromandie.ch/" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/4015/event_s7gfz5fjsS.svg" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="TL CLUB 26">
+              </a>
+            </li>
+                      <li>
+              <a href="https://www.leromandie.ch/" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3043/event_EhB6SYcZxy.svg" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="Canton de Vaud">
+              </a>
+            </li>
+                  </ul>
+      </div>
+          <div>
+                <ul class="flex flex-wrap items-end justify-center gap-x-16 gap-y-8">
+                      <li>
+              <a href="https://www.leromandie.ch/" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3299/event_agD9gbRTVL.svg" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="La Nébuleuse">
+              </a>
+            </li>
+                      <li>
+              <a href="https://www.leromandie.ch/" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3423/event_8VHX8QyQU2.svg" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="IBIS HOTEL">
+              </a>
+            </li>
+                      <li>
+              <a href="https://www.mensis.ch/fr/" target="blank">
+                <img src="https://le-romandie-prod.sos-ch-gva-2.exo.io/3354/event_LzWdjfPxR6.png" class="w-[100px] sm:w-[120px] lg:w-[140px] max-h-[50px] lg:max-h-[60px] h-auto" alt="MENSIS">
+              </a>
+            </li>
+                  </ul>
+      </div>
+      </section>
+  <div class="flex flex-wrap justify-between items-end bg-primary text-white gap-3 p-4">
+    <address class="w-full sm:w-auto text-2xl uppercase not-italic">
+      <span class="font-bold">Le Romandie Music Club</span><br>
+      Place de l’Europe 1A<br>
+      1003 Lausanne
+    </address>
+    <div class="flex gap-x-3">
+      <a href="mailto:info@leromandie.ch" class="hover:scale-110">
+        <span class="sr-only">nous écrire un e-mail</span>
+        <i class="fa-solid fa-envelope text-3xl"></i>
+      </a>
+      <a href="https://www.facebook.com/LeRomandie" target="blank" class="hover:scale-110">
+        <span class="sr-only">notre page facebook</span>
+        <i class="fa-brands fa-square-facebook text-3xl"></i>
+      </a>
+      <a href="https://www.instagram.com/leromandie/" target="blank" class="hover:scale-110">
+        <span class="sr-only">notre page instagram</span>
+        <i class="fa-brands fa-instagram text-3xl"></i>
+      </a>
+    </div>
+  </div>
+  <div class="bg-secondary text-white uppercase text-xl sm:text-2xl p-4">
+    <form method="post" action="https://www.leromandie.ch/newsletter">
+      <input type="hidden" name="_token" value="T8AcoWwRSn1Zqqmz2b6LvCvVLB008Pd9xwbmYAh1" autocomplete="off">      <label for="email" class="block font-bold mb-2">Newsletter</label>
+      <div class="flex mb-4">
+        <input type="email" id="email" name="email" class="w-full text-secondary rounded-0 focus:outline-none focus:ring-4 focus:ring-secondary-light placeholder:uppercase placeholder:text-secondary px-2 py-1" placeholder="ton adresse email">
+        <input type="submit" value="OK" class="bg-secondary text-white font-bold border-4 border-white rounded-0 hover:scale-110 hover:cursor-pointer focus:outline-none focus:ring-4 focus:ring-secondary-light px-2">
+      </div>
+      <p>Inscris-toi à notre newsletter pour ne rien rater de l’actualité du Romandie!</p>
+    </form>
+  </div>
+  <div class="col-span-2 bg-secondary text-white text-xs font-bold text-center p-4">
+    <p>© 2026 – Le Romandie | Graphisme – David Prego | Développement Web – <a href="https://www.devfactory.ch?utm_medium=referral&utm_source=romandie" target="_blank" class="hover:underline">DevFactory</a> | <a href="https://www.leromandie.ch/legal" class="hover:underline">Politique de confidentialité</a></p>
+  </div>
+</footer>    </div>
+  </body>
+</html>

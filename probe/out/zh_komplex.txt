@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <script>
+   (function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();
+  </script>
+  <meta charset="utf-8"/>
+  <link href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68d4063c05f4a36a19b01270/0127a3259_Unknown.png" rel="icon" type="image/svg+xml"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <title>
+   Komplex 457
+  </title>
+  <meta content="Dein Zugang zum Komplex 457. Entdecke kommende Events, sichere dir Tickets, shoppe exklusives Merchandise und verwalte dein Konto." name="description"/>
+  <meta content="Komplex 457" property="og:title"/>
+  <meta content="Dein Zugang zum Komplex 457. Entdecke kommende Events, sichere dir Tickets, shoppe exklusives Merchandise und verwalte dein Konto." property="og:description"/>
+  <meta content="https://komplex-457.ch" property="og:url"/>
+  <!-- TWINT/Stripe: Structured Data mit Rechts-Informationen für Crawler -->
+  <script type="application/ld+json">
+   {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Komplex AG",
+      "legalName": "Komplex AG",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hohlstrasse 457",
+        "postalCode": "8048",
+        "addressLocality": "Zürich",
+        "addressCountry": "CH"
+      },
+      "email": "mail@komplex457.ch",
+      "vatID": "CHE-114.678.752 MWST",
+      "url": "https://komplex457.ch"
+    }
+  </script>
+  <script crossorigin="" src="/assets/index-BIbmzM0P.js" type="module">
+  </script>
+  <link crossorigin="" href="/assets/index-CBRWebRT.css" rel="stylesheet"/>
+  <meta content="on" name="base44-analytics"/>
+  <script id="b44-consent-listener">
+   (function () {
+  if (window.__b44Consent) return;
+  var state = {};
+  var listeners = [];
+  function notify(listener) {
+    try {
+      (state[listener.category] === "granted" ? listener.grant : listener.revoke)();
+    } catch (e) {}
+  }
+  function read(entry) {
+    if (!entry || entry[0] !== "consent" || entry[1] !== "update" || !entry[2]) return;
+    for (var category in entry[2]) {
+      state[category] = entry[2][category];
+      for (var i = 0; i < listeners.length; i++) {
+        if (listeners[i].category === category) notify(listeners[i]);
+      }
+    }
+  }
+  var dataLayer = (window.dataLayer = window.dataLayer || []);
+  // The banner may have restored the visitor's saved choice before this script ran.
+  for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);
+  var push = dataLayer.push;
+  dataLayer.push = function () {
+    var result = push.apply(dataLayer, arguments);
+    for (var j = 0; j < arguments.length; j++) read(arguments[j]);
+    return result;
+  };
+  window.__b44Consent = {
+    on: function (category, grant, revoke) {
+      var listener = { category: category, grant: grant, revoke: revoke };
+      listeners.push(listener);
+      if (category in state) notify(listener);
+    },
+  };
+})();
+  </script>
+  <meta content="on" data-source="default" name="base44-visitor-tracking"/>
+  <script id="b44-visitor-tracking">
+   (function () {
+  try {
+    if (window.top !== window) return;
+    var CONSENT_CATEGORY = "analytics_storage";
+    var attributes = "; Path=/; Secure; SameSite=Lax";
+    var keep = "; Max-Age=2592000" + attributes;
+    // Read now: the app's router may drop ?ref= before the visitor consents.
+    var referrerId = new URLSearchParams(window.location.search).get("ref");
+    var referrerOrigin = document.referrer && new URL(document.referrer).origin;
+    function write() {
+      if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {
+        document.cookie = "base44_referrer_id=" + referrerId + keep;
+      }
+      // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.
+      var hasOrigin = /(?:^|;\s*)base44_referrer_origin=/.test(document.cookie);
+      if (!hasOrigin && /^https?:\/\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {
+        document.cookie = "base44_referrer_origin=" + referrerOrigin + keep;
+      }
+    }
+    function clear() {
+      document.cookie = "base44_referrer_id=; Max-Age=0" + attributes;
+      document.cookie = "base44_referrer_origin=; Max-Age=0" + attributes;
+    }
+    var meta = document.querySelector('meta[name="base44-visitor-tracking"]');
+    var signal = navigator.globalPrivacyControl;
+    // Global Privacy Control opts the visitor out of tracking Base44 turned on by default.
+    var optOut = meta && meta.getAttribute("data-source") === "default" && signal;
+    if (meta && meta.getAttribute("data-privacy-signals") === "honor") {
+      optOut = signal || navigator.doNotTrack === "1";
+    }
+    if (optOut) {
+      clear();
+    } else if (meta && meta.content === "consent") {
+      window.__b44Consent.on(CONSENT_CATEGORY, write, clear);
+    } else {
+      write();
+    }
+  } catch (e) {}
+})();
+  </script>
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/68d4063c05f4a36a19b01270/0127a3259_Unknown.png?width=1200&amp;height=630&amp;resize=contain" property="og:image"/>
+  <meta content="website" property="og:type"/>
+  <meta content="Komplex 457" property="og:site_name"/>
+  <meta content="Komplex 457" name="twitter:title"/>
+  <meta content="Dein Zugang zum Komplex 457. Entdecke kommende Events, sichere dir Tickets, shoppe exklusives Merchandise und verwalte dein Konto." name="twitter:description"/>
+  <meta content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/68d4063c05f4a36a19b01270/0127a3259_Unknown.png?width=1200&amp;height=630&amp;resize=contain" name="twitter:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="https://komplex-457.ch" name="twitter:url"/>
+  <script>
+   (function () {
+  var titles = {"/": "Komplex 457", "/agb": "AGB | Komplex 457", "/accessibility-statement": "Accessibility Statement | Komplex 457", "/accessibilitystatement": "Accessibility Statement | Komplex 457", "/admindashboard": "Admin Dashboard | Komplex 457", "/admin-dashboard": "Admin Dashboard | Komplex 457", "/app": "App | Komplex 457", "/auth": "Auth | Komplex 457", "/bestellbestaetigung": "Bestellbestaetigung | Komplex 457", "/checkout": "Checkout | Komplex 457", "/cookierichtlinie": "Cookie Richtlinie | Komplex 457", "/cookie-richtlinie": "Cookie Richtlinie | Komplex 457", "/datenschutz": "Datenschutz | Komplex 457", "/event-detail": "Event Detail | Komplex 457", "/eventdetail": "Event Detail | Komplex 457", "/faq": "FAQ | Komplex 457", "/impressum": "Impressum | Komplex 457", "/jobs": "Jobs | Komplex 457", "/kontakt": "Kontakt | Komplex 457", "/location": "Location | Komplex 457", "/location-booking": "Location Booking | Komplex 457", "/locationbooking": "Location Booking | Komplex 457", "/lostfound": "Lost Found | Komplex 457", "/lost-found": "Lost Found | Komplex 457", "/mein-konto": "Mein Konto | Komplex 457", "/meinkonto": "Mein Konto | Komplex 457", "/nachhaltigkeitscharta": "Nachhaltigkeitscharta | Komplex 457", "/newsletter": "Newsletter | Komplex 457", "/newslettersubscribers": "Newsletter Subscribers | Komplex 457", "/newsletter-subscribers": "Newsletter Subscribers | Komplex 457", "/newsletter-unsubscribe": "Newsletter Unsubscribe | Komplex 457", "/newsletterunsubscribe": "Newsletter Unsubscribe | Komplex 457", "/nutzungsbedingungen": "Nutzungsbedingungen | Komplex 457", "/profile-complete": "Profile Complete | Komplex 457", "/profilecomplete": "Profile Complete | Komplex 457", "/programm": "Programm | Komplex 457", "/roomdetail": "Room Detail | Komplex 457", "/room-detail": "Room Detail | Komplex 457", "/shop": "Shop | Komplex 457", "/ticket-view": "Ticket View | Komplex 457", "/ticketview": "Ticket View | Komplex 457", "/ueber-uns": "Ueber Uns | Komplex 457", "/ueberuns": "Ueber Uns | Komplex 457", "/warenkorb": "Warenkorb | Komplex 457", "/confirm-newsletter": "Confirm Newsletter | Komplex 457", "/confirmnewsletter": "Confirm Newsletter | Komplex 457", "/e": "E | Komplex 457", "/komplexscanner": "Komplexscanner | Komplex 457", "/wmterrasse": "WM Terrasse | Komplex 457", "/wm-terrasse": "WM Terrasse | Komplex 457", "/home": "Komplex 457"};
+  // PascalCase boundaries -> "-", mirroring _PASCAL_BOUNDARY_RE without lookbehind
+  // (old Safari fails to PARSE a lookbehind, taking the whole script down).
+  var dashed = function (s) {
+    return s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([A-Z])([A-Z][a-z])/g, "$1-$2");
+  };
+  var decode = function (s) {
+    // A %2F inside ONE segment must not become a structural separator: /blog/foo%2Fbar is a
+    // dynamic slug, and letting it split would match a static /blog/foo/bar and write ITS title.
+    try { var d = decodeURIComponent(s); return d.indexOf("/") < 0 ? d : s; } catch (e) { return s; }
+  };
+  var segments = function (path) { return path.split("/").filter(Boolean).map(decode); };
+  var norm = function (path) {
+    var parts = segments(path).map(function (s) { return dashed(s).toLowerCase(); });
+    return parts.length ? "/" + parts.join("/") : "/";
+  };
+  var lastPath = location.pathname, written = document.title, on = true;
+  var sync = function () {
+    // Path only: a hash/query change is the same page, and the SDK strips its own auth
+    // params with replaceState -- neither must clobber a server-rendered title in place.
+    if (!on || location.pathname === lastPath) return;
+    lastPath = location.pathname;
+    if (document.title !== written) { on = false; return; }
+    // Write ONLY a title the map proves. An unmapped path is a dynamic route (/blog/:slug) the
+    // map cannot carry, and writing a placeholder there is destructive, not merely vague: the
+    // prerender worker runs no setUserAgent, so its capture browser reads as human and executes
+    // this script, and coordinator.js's settle wait explicitly tolerates a full navigation --
+    // a redirect landing on an unmapped path would bake the placeholder into the stored
+    // snapshot. Leaving the title alone degrades to today's behavior instead.
+    // Exact lookup only. A dash-stripped retry here would let a genuinely different /set-up
+    // claim /setup: the map carries a dash-free key only where a PascalCase boundary put the
+    // dashes there, and the client cannot tell the two apart. The map emits every reachable
+    // shape per segment instead (_client_url_variants).
+    var title = titles[norm(location.pathname)];
+    if (title === undefined) return;
+    document.title = title;
+    // Re-read: the setter stores verbatim but the getter strips and collapses whitespace, so
+    // keeping the assigned string would make the next sync() read our own write as the app's.
+    written = document.title;
+  };
+  var wrap = function (fn) {
+    // The history entry is already pushed by the time sync() runs, so a throw here would
+    // surface inside the host app's router and break navigation. This is injected into apps
+    // we cannot test, so it swallows rather than trusting the trace.
+    return function () {
+      var r = fn.apply(this, arguments);
+      try { sync(); } catch (e) {}
+      return r;
+    };
+  };
+  history.pushState = wrap(history.pushState);
+  history.replaceState = wrap(history.replaceState);
+  window.addEventListener("popstate", sync);
+})();
+  </script>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="Komplex 457" name="apple-mobile-web-app-title"/>
+  <link href="https://komplex-457.ch" rel="canonical"/>
+  <script data-seo-source="builder" type="application/ld+json">
+   {"name": "Komplex 457", "@context": "https://schema.org", "@type": "WebSite", "url": "https://komplex-457.ch"}
+  </script>
+  <script data-seo-source="builder" type="application/ld+json">
+   {"name": "Komplex 457", "logo": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68d4063c05f4a36a19b01270/0127a3259_Unknown.png", "@context": "https://schema.org", "@type": "Organization", "url": "https://komplex-457.ch"}
+  </script>
+ </head>
+ <body>
+  <div id="root">
+   <div data-seo-source="builder" id="seo-snapshot" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+    <main>
+     <header>
+      <h1>
+       Komplex 457
+      </h1>
+      <p>
+       Dein Zugang zum Komplex 457. Entdecke kommende Events, sichere dir Tickets, shoppe exklusives Merchandise und verwalte dein Konto.
+      </p>
+     </header>
+     <nav aria-label="Pages">
+      <h2>
+       Pages
+      </h2>
+      <ul>
+       <li>
+        <a href="/AGB">
+         AGB
+        </a>
+        — AGB on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/AccessibilityStatement">
+         Accessibility Statement
+        </a>
+        — Accessibility Statement on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/AdminDashboard">
+         Admin Dashboard
+        </a>
+        — Admin Dashboard on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/App">
+         App
+        </a>
+        — App on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Auth">
+         Auth
+        </a>
+        — Auth on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Bestellbestaetigung">
+         Bestellbestaetigung
+        </a>
+        — Bestellbestaetigung on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Checkout">
+         Checkout
+        </a>
+        — Checkout on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/CookieRichtlinie">
+         Cookie Richtlinie
+        </a>
+        — Cookie Richtlinie on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Datenschutz">
+         Datenschutz
+        </a>
+        — Datenschutz on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/EventDetail">
+         Event Detail
+        </a>
+        — Event Detail on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/FAQ">
+         FAQ
+        </a>
+        — FAQ on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Impressum">
+         Impressum
+        </a>
+        — Impressum on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Jobs">
+         Jobs
+        </a>
+        — Jobs on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Kontakt">
+         Kontakt
+        </a>
+        — Kontakt on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Location">
+         Location
+        </a>
+        — Location on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/LocationBooking">
+         Location Booking
+        </a>
+        — Location Booking on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/LostFound">
+         Lost Found
+        </a>
+        — Lost Found on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/MeinKonto">
+         Mein Konto
+        </a>
+        — Mein Konto on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Nachhaltigkeitscharta">
+         Nachhaltigkeitscharta
+        </a>
+        — Nachhaltigkeitscharta on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Newsletter">
+         Newsletter
+        </a>
+        — Newsletter on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/NewsletterSubscribers">
+         Newsletter Subscribers
+        </a>
+        — Newsletter Subscribers on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/NewsletterUnsubscribe">
+         Newsletter Unsubscribe
+        </a>
+        — Newsletter Unsubscribe on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Nutzungsbedingungen">
+         Nutzungsbedingungen
+        </a>
+        — Nutzungsbedingungen on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/ProfileComplete">
+         Profile Complete
+        </a>
+        — Profile Complete on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Programm">
+         Programm
+        </a>
+        — Programm on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/RoomDetail">
+         Room Detail
+        </a>
+        — Room Detail on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Shop">
+         Shop
+        </a>
+        — Shop on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/TicketView">
+         Ticket View
+        </a>
+        — Ticket View on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/UeberUns">
+         Ueber Uns
+        </a>
+        — Ueber Uns on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/Warenkorb">
+         Warenkorb
+        </a>
+        — Warenkorb on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/confirmNewsletter">
+         Confirm Newsletter
+        </a>
+        — Confirm Newsletter on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/e">
+         E
+        </a>
+        — E on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/komplexscanner">
+         Komplexscanner
+        </a>
+        — Komplexscanner on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/programm">
+         Programm
+        </a>
+        — Programm on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+       <li>
+        <a href="/WMTerrasse">
+         WM Terrasse
+        </a>
+        — WM Terrasse on Komplex 457. Dein Zugang zum Komplex 457.
+       </li>
+      </ul>
+     </nav>
+    </main>
+   </div>
+  </div>
+  <!-- Statisches Impressum für Crawler ohne JavaScript-Ausführung (TWINT/Stripe-Anforderung) -->
+  <noscript>
+   <main style="max-width:800px;margin:0 auto;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#111;line-height:1.6;">
+    <h1>
+     Impressum
+    </h1>
+    <h2>
+     Rechtliche Angaben — Website-Betreiber
+    </h2>
+    <p>
+     <strong>
+      Komplex AG
+     </strong>
+     <br/>
+     Hohlstrasse 457
+     <br/>
+     8048 Zürich
+     <br/>
+     Schweiz
+    </p>
+    <p>
+     E-Mail:
+     <a href="mailto:mail@komplex457.ch">
+      mail@komplex457.ch
+     </a>
+    </p>
+    <p>
+     Vertretungsberechtigte Personen: D. Macchia, Geschäftsführer
+     <br/>
+     Handelsregister: CHE-114.678.752, Handelsregisteramt Zürich
+     <br/>
+     MWST-Nummer: CHE-114.678.752 MWST
+    </p>
+    <h2>
+     Zahlungsabwicklung (Stripe / TWINT)
+    </h2>
+    <p>
+     Die Zahlungsabwicklung über Stripe (inkl. TWINT und Kreditkarte) erfolgt über unseren Zahlungsdienstleister:
+    </p>
+    <p>
+     <strong>
+      InMedia Haus GmbH
+     </strong>
+     <br/>
+     Stockistrasse 31
+     <br/>
+     8192 Glattfelden
+     <br/>
+     Schweiz
+    </p>
+    <p>
+     E-Mail:
+     <a href="mailto:info@inmediahaus.ch">
+      info@inmediahaus.ch
+     </a>
+    </p>
+    <h2>
+     Preise und Versand
+    </h2>
+    <p>
+     Alle Preise werden in Schweizer Franken (CHF) ausgewiesen. Als Versanddestination ist die Schweiz verfügbar.
+    </p>
+   </main>
+  </noscript>
+ </body>
+</html>

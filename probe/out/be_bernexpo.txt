@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <title>Seite nicht gefunden</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="/error-pages.css">
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 93 96" fill="none">
+        <path d="M92.7727 47.9996C92.7727 47.9996 93.0345 9.68679 80.2097 9.1356C69.9455 8.69431 71.6095 31.0273 61.8485 31.2068C51.3885 31.3991 54.5797 8.09162 43.9706 8.17598C31.6591 8.2739 35.7796 44.0186 27.0589 45.1212C18.3381 46.224 22.3993 -1.08323 11.1136 0.0189686C-0.17215 1.12151 0.000159702 48 0.000159702 48C0.000159702 48 -0.172166 94.8785 11.1135 95.981C22.3992 97.0832 18.3381 49.776 27.0589 50.8788C35.7796 51.9814 31.6591 87.7261 43.9705 87.824C54.5797 87.9084 51.3885 64.6009 61.8485 64.7933C71.6095 64.9728 69.9455 87.3057 80.2097 86.8644C93.0344 86.3132 92.7727 48.0005 92.7727 48.0005" fill="#D6C179"/>
+      </svg>
+
+      <h1 class="title">
+        404
+      </h1>
+    </div>
+
+    <span class="description">Ups... Seite nicht gefunden</span>
+
+    <a href="/" class="link">Zur Startseite</a>
+  </body>
+</html>

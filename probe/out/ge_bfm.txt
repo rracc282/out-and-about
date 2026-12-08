@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- INFO -->
+    
+    <title>Page introuvable - BFM Genève</title>
+
+    <meta name="description" content="La page que vous recherchez n&#039;existe pas ou n&#039;est plus disponible.">
+    <meta name="title" content="BFM Genève - Page introuvable - BFM Genève">
+    <meta name="author" content="BFM">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="google" content="notranslate">
+
+    <meta name="image" content="https://www.bfm.ch/themes/BFM/assets/images/theme/preview.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Page introuvable - BFM Genève">
+    <meta name="twitter:description" content="La page que vous recherchez n&#039;existe pas ou n&#039;est plus disponible.">
+    <meta name="twitter:site" content="@BFM_Geneve">
+    <meta name="twitter:creator" content="@BFM_Geneve">
+    <meta name="twitter:image:src" content="https://www.bfm.ch/themes/BFM/assets/images/theme/preview.png">
+
+    <meta name="og:title" content="Page introuvable - BFM Genève">
+    <meta name="og:description" content="La page que vous recherchez n&#039;existe pas ou n&#039;est plus disponible.">
+    <meta name="og:image" content="https://www.bfm.ch/themes/BFM/assets/images/theme/preview.png">
+    <meta name="og:url" content="https://bfm.ch">
+    <meta name="og:site_name" content="BFM">
+    <meta name="og:locale" content="fr_FR">
+    <meta name="og:type" content="website">
+    
+
+
+    <!-- STYLES -->
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">        <!-- Font Awesome -->
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.min.css" integrity="sha256-BtbhCIbtfeVWGsqxk1vOHEYXS6qcvQvLMZqjtpWUEx8=" crossorigin="anonymous" />
+            
+        <!-- slick Carousel -->
+            <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+                <!-- Theme SASS -->
+    <link href="https://www.bfm.ch/combine/b873c02cd9b6014b41e2d0859a9cae52-1788355020" rel="stylesheet" />
+    <!-- Your styles -->
+    <link href="https://www.bfm.ch/combine/ce08b6e50047b5bb56e8c33b3a311f43-1788355018" rel="stylesheet" />
+<!--     <link href="https://www.bfm.ch/combine/5f96cc02e87e2c44e75021799a84fb85-1788355020" rel="stylesheet" /> -->
+
+        <link rel="stylesheet" href="https://use.typekit.net/uql5jwz.css">
+
+
+
+
+</head>
+
+<body class="bodyBgImg">
+
+
+    <!-- PAGE CONTENT -->
+<div>
+	<div class="halfHeight">
+		<section id="header"  class="parallax-bg header "  >
+			<header class="header">
+<div class="container relative">
+
+                                                            
+<nav class="main-menu " id="navbarSupportedContent">
+    <ul class="">
+           
+            <li><a href="https://www.bfm.ch/fr/bfm" title="Le BFM">Le BFM</a></li>
+
+                    
+            
+            <li><a href="https://www.bfm.ch/fr/programme" title="Programme">Programme</a></li>
+
+                            <li class="logo">
+                    <a href="https://www.bfm.ch/fr" title="BFM" class="logoBFM">
+                        <img src="https://www.bfm.ch/themes/BFM/assets/img/base/logo.svg"  width="140" height="140"  alt="BFM">
+                    </a>
+                </li>
+                    
+            
+            <li><a href="https://www.bfm.ch/fr/location"" title="Location">Location</a></li>
+
+                    
+            
+            <li><a href="https://www.bfm.ch/fr/contactez-nous" title="Contact">Contact</a></li>
+
+                        </ul>
+                        <div class="clear"></div>
+                        </nav>
+
+<nav class="logo sm-hide md-hide lg-hide">
+    <a href="https://www.bfm.ch/fr" title="BFM">
+        <img src="https://www.bfm.ch/themes/BFM/assets/img/base/logo.svg" width="80" height="80" alt="BFM">
+    </a>
+</nav>
+<form>
+<p class="text-uppercase">
+    <a href="https://www.bfm.ch/fr/404">fr</a> | 
+    <a href="https://www.bfm.ch/en/404">en</a>
+</p>
+
+</form>
+
+
+            <button type="button" name="open-menu" class="menu-open-close" title="Open Menu" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="line1"></span>
+                <span class="line2"></span>
+                <span class="line3"></span>
+            </button>
+            
+  
+
+        </div>
+	</header>			<div class="welcome">
+		<article class="container">
+        <h1></h1>
+		<h2></h2>            </article>
+
+			</div>
+		</section>
+	</div>
+<div class="pageContent container mb-5 pb-5">
+    <div class="bg-color-white padding-v80 padding-h80">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center py-5">
+
+                    <h1 class="bold mb-3">404</h1>
+                    <h3 class="mb-4">Cette page n'existe pas</h3>
+
+                    <p class="mb-5">
+                        La page que vous recherchez a peut-être été déplacée, ou son adresse est incorrecte.
+                    </p>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="https://www.bfm.ch/fr/programme" class="btn btn-dark px-4 py-2">
+                            Voir le programme
+                        </a>
+                        <a href="https://www.bfm.ch/fr" class="btn btn-outline-dark px-4 py-2">
+                            Retour à l'accueil
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- SUB  -->
+	
+</div>
+
+
+
+    <footer id="main-footer">
+        <footer class="footer col-xs-12 bg-color-black">
+    <div class="container">
+
+        <div class="footer-menu clearfix">
+
+            <div class="col-sm-6 col-md-3 xs-text-center sm-text-center">
+                <h4>le bfm</h4>
+                <ul>
+                    <li><a title="Historique" href="">Historique</a></li>
+                    <li><a title="Arfluvial" href="">Arfluvial</a></li>
+                </ul>
+            </div>
+
+            <div class="col-sm-6 col-md-3 xs-text-center sm-text-center">
+                <h4>programme</h4>
+
+            </div>
+
+            <div class="col-sm-6 col-md-3 xs-text-center sm-text-center">
+                <h4>location</h4>
+                <ul>
+                    <li><a title="Foyer" href="">Foyer</a></li>
+                    <li><a href="">Salle de spectacle</a></li>
+                </ul>
+            </div>
+
+            <div class="col-sm-6 col-md-3 xs-text-center sm-text-center">
+                <h4>contactez-nous</h4>
+                <ul>
+                    <li><a title="Contact" href="https://www.bfm.ch/fr/contactez-nous">Contact</a></li>
+                    <li>
+                        <ul>
+                            <li><a class="facebook" title="Facebook" href="https://www.facebook.com/B%C3%A2timent-Des-Forces-Motrices-156810607683445/?fref=nf&amp;pnref=story" target="_blank"><span class="fab fa-facebook-f">&nbsp;</span></a></li>
+                            <!-- <li><a class="googleplus" title="Google+" href="https://plus.google.com/103224802315548705399/posts?hl=fr" target="_blank"><span class="fa fa-google-plus">&nbsp;</span></a></li> -->
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="col-sm-6 text-left xs-text-center">
+                <p class="rights">
+                    BFM ©2026 all rights reserved
+                </p>
+            </div>
+            <div class="col-sm-6 text-right xs-text-center">
+                <p class="created">
+                </p>
+            </div>
+        </div>
+
+    </div>
+</footer>    </footer>
+
+        <!-- BODY SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>        <!-- slick Carousel -->
+            <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+                <!-- Your scripts -->
+    <script src="https://www.bfm.ch/combine/957876d87dd784aa9f9f5425c2f0b094-1788355019"></script>
+    <script src="/modules/system/assets/js/framework-extras.js"></script>
+<link rel="stylesheet" property="stylesheet" href="/modules/system/assets/css/framework-extras.css">
+       
+</body>
+</html>
