@@ -3053,6 +3053,7 @@ function GLs(){return [
  [/dating|date my friend|singles? (night|mixer|party)|speed[- ]?dating|speed[- ]?friending/i,"Singles mixer"],
  /* step 4: the source data's own words misled these (the "ball" in pickleball read as a dance night, a flat
     clear-out as wellbeing, a karaoke night at the Kulturmarkt as a market, a circus as a concert) */
+ [/networking|net-?work(ing)? (event|evening|drinks)|afterwork|after-work|business (mixer|drinks|breakfast)|entrepreneurs?\b|startup|pitch (night|meetup)|marketers|professionals? (meetup|drinks)/i,"Networking"],
  [/pickleball|padel|badminton|volleyball|basketball|futsal|squash|frisbee|table tennis|ping[- ]?pong|bouldering|climbing gym|kletterhalle/i,"Sport"],
  [/vide[- ]?(appartement|grenier|dressing|maison)|garage sale|yard sale|wohnungsr[äa]umung|haushaltsaufl[öo]sung/i,"Second-hand market"],
  [/\bcircus\b|\bcirque\b|zirkus/i,"Circus"],
@@ -3382,7 +3383,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   const MGROUPS=[["Culture",[["concerts","Concerts & live music"],["classical","Classical, ballet & opera"],["theatre","Theatre"],["comedy","Stand-up & comedy"],["film","Cinema"],["exhibitions","Exhibitions & museums"],["talks","Talks & lectures"]]],["People",[["meet","Meeting people"],["networking","Networking"],["language","Language exchanges"],["games","Board games & quizzes"]]],["Going out",[["party","Nightclubs & parties"],["food","Food & drink"],["festivals","Festivals"],["markets","Markets"]]],["Active & creative",[["sportsplay","Playing sports"],["sportswatch","Watching sports"],["outdoors","Outdoors & hikes"],["yoga","Yoga, dance classes & wellbeing"],["creative","Arts & crafts"]]]];
   const MOODS=[].concat(...MGROUPS.map(g=>g[1]));
   /* interests that have few listings for now (sources still to add), flagged in setup */
-  const THIN={sportswatch:1,networking:1};
+  const THIN={networking:1};
   const MLBL=Object.fromEntries(MOODS);
   const NEVER=[["meetups","Meetups, mixers & language exchanges"],["clubs","Nightclubs & late parties"],["talks","Talks & lectures"],["sports","Watching sports"],["running","Running clubs & group runs"],["classical","Classical music"],["kids","Kids & family"],
     ["late","Late nights (after 23:00)"],["far","Far away (45+ min)"],["religious","Religious & spiritual"],["politics","Politics & activism"]];
@@ -4384,7 +4385,7 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
   /* the most specific interest wins, so a jazz night reads as a concert, not as "meet people" */
   /* the event's own kind label wins; tags are only the fallback (the review found tags alone gave
      a photography course the stand-up mic and a play the film icon) */
-  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk|circus)/,"theatre"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
+  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk|circus)/,"theatre"],[/^(ice hockey|football) match/,"sportswatch"],[/^networking/,"networking"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
     [/^film/,"film"],[/^(exhibition|guided tour)/,"exhibitions"],[/^(talk|reading|discussion)/,"talks"],[/^language exchange/,"language"],[/^(singles)/,"dating"],[/^(social meetup|meeting people|pub crawl)/,"meet"],
     [/^board games/,"games"],[/^(christmas market|market|craft market|flea market|farmers)/,"markets"],[/^festival/,"festivals"],[/^(party|dance night)/,"party"],[/^food/,"food"],
     [/^(walk|hike)/,"outdoors"],[/^(wellbeing|dance class)/,"yoga"],[/^sport/,"sportsplay"],[/^(workshop|painting|drawing|craft|ceramics|photography|writing|arts)/,"creative"]];

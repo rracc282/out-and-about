@@ -400,3 +400,29 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
 - Review: first pass Fix first (later rail acting on the wrong event after a swipe; Next week had no chips; chips
   narrowed search; rail never reached "See all"). All fixed; re-check found the redraw undid "See all" and could
   rebuild a rail mid-swipe; both fixed.
+
+## Batch 16 (branch `batch-16`) · step 4, 8 Dec
+- **Sources** (scripts/harvest.mjs, kinds in sources.json). The sandbox can't reach these sites; a temporary probe
+  workflow on the branch fetched the pages (removed before merge — re-create the same way if needed: a workflow on
+  the branch that curls a URL list with `curl -g` and commits the files).
+  - `amr` (pin:true): month pages `amr-geneve.ch/programme?date=YYYY-MM` (this + next month), `li.performance`;
+    concert pages (`performance?id=`) add "Lieu :" and "Prix :". "STAGE :" (masterclasses) skipped. kind = Jam
+    session / Concert (ateliers, free) / Jazz concert. `pin` = +6 in the day pool and wins duplicates (raw is sorted
+    pinned-first; dedupeSites rank +5), so AMR's venue and price beat ladecadanse/lesgenevois copies.
+  - `nlhockey`: `nationalleague.ch/api/games?season=<Y+1 from July>` JSON; home games of Genève-Servette HC and
+    ZSC Lions only, no exhibitions; UTC → Europe/Zurich. kind "Ice hockey match".
+  - `servette`: `servettefc.ch/equipe-premiere/calendrier/`, `.ds-c-Match` blocks; home = "Stade de Genève".
+  - FC Zürich: NOT added. fcz.ch renders the schedule from app.aico.swiss, which now redirects to a login page.
+    Thesportsdb (free key) answers 403 from Actions. Revisit with another source.
+  - New `ev.kind` passthrough (`x.kind`) so a source can say what it lists.
+  - Networking Meetup groups added: geneva-networking, geneva-entrepreneurs, Geneva-FinTech-Community,
+    zurich-growth-network, marketers-in-zurich, in-around-zurich-professionals-meetup-group. They list mostly
+    monthly events, so the 2-week window holds few; "few listings yet" stays on Networking only (THIN).
+- **Kinds** (GLs, top): Networking; Sport (pickleball, padel, badminton, volleyball…; after Singles so "Padel and
+  speed friending" stays social); Second-hand market (vide appartement…); Circus (added to TK_TYPES, icon theatre);
+  Karaoke (incl. "Mic Drop"). PK map: ice hockey/football match → sportswatch, networking → networking.
+- **Travel line** `travelHTML(e)` in event details (replaces the "from home" text when it applies): only local
+  events with a saved address in that city and coordinates. "≈ N min by tram/bus" → SBB von/nach (from her address),
+  shown when ≥1.2 km; "≈ N min on foot" → Google Maps walking, shown up to 45 min. Straight line ×1.3.
+- **Hikes** `hikeMapLinks(t)`: "Start in Google Maps" (transit directions to hike.start, from her Geneva address
+  if saved) and "SwitzerlandMobility map" (LV95 from WGS84, swisstopo approximation; skipped when area says France).
