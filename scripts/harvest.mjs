@@ -360,12 +360,14 @@ async function harvest(src) {
      clean start, so read the listing for links and the dates off the pages themselves. */
   if (src.kind === "hallenstadion") {
     const seen = new Map(); let st = 0, bytes = 0, followed = 0; const links = new Set();
-    /* every listing page, a year ahead: stop at the first page that adds no new link */
-    for (let n = 1; n <= 12; n++) {
-      const r0 = await get("https://hallenstadion.ch/events/" + (n > 1 ? `page/${n}/` : "")); if (n === 1) st = r0.status; bytes += r0.body.length;
-      const before = links.size;
-      for (const m of r0.body.matchAll(/href="(https:\/\/hallenstadion\.ch\/events\/[a-z0-9-]+\?availability_id=\d+)"/g)) links.add(m[1]);
-      if (links.size === before) break;
+    /* page 1, then the "load more" pages the site fetches from admin-ajax (data-max_pages says how many) */
+    const LINK = /href="(https:\/\/hallenstadion\.ch\/events\/[a-z0-9-]+\?availability_id=\d+)"/g;
+    const r1 = await get("https://hallenstadion.ch/events/"); st = r1.status; bytes += r1.body.length;
+    for (const m of r1.body.matchAll(LINK)) links.add(m[1]);
+    const maxP = Math.min(12, +((r1.body.match(/data-max_pages="(\d+)"/) || [])[1] || 1));
+    for (let n = 2; n <= maxP; n++) {
+      const r = await get("https://hallenstadion.ch/wp-admin/admin-ajax.php?action=events_filter&paged=" + n + "&is_account=false"); bytes += r.body.length;
+      const before = links.size; for (const m of r.body.matchAll(LINK)) links.add(m[1]); if (links.size === before) break;
     }
     for (const u of [...links].slice(0, 120)) {
       const d = await get(u); bytes += d.body.length; followed++;

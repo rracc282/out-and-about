@@ -1,3 +1,0 @@
-hs_js 200 https://hallenstadion.ch/wp-content/themes/hallenstadion/script.js?id=71ab1e56172b880de83b22 1056670
-hs_ev 404 https://hallenstadion.ch/wp-json/wp/v2/event?per_page=100 148
-hs_types 200 https://hallenstadion.ch/wp-json/wp/v2/types 9597
