@@ -1,0 +1,3 @@
+hs1 200 https://hallenstadion.ch/events/ 201740
+hs2 200 https://hallenstadion.ch/events/page/2/ 201795
+hs_api 200 https://hallenstadion.ch/wp-json/wp/v2/ 249222
