@@ -1,0 +1,3 @@
+hs1 https://hallenstadion.ch/events/
+hs2 https://hallenstadion.ch/events/page/2/
+hs_api https://hallenstadion.ch/wp-json/wp/v2/

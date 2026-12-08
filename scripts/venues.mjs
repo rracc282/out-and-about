@@ -11,8 +11,10 @@ const ent = s => String(s || "").replace(/&#(\d+);/g, (_, n) => cp(+n)).replace(
   .replace(/&nbsp;|&shy;/g, " ").replace(/&uuml;/g, "ü").replace(/&ouml;/g, "ö").replace(/&auml;/g, "ä").replace(/&eacute;/g, "é").replace(/&egrave;/g, "è");
 const txt = s => ent(String(s || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 /* SHOUTED TITLES → Title Case, but short ones (MIKA, AC/DC, PLK) stay as the band writes them */
+/* little words that are never band initials, so "THE BEST OF" becomes "The Best Of" */
+const COMMON = new Set("the of and a an to in on up at by les la le de du des et un une au aux die der das und im am mit von vor zum for with ein".split(" "));
 const tidy = t => { t = txt(t); if (t.length > 6 && t === t.toUpperCase() && /[A-Z]{3}/.test(t) && t.split(" ").length > 1)
-  t = t.split(" ").map(w => /^[\p{Lu}\d&.!-]{1,3}$|^\p{Lu}+\/\p{Lu}+$/u.test(w.replace(/[()\[\],:]/g, "")) ? w : w.toLowerCase().replace(/(^|[(\-–+&])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())).join(" ").replace(/\((\p{L}{2})([,)])/gu, (m, c, e) => "(" + c.toUpperCase() + e).replace(/, (\p{L}{2})\)/gu, (m, c) => ", " + c.toUpperCase() + ")"); return t; };
+  t = t.split(" ").map(w => (x => /^[\p{Lu}&.!-]{2,3}$|^\p{Lu}+\/\p{Lu}+$|\d/u.test(x) && !COMMON.has(x.toLowerCase()))(w.replace(/[()\[\],:]/g, "")) ? w : w.toLowerCase().replace(/(^|[(\-–+&])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())).join(" ").replace(/\((\p{L}{2})([,)])/gu, (m, c, e) => "(" + c.toUpperCase() + e).replace(/, (\p{L}{2})\)/gu, (m, c) => ", " + c.toUpperCase() + ")"); return t; };
 const MON = { jan: 1, janv: 1, janvier: 1, january: 1, januar: 1, "jän": 1, feb: 2, "fév": 2, "févr": 2, fevr: 2, "février": 2, fevrier: 2, february: 2, februar: 2,
   mar: 3, mars: 3, march: 3, "märz": 3, maerz: 3, "mär": 3, mrz: 3, apr: 4, avr: 4, avril: 4, april: 4, mai: 5, may: 5, jun: 6, juin: 6, june: 6, juni: 6,
   jul: 7, juil: 7, juillet: 7, july: 7, juli: 7, aug: 8, "août": 8, aout: 8, august: 8, sep: 9, sept: 9, septembre: 9, september: 9,
@@ -85,9 +87,9 @@ const READ = {
       const ti = (m[2].match(/<h4>([\s\S]*?)<\/h4>/) || [])[1], dt = txt((m[2].match(/<h4 class="lead">([\s\S]*?)<\/h4>/) || [])[1]);
       if (!ti || /championnat|patinage|hockey|\blhc\b|tennis|escrime|natation/i.test(ti)) continue;
       /* "12 juin 2027", "6 et 7 novembre 2027", "10, 11 et 12 juin 2027", "Du 30 avril au 2 mai 2027" */
-      const L = dt.toLowerCase(), last = L.match(/(\d{1,2})\s+([a-zéû]+)\s+(\d{4})\s*$/); if (!last || !MON[last[2]]) continue;
+      const L = dt.toLowerCase(), last = [...L.matchAll(/(\d{1,2})\s+([a-zéû]+)\s+(\d{4})/g)].pop(); if (!last || !MON[last[2]]) continue;
       const y = last[3], mo = MON[last[2]], end = `${y}-${p2(mo)}-${p2(last[1])}`;
-      const fm = L.match(/(\d{1,2})\s+([a-zéû]+)\s+au\s+\d/), first = L.match(/^\D*(\d{1,2})/);
+      const fm = L.match(/(\d{1,2})\s+([a-zéû]+)\s+au\s+\d/), first = L.slice(0, last.index).match(/^\D*(\d{1,2})\D/) || L.match(/^\D*(\d{1,2})/);
       let day = end;
       if (fm && MON[fm[2]]) day = `${MON[fm[2]] > mo ? +y - 1 : y}-${p2(MON[fm[2]])}-${p2(fm[1])}`;
       else if (first) day = `${y}-${p2(mo)}-${p2(first[1])}`;

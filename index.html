@@ -4676,7 +4676,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
      map position, then the address's last part. */
   const CEN={ge:[46.20,6.14],vd:[46.52,6.63],zh:[47.38,8.54],bb:[47.25,7.52]};
   const regOf=e=>{const pl=String(e.place||"");const pc=+((pl.match(/(?:^|,)\s*(\d{4})\s+\D/)||[])[1]||0);
-    if(pc){if(pc>=1000&&pc<1200||pc>=1800&&pc<1900)return"vd";if(pc>=1200&&pc<1300)return"ge";if(pc>=3000&&pc<3200||pc>=4000&&pc<5000)return"bb";if(pc>=8000&&pc<9000)return"zh"}
+    if(pc){if(pc>=1200&&pc<=1252)return"ge";if(pc>=1000&&pc<1900)return"vd";if(pc>=3000&&pc<3200||pc>=4000&&pc<5000)return"bb";if(pc>=8000&&pc<9000)return"zh"}
     if(Array.isArray(e.geo)&&e.geo.length===2){let best="",bd=1e9;for(const k in CEN){const d=(CEN[k][0]-e.geo[0])**2+(CEN[k][1]-e.geo[1])**2;if(d<bd){bd=d;best=k}}if(bd<0.25)return best}
     const last=pl.split(",").pop();
     if(/lausanne|montreux|vevey|prilly|malley/i.test(last))return"vd";
@@ -4700,7 +4700,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     rows.forEach(({a,e})=>{
       const t=town(e),sub=a.querySelector(".ev-s.ev-en");
       if(t&&sub&&!sub.dataset.town){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
-      if(e.so&&sub&&!a.querySelector(".bk-so"))sub.insertAdjacentHTML("afterbegin",'<span class="bk-so">Sold out</span> ');
+      const sub2=a.querySelector(".ev-s");if(e.so&&sub2&&!a.querySelector(".bk-so"))sub2.insertAdjacentHTML("afterbegin",'<span class="bk-so">Sold out</span> ');
       /* an open row (jumped to from My plans or a link) always stays, whatever the chip or month limit */
       const keep=ui.open.has(e.id);
       if(!keep&&ui2.reg!=="all"&&regOf(e)!==ui2.reg){a.remove();return}

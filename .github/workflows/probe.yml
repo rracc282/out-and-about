@@ -1,0 +1,25 @@
+name: Probe (temporary, batch-16 only)
+on:
+  push:
+    branches: [batch-16]
+    paths: ["probe/urls.txt"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe/out
+          : > probe/out/_index.txt
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            code=$(curl -gsL -m 30 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36" -H "Accept-Language: fr,en;q=0.8" -o "probe/out/$name.txt" -w "%{http_code} %{url_effective} %{size_download}" "$url" || echo "ERR")
+            echo "$name $code" >> probe/out/_index.txt
+          done < probe/urls.txt
+      - run: |
+          git config user.name "out-and-about-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add probe/out
+          git commit -m "Probe results" && git push
