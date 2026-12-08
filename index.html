@@ -1197,7 +1197,7 @@ const PERIODS = [
  {"id":"we1","kind":"weekend","title":"This weekend","range":"Sat 10 – Sun 11 Oct","from":"2026-10-10","to":"2026-10-11","note":"Carouge's Braderie weekend, Annecy's Retour des Alpages and an artists' book fair just over the border."},
  {"id":"wd2","kind":"weekday","title":"Next week","range":"Mon 12 – Fri 16 Oct","from":"2026-10-12","to":"2026-10-16","note":"Monday has a beginner bachata/salsa trial, Tuesday F*ck the Small Talk, Thursday the free choir and free salsa at BDG."},
  {"id":"we2","kind":"weekend","title":"Next weekend","range":"Sat 17 – Sun 18 Oct","from":"2026-10-17","to":"2026-10-18","note":""},
- {"id":"big","kind":"weekend","title":"Big concerts & shows","range":"next months","note":"Bigger nights out to book ahead: musicals, opera, arena concerts and stand-up in English."},
+ {"id":"big","kind":"weekend","title":"Book ahead","range":"next 12 months","note":"From the halls' own programmes. Big names sell out early."},
  {"id":"on","kind":"weekend","title":"Exhibitions","range":"open any day","note":"Good fallbacks for a rainy weekend afternoon."}
 ];
 
@@ -2048,7 +2048,7 @@ function evHTML(e,p){
   let det='';
   if(open){
     const away=awayH(e), been=beenCount(e);
-    const fh=fromHome(e);const meta=[fh?esc(fh):(e.trip?esc(e.trip):"")].filter(Boolean);
+    const tl=travelHTML(e);const fh=tl?"":fromHome(e);const meta=[tl||(fh?esc(fh):(e.trip?esc(e.trip):""))].filter(Boolean);
     if(e.src)meta.push(esc(e.src));
     if(been)meta.push('Been '+been+'× with this group');
     if(e.book&&BOOKNOTE[e.id])meta.push('Book ahead: '+esc(BOOKNOTE[e.id]));
@@ -2971,6 +2971,25 @@ function evLL(e){if(e.geo)return e.geo;const G=(window.AUTO&&AUTO.geo)||{};retur
 function fromHome(e){const c=cityOf(e),h=homeLL(c),ll=evLL(e);if(!h)return "";
   if(isLocal(e)){if(!ll)return "";const t=cityMin(kmBetween(h,ll));return t.i+" ≈ "+t.m+" min from home"}
   const acc=cityMin(kmBetween(h,STN[c])).m;const tm=(e.trip||"").match(/(\d+)\s*h\s*(\d+)?|(\d+)\s*min/);if(!tm)return "";const base=tm[3]?+tm[3]:(+tm[1])*60+(+(tm[2]||0));return "≈ "+hm(base+acc)+" from home"}
+/* step 4 (owner, 1 Dec): in an event's details, "≈ 12 min by tram/bus · ≈ 25 min on foot", only when she saved an
+   address in that city. Public transport opens the SBB route from her door, on foot opens Google Maps walking.
+   Estimates from straight-line distance (×1.3 for streets); the links give the real times. */
+function travelHTML(e){const c=cityOf(e),a=(S.addr||{})[c],h=homeLL(c),ll=evLL(e);if(!a||!h||!ll||!isLocal(e))return "";
+  const km=kmBetween(h,ll)*1.3;const walk=Math.max(2,Math.round(km*12.5)),tr=km<1.2?0:Math.round(7+km*3.2);
+  const from=(a.q||a.label||"")+", "+(c==="zh"?"Zürich":"Genève"),to=MAPQ[e.id]||e.place||"";
+  /* SBB reads addresses, not venue names: "AMR Sud des Alpes, Rue des Alpes 10, 1201 Genève" → "Rue des Alpes 10, 1201 Genève" */
+  const P0=String(to).split(/,\s*/),si=P0.findIndex(x=>/\d/.test(x)&&!/^\d{4}\b/.test(x)),toS=si>0?P0.slice(si).join(", "):to;if(!from.trim()||!to)return "";
+  const sv=k=>window.OA_ICON?'<span class="emi e-'+k+'" aria-hidden="true">'+OA_ICON.svg(k)+'</span>':"";const P=[];
+  if(tr)P.push('<a class="tlnk" href="https://www.sbb.ch/en?von='+encodeURIComponent(from)+'&nach='+encodeURIComponent(toS)+'" target="_blank" rel="noopener">'+sv("tram")+'≈ '+tr+' min by tram/bus</a>');
+  if(walk<=45||!tr)P.push('<a class="tlnk" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'" target="_blank" rel="noopener">'+sv("walk")+'≈ '+walk+' min on foot</a>');
+  return '<span class="tline">'+P.join(' · ')+'</span>'}
+/* item 72: hikes get the trailhead in Google Maps and, in Switzerland, the SwitzerlandMobility map */
+function lv95(lat,lon){const p=(lat*3600-169028.66)/1e4,l=(lon*3600-26782.5)/1e4;
+  return [Math.round(2600072.37+211455.93*l-10938.51*l*p-0.36*l*p*p-44.54*l*l*l),Math.round(1200147.07+308807.95*p+3745.25*l*l+76.63*p*p-194.56*l*l*p+119.79*p*p*p)]}
+function hikeMapLinks(t){const h=t.hike||{},st=h.start;if(!st)return "";const home=homeLL("ge"),a=(S.addr||{}).ge;
+  let o='<a href="https://www.google.com/maps/dir/?api=1&travelmode=transit'+(home&&a?'&origin='+encodeURIComponent((a.q||a.label)+", Genève"):'')+'&destination='+st[0]+','+st[1]+'" target="_blank" rel="noopener">Start in Google Maps</a>';
+  if(!/france/i.test(h.area||"")){const [E,N]=lv95(st[0],st[1]);o+='<a href="https://map.schweizmobil.ch/?lang=en&photos=yes&bgLayer=pk&season=summer&resolution=5&E='+E+'&N='+N+'" target="_blank" rel="noopener">SwitzerlandMobility map</a>'}
+  return o}
 function tripFromHome(t){const c=t.city||"ge",h=homeLL(c);return h?cityMin(kmBetween(h,STN[c])).m:0}
 async function geocode(q){try{const r=await fetch("https://photon.komoot.io/api/?limit=1&q="+encodeURIComponent(q));const j=await r.json();const f=j.features&&j.features[0];return f?f.geometry.coordinates.slice().reverse():null}catch(e){return null}}
 async function saveAddr(ge,zh){S.addr=S.addr||{};const pick={};["ge","zh"].forEach(c=>{const i=document.getElementById("addr-"+c);if(i&&i.dataset.ll)pick[c]={ll:i.dataset.ll.split(",").map(Number),label:i.dataset.lab}});for(const [c,q0,city] of [["ge",ge,"Genève"],["zh",zh,"Zürich"]]){const q=(q0||"").trim();if(!q){delete S.addr[c];continue}
@@ -3034,6 +3053,13 @@ if(window.AUTO&&AUTO.twx)Object.assign(TWX,AUTO.twx);try{renderTrips()}catch(e){
 function GLs(){return [
  [/medieval|mittelalter|médiéval/i,"Medieval fair"],
  [/dating|date my friend|singles? (night|mixer|party)|speed[- ]?dating|speed[- ]?friending/i,"Singles mixer"],
+ /* step 4: the source data's own words misled these (the "ball" in pickleball read as a dance night, a flat
+    clear-out as wellbeing, a karaoke night at the Kulturmarkt as a market, a circus as a concert) */
+ [/networking|net-?work(ing)? (event|evening|drinks)|business (mixer|drinks|breakfast)|entrepreneurs?\b|startup|pitch (night|meetup)|marketers|professionals? (meetup|drinks)/i,"Networking"],
+ [/pickleball|padel|badminton|volleyball|basketball|futsal|squash|frisbee|table tennis|ping[- ]?pong|bouldering|climbing gym|kletterhalle/i,"Sport"],
+ [/vide[- ]?(appartement|grenier|dressing|maison)|garage sale|yard sale|wohnungsr[äa]umung|haushaltsaufl[öo]sung/i,"Second-hand market"],
+ [/\bcircus\b|\bcirque\b|zirkus/i,"Circus"],
+ [/karaoke|mic drop/i,"Karaoke"],
  [/rally|escape game|escape room|treasure hunt|puzzle hunt|schnitzeljagd/i,"Puzzle game"],
  [/sondheim|songs by|comédie musicale/i,"Musical"],
  [/comedia|humor\b|humour/i,"Comedy show"],
@@ -3094,11 +3120,11 @@ function GLs(){return [
 /* big names: arena-size venues or headline prices get a highlight in the Concerts & theatre list */
 function isBigName(e){if(e.p!=="big")return false;const v=String(e.place||"");const pr=String(e.price||"");
   const k=String(gloss(e)).replace(/<[^>]+>/g,"");if(!/Concert|Comedy|Show|Musical|Festival/.test(k)||/Classical|Jazz/.test(k))return false;
-  return /\barena\b|hallenstadion|palexpo|stade\b|stadium|th[ée][aâ]tre du l[ée]man|samsung hall|halle 622|the hall\b|victoria hall|alhambra|volkshaus|x-?tra|komplex 457|forces motrices|\bbfm\b/i.test(v)}
+  return /\barena\b|hallenstadion|st\.? ?jakobshalle|vaudoise|palexpo|stade\b|stadium|th[ée][aâ]tre du l[ée]man|samsung hall|halle 622|the hall\b|victoria hall|alhambra|volkshaus|x-?tra|komplex 457|forces motrices|\bbfm\b/i.test(v)}
 /* does this event need a ticket or booking? (drives the 🎟 icon) */
-var TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/;
+var TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Circus|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/;
 var TK_NEVER=/^(Flea market|Second-hand market|Market \/ fair|Craft market|Farmers' market|Christmas market|Exhibition|Walk|Hike|Language exchange|Jam session|Music group|Board games|Social meetup|Wellbeing session|Dog-friendly outing|Nature outing|Country festival|Medieval fair|Dance night)$/;
-function needsTicket(e){if(e._tk!=null)return e._tk;let r=false;const TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/,TK_NEVER=/^(Flea market|Second-hand market|Market \/ fair|Craft market|Farmers' market|Christmas market|Exhibition|Walk|Hike|Language exchange|Jam session|Music group|Board games|Social meetup|Wellbeing session|Dog-friendly outing|Nature outing|Country festival|Medieval fair|Dance night)$/;
+function needsTicket(e){if(e._tk!=null)return e._tk;let r=false;const TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Circus|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/,TK_NEVER=/^(Flea market|Second-hand market|Market \/ fair|Craft market|Farmers' market|Christmas market|Exhibition|Walk|Hike|Language exchange|Jam session|Music group|Board games|Social meetup|Wellbeing session|Dog-friendly outing|Nature outing|Country festival|Medieval fair|Dance night)$/;
   const k=String(gloss(e)).replace(/<[^>]+>/g,"").split(" · ")[0].replace(/&amp;/g,"&");
   const pr=String(e.price||"");const free=e.free||/^(free|gratuit|gratis|kostenlos|entrée libre|eintritt frei|free entry)/i.test(pr);
   if(e.book)r=true;
@@ -3338,7 +3364,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(open){const dv=isoAdd(nextSat(),7*(ui.tripWe||0))<TODAY?TODAY:isoAdd(nextSat(),7*(ui.tripWe||0));
       b+='<div class="hk-body"><p>'+esc(t.hook)+'</p><p><b>Views:</b> '+esc(h.views)+'</p><p><b>Getting there:</b> '+esc(t.train.route)+'. '+esc(t.train.fare)+'.</p><p><b>When:</b> '+esc(t.season)+'</p><p><b>Route:</b> '+h.km+' km, ↑ '+h.up+' m ↓ '+h.down+' m, highest point '+h.top+' m. About '+hm(h.min)+' of walking without breaks.</p>'+
         '<ol class="hk-steps">'+t.day.map(x=>'<li><b>'+esc(x.t)+'</b> '+esc(x.do)+'</li>').join("")+'</ol>'+
-        '<div class="hk-acts"><a class="gpx" href="'+h.gpx+'" download="'+t.id.replace(/^hike-/,"")+'.gpx">⬇ GPX for Organic Maps</a><a href="'+esc(t.train.timetable)+'" target="_blank" rel="noopener">Train times</a></div>'+
+        '<div class="hk-acts"><a class="gpx" href="'+h.gpx+'" download="'+t.id.replace(/^hike-/,"")+'.gpx">⬇ GPX for Organic Maps</a><a href="'+esc(t.train.timetable)+'" target="_blank" rel="noopener">Train times</a>'+hikeMapLinks(t)+'</div>'+
         '<div class="hk-acts"><input type="date" id="td-'+t.id+'" min="'+TODAY+'" value="'+dv+'" aria-label="Date"><button class="plan" data-tripplan="'+t.id+'">Add to My plans</button>'+(ds.length?'<button data-openplans>See plan</button>':'')+'</div>'+
         '<p style="color:var(--muted);font-size:13px;margin-top:8px">GPX on iPhone: tap the button, then Share → Organic Maps (or open the file from Files).</p></div>';}
     return b+'</article>';}
@@ -3359,7 +3385,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   const MGROUPS=[["Culture",[["concerts","Concerts & live music"],["classical","Classical, ballet & opera"],["theatre","Theatre"],["comedy","Stand-up & comedy"],["film","Cinema"],["exhibitions","Exhibitions & museums"],["talks","Talks & lectures"]]],["People",[["meet","Meeting people"],["networking","Networking"],["language","Language exchanges"],["games","Board games & quizzes"]]],["Going out",[["party","Nightclubs & parties"],["food","Food & drink"],["festivals","Festivals"],["markets","Markets"]]],["Active & creative",[["sportsplay","Playing sports"],["sportswatch","Watching sports"],["outdoors","Outdoors & hikes"],["yoga","Yoga, dance classes & wellbeing"],["creative","Arts & crafts"]]]];
   const MOODS=[].concat(...MGROUPS.map(g=>g[1]));
   /* interests that have few listings for now (sources still to add), flagged in setup */
-  const THIN={sportswatch:1,networking:1};
+  const THIN={networking:1};
   const MLBL=Object.fromEntries(MOODS);
   const NEVER=[["meetups","Meetups, mixers & language exchanges"],["clubs","Nightclubs & late parties"],["talks","Talks & lectures"],["sports","Watching sports"],["running","Running clubs & group runs"],["classical","Classical music"],["kids","Kids & family"],
     ["late","Late nights (after 23:00)"],["far","Far away (45+ min)"],["religious","Religious & spiritual"],["politics","Politics & activism"]];
@@ -3943,7 +3969,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(!k&&CRAFTY.test(old)&&!/workshop|atelier|class|course|cours|kurs|session|paint|draw|ceramic|craft/i.test(t)){const v=String(e.place||"");const vk=(VEN.find(([re])=>re.test(v))||[])[1];return vk==="Exhibition"||vk==="Theatre play"?vk:null}
     if(!k&&/^(Show|Party|Social meetup|Event)$/.test(old)){const v=String(e.place||"");const vk=(VEN.find(([re])=>re.test(v))||[])[1];if(vk&&!(old==="Party"&&vk==="Concert"&&/\bdj\b|party/i.test(t)))return vk}
     return null}
-  const _gl=gloss;gloss=function(e){if(e&&!e._kc&&(!e.kind||WEAK.test(String(e.kind).split(" · ")[0]))){e._kc=1;const k0=e.kind;if(k0)e.kind=String(k0).split(" · ")[0];const k=classify(e,_gl);if(k){e.kind=k;e._kt=1}else if(k0)e.kind=k0}return _gl(e)};
+  const _gl=gloss;gloss=function(e){if(e&&!e._kc&&!e.ks&&(!e.kind||WEAK.test(String(e.kind).split(" · ")[0]))){e._kc=1;const k0=e.kind;if(k0)e.kind=String(k0).split(" · ")[0];const k=classify(e,_gl);if(k){e.kind=k;e._kt=1}else if(k0)e.kind=k0}return _gl(e)};
 })();
 
 /* Batch 3: events in France are flagged (and kept out of the Plan) */
@@ -4053,6 +4079,8 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   function moodsOf(){try{const p=OA.prof();return [...new Set([].concat(p.we.moods||[],p.wk.moods||[]))]}catch(x){return []}}
   function rank(e,M,L,P){
     if(P.has(e.id)||(e.rep&&P.has(e.rep)))return 1e6;
+    /* owner: AMR (next door) is never hidden behind "+ N more" */
+    if(/amr-geneve\.ch/.test(e.url||"")&&!hidden.has(e.id))return 1e6-1;
     if(hidden.has(e.id)||(!wantsDating()&&isDating(e)))return -1e6;
     try{if(S.prof&&OA.never(e))return -1e6}catch(x){}
     const t=tg(e);const m=M.filter(x=>t.has(x)).length;let v=m?6+2*(m-1):(M.length?-3:0);
@@ -4311,7 +4339,10 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     language:'<path d="M3.5 4.5h11v7.5h-6L5.5 14.5V12h-2z"/><path d="M14.5 8.5h6V16h-2v2.5L15.5 16h-5v-2"/>',
     games:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/>',
     dating:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    party:'<circle cx="12" cy="13" r="6.5"/><path d="M12 3v3.5M5.5 13h13M12 6.5c-2.2 2-2.2 11 0 13M12 6.5c2.2 2 2.2 11 0 13"/>',
+    /* owner, 8 Dec: the disco ball read as an odd globe: a glass with a music note for clubs and parties */
+    party:'<path d="M4 5h11l-5.5 6.5z"/><path d="M9.5 11.5V19M6.5 19.5h6"/><path d="M17.5 4v8"/><circle cx="16" cy="12.5" r="1.6"/><path d="M17.5 4l2.5 1"/>',
+    /* and a dancer for dance classes and dance nights (shown in the colour of the interest they belong to) */
+    dance:'<circle cx="14" cy="4.5" r="1.8"/><path d="M13 7.5l-2 6 3 3v4.5M11 13.5 7.5 20M12.5 9 8 7l-2.5 2M13 8.5l3.5 3L20 10"/>',
     food:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17.5 21V3c-2 1-3.5 4-3.5 8h3.5"/>',
     festivals:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
     markets:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
@@ -4357,11 +4388,13 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
     party:"out",food:"out",festivals:"out",markets:"out",
     sportsplay:"act",sportswatch:"act",outdoors:"act",yoga:"act",creative:"act",
     lake:"cul",mountain:"act",city:"ppl",village:"act",wine:"out"};
-  const tile=(k,cls)=>'<span class="oi'+(GRP[k]?' g-'+GRP[k]:'')+(cls?' '+cls:'')+'" aria-hidden="true" data-oi="'+k+'">'+svg(k)+'</span>';
+  const tile=(k,cls,v)=>'<span class="oi'+(GRP[k]?' g-'+GRP[k]:'')+(cls?' '+cls:'')+'" aria-hidden="true" data-oi="'+(v||k)+'">'+svg(v||k)+'</span>';
+  /* the picture can be more precise than the interest: a salsa night is "Nightclubs & parties" but shows a dancer */
+  const vis=e=>{const k=String((e&&e._pk)||"").toLowerCase();return /dance (night|class)|social danc|^bal\b|salsa|tango|swing|bachata|kizomba|ceilidh|folk danc/.test(k)?"dance":null};
   /* the most specific interest wins, so a jazz night reads as a concert, not as "meet people" */
   /* the event's own kind label wins; tags are only the fallback (the review found tags alone gave
      a photography course the stand-up mic and a play the film icon) */
-  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk)/,"theatre"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
+  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk|circus)/,"theatre"],[/^(ice hockey|football) match/,"sportswatch"],[/^networking/,"networking"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|student concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
     [/^film/,"film"],[/^(exhibition|guided tour)/,"exhibitions"],[/^(talk|reading|discussion)/,"talks"],[/^language exchange/,"language"],[/^(singles)/,"dating"],[/^(social meetup|meeting people|pub crawl)/,"meet"],
     [/^board games/,"games"],[/^(christmas market|market|craft market|flea market|farmers)/,"markets"],[/^festival/,"festivals"],[/^(party|dance night)/,"party"],[/^food/,"food"],
     [/^(walk|hike)/,"outdoors"],[/^(wellbeing|dance class)/,"yoga"],[/^sport/,"sportsplay"],[/^(workshop|painting|drawing|craft|ceramics|photography|writing|arts)/,"creative"]];
@@ -4403,14 +4436,14 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
   /* ---------- decorate ---------- */
   let busy=false;
   function decorate(){if(busy)return;busy=true;try{
-    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const k=b.dataset.film||b.closest(".cfilm")?"film":(iconFor(evById(id))||guessFromMeta((b.querySelector(".ev-s")||{}).textContent)||"ticket");const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k))});
-    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const k=iconFor(evById(s&&s.dataset.ev))||guessFromMeta((b.querySelector(".pl-m")||{}).textContent)||"ticket";b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k))});
+    document.querySelectorAll(".ev-sum:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const id=b.dataset.toggle;const ev0=evById(id);const k=b.dataset.film||b.closest(".cfilm")?"film":(iconFor(ev0)||guessFromMeta((b.querySelector(".ev-s")||{}).textContent)||"ticket");const m=b.querySelector(".ev-main");if(m)m.insertAdjacentHTML("beforebegin",tile(k,null,vis(ev0)))});
+    document.querySelectorAll(".pl-slot .pl-body:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const s=b.closest(".pl-slot");const ev0=evById(s&&s.dataset.ev);const k=iconFor(ev0)||guessFromMeta((b.querySelector(".pl-m")||{}).textContent)||"ticket";b.classList.add("has-oi");b.insertAdjacentHTML("afterbegin",tile(k,null,vis(ev0)))});
     document.querySelectorAll("#onb [data-mood]:not([data-oi-done]),#onb [data-dating]:not([data-oi-done])").forEach(b=>{b.dataset.oiDone="1";const l=document.createElement("span");l.className="oi-l";while(b.firstChild)l.appendChild(b.firstChild);b.appendChild(l);b.insertAdjacentHTML("afterbegin",tile(b.dataset.mood||"dating"))});
     document.querySelectorAll(".trip-ic:not([data-oi-done])").forEach(s=>{s.dataset.oiDone="1";const em=s.textContent.trim();const k={"⛵":"lake","⛰️":"mountain","⛰":"mountain","🏛️":"city","🏛":"city","🏡":"village","🍇":"wine"}[em];
       if(!k)return;s.className="trip-ic oi g-"+GRP[k];s.innerHTML=svg(k)});
     swapEmoji(document.body);
     /* short list: the same tiles, in white on the teal band */
-    document.querySelectorAll("#picks .pick:not([data-oi-done])").forEach(p=>{p.dataset.oiDone="1";const k=iconFor(evById(p.dataset.ev))||guessFromMeta((p.querySelector(".k")||{}).textContent)||"ticket";p.classList.add("has-oi");p.insertAdjacentHTML("afterbegin",tile(k,"on-band"))});
+    document.querySelectorAll("#picks .pick:not([data-oi-done])").forEach(p=>{p.dataset.oiDone="1";const k=iconFor(evById(p.dataset.ev))||guessFromMeta((p.querySelector(".k")||{}).textContent)||"ticket";p.classList.add("has-oi");p.insertAdjacentHTML("afterbegin",tile(k,"on-band",vis(evById(p.dataset.ev))))});
     document.querySelectorAll("#agenda p.empty,#trips p.empty,#myplans p.mp-empty,#cinebox p.empty,#agenda .citycol p.empty").forEach(p=>{const h=emptyFor(p);if(h)p.outerHTML=h});
     document.querySelectorAll("#agenda .citycol>.oe.row+.cutmore").forEach(c=>{c.previousElementSibling.querySelector("div").appendChild(c)});
     /* a day with nothing for you, only "+ N outside your interests" */
@@ -4610,6 +4643,97 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     if(!p||p.id!==id){let ok=false;for(let j=0;j<60;j++){sw[key]=j;p=P(key);if(p&&p.id===id){ok=true;break}}
       if(!ok){ev.preventDefault();ev.stopPropagation();sw[key]=0;render();try{toast("That option has moved; here are the updated choices")}catch(x){}}}},true);
   initRails();
+})();
+</script>
+<style>
+/* ===== Batch 16 · step 4: travel line in event details ===== */
+.tline{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.tline .tlnk{display:inline-flex;align-items:center;gap:4px;color:var(--lake);font-weight:600;text-decoration:none;white-space:nowrap}
+.tline .tlnk .emi{color:inherit}
+</style>
+<style>
+/* owner, 8 Dec: Plan is the fast, decided-for-you view; choosing types and browsing belong in Explore.
+   Who you go out with and your interests live in My preferences. */
+#planview>.pl-who,#planview>.pl-chips,#planview>.pl-usual,#planview>.pl-hint.first{display:none!important}
+#planview>.pl-sub{margin-bottom:24px!important}
+</style>
+<script>
+/* "Don't miss · on now" moves below the plan: the plan comes first */
+(function(){const mv=()=>{const v=document.getElementById("planview");if(!v)return;const d=v.querySelector(":scope>.pl-dm");if(!d||d.dataset.moved)return;
+  const last=[...v.querySelectorAll(":scope>.pl-rs,:scope>.pl-slot,:scope>.pl-day")].pop();if(last){d.dataset.moved="1";last.after(d)}};
+  new MutationObserver(mv).observe(document.body,{childList:true,subtree:true});mv()})();
+</script>
+
+<script>/* Batch 17 · Book ahead (owner, 8 Dec): the whole year of concerts, by month, with region chips.
+   The rows are the normal list rows; this only regroups them, so tapping, My plans and hiding work as before. */
+(function(){
+  const REG={ge:"Geneva",vd:"Lausanne & Montreux",zh:"Zurich",bb:"Basel & Bern"};
+  const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const PER=6;
+  const ui2={reg:"all",open:new Set()};
+  try{ui2.reg=localStorage.getItem("oa-bkreg")||"all"}catch(e){}
+  /* the town, not any word in the address: "Rue de Lausanne 80, 1202 Genève" is Geneva. Postcode first, then the
+     map position, then the address's last part. */
+  const CEN={ge:[46.20,6.14],vd:[46.52,6.63],zh:[47.38,8.54],bb:[47.25,7.52]};
+  const regOf=e=>{const pl=String(e.place||"");const pc=+((pl.match(/(?:^|,)\s*(\d{4})\s+\D/)||[])[1]||0);
+    if(pc){if(pc>=1200&&pc<=1252)return"ge";if(pc>=1000&&pc<1900)return"vd";if(pc>=3000&&pc<3200||pc>=4000&&pc<5000)return"bb";if(pc>=8000&&pc<9000)return"zh"}
+    if(Array.isArray(e.geo)&&e.geo.length===2){let best="",bd=1e9;for(const k in CEN){const d=(CEN[k][0]-e.geo[0])**2+(CEN[k][1]-e.geo[1])**2;if(d<bd){bd=d;best=k}}if(bd<0.25)return best}
+    const last=pl.split(",").pop();
+    if(/lausanne|montreux|vevey|prilly|malley/i.test(last))return"vd";
+    if(/basel|b[aâ]le|pratteln|\bbern\b|\bberne\b/i.test(last))return"bb";
+    return cityOf(e)==="zh"?"zh":"ge"};
+  const town=e=>{const t=String(e.place||"");const m=t.match(/\b(Lausanne|Montreux|Vevey|Prilly|Basel|Pratteln|Bern|Dübendorf)\b/);return m?(m[1]==="Prilly"?"Lausanne":m[1]==="Pratteln"?"Basel":m[1]):""};
+  const find=id=>{for(const L of [EVENTS,ALL_EVENTS||[]]){const e=L.find(x=>x&&x.id===id);if(e)return e}return null};
+  const regsHere=()=>ui.city==="ge"?["ge","vd"]:ui.city==="zh"?["zh","bb"]:["ge","vd","zh","bb"];
+  function book(){
+    const ag=document.getElementById("agenda");if(!ag||ui.plans||state.q||ui.tab!=="big"||ui.cult!=="live")return;
+    const sec=[...ag.querySelectorAll(":scope > section.period")].find(x=>/^Book ahead/.test((x.querySelector("h2")||{}).textContent||""));
+    if(!sec||sec.dataset.bk)return;sec.dataset.bk="1";sec.classList.add("bk");
+    let note=sec.querySelector(".period-note");if(!note){note=document.createElement("p");note.className="period-note";sec.querySelector(".period-head").after(note)}
+    note.textContent="From the halls' own programmes. Big names sell out early.";
+    const day=sec.querySelector(":scope > .day");if(!day)return;
+    const rows=[...day.querySelectorAll(":scope > article.ev")].map(a=>({a,e:find(a.id.slice(3))})).filter(r=>r.e);
+    const here=regsHere().filter(r=>rows.some(x=>regOf(x.e)===r));
+    if(ui2.reg!=="all"&&!here.includes(ui2.reg))ui2.reg="all";
+    const chips=here.length>1?'<div class="bk-chips" role="group" aria-label="Where"><button data-bkreg="all" aria-pressed="'+(ui2.reg==="all")+'">All</button>'+here.map(r=>'<button data-bkreg="'+r+'" aria-pressed="'+(ui2.reg===r)+'">'+REG[r]+'</button>').join("")+'</div>':'';
+    const by=new Map();
+    rows.forEach(({a,e})=>{
+      const t=town(e),sub=a.querySelector(".ev-s.ev-en");
+      if(t&&sub&&!sub.dataset.town){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
+      /* with both cities shown, the badge names the real town ("Lausanne", not "Geneva") */
+      const cb=a.querySelector(".cbadge");if(cb&&t)cb.textContent=t==="Dübendorf"?"Zurich":t;
+      const sub2=a.querySelector(".ev-s");if(e.so&&sub2&&!a.querySelector(".bk-so"))sub2.insertAdjacentHTML("afterbegin",'<span class="bk-so">Sold out</span> ');
+      /* an open row (jumped to from My plans or a link) always stays, whatever the chip or month limit */
+      const keep=ui.open.has(e.id);
+      if(!keep&&ui2.reg!=="all"&&regOf(e)!==ui2.reg){a.remove();return}
+      const k=(e.day<TODAY?TODAY:e.day).slice(0,7);if(!by.has(k))by.set(k,[]);by.get(k).push(a)});
+    const keys=[...by.keys()].sort();
+    const wrap=document.createElement("div");wrap.className="bk-list";
+    keys.forEach((k,i)=>{const L=by.get(k);const y=+k.slice(0,4),m=+k.slice(5,7)-1;
+      const h=document.createElement("h3");h.className="bk-month";h.textContent=MONTHS[m]+(y!==+TODAY.slice(0,4)?" "+y:"");
+      const n=document.createElement("span");n.className="bk-n";n.textContent=L.length+(L.length===1?" event":" events");h.appendChild(n);wrap.appendChild(h);
+      const open=ui2.open.has(k);let hid=0;L.forEach((a,j)=>{if(!open&&j>=PER&&!ui.open.has(a.id.slice(3))){a.hidden=true;hid++}wrap.appendChild(a)});
+      if(L.length>PER&&(open||hid))wrap.insertAdjacentHTML("beforeend",'<button class="bk-more" data-bkmonth="'+k+'" aria-expanded="'+open+'">'+(open?'Show fewer':'Show '+hid+' more in '+MONTHS[m])+'</button>')});
+    day.replaceWith(wrap);
+    if(chips)wrap.insertAdjacentHTML("beforebegin",chips);
+  }
+  const _r=render;render=function(){const r=_r.apply(this,arguments);try{book()}catch(e){console.error(e)}return r};
+  document.addEventListener("click",ev=>{
+    /* the page is rebuilt, so put keyboard focus back on the same control */
+    const back=sel=>{const b=document.querySelector(sel);if(b)try{b.focus({preventScroll:true})}catch(e){}};
+    const c=ev.target.closest("[data-bkreg]");if(c){ui2.reg=c.dataset.bkreg;try{localStorage.setItem("oa-bkreg",ui2.reg)}catch(e){}const y=scrollY;render();scrollTo(0,y);back('[data-bkreg="'+ui2.reg+'"]');return}
+    const m=ev.target.closest("[data-bkmonth]");if(m){const k=m.dataset.bkmonth;ui2.open.has(k)?ui2.open.delete(k):ui2.open.add(k);const y=scrollY;render();scrollTo(0,y);back('[data-bkmonth="'+k+'"]')}
+  });
+  const st=document.createElement("style");st.textContent=
+   ".bk-chips{display:flex;gap:8px;overflow-x:auto;margin:16px 0 8px;padding:0 0 4px;scrollbar-width:none}.bk-chips::-webkit-scrollbar{display:none}"+
+   ".bk-chips button{flex:0 0 auto;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}"+
+   ".bk-chips button[aria-pressed=\"true\"]{background:var(--lake);border-color:var(--lake);color:var(--on-lake,#fff)}"+
+   ".bk-month{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 8px;font-size:18px}.bk-list>.bk-month:first-child{margin-top:8px}"+
+   ".bk-n{font-size:13px;font-weight:500;color:var(--muted)}"+
+   ".bk-more{display:block;width:100%;min-height:44px;margin:8px 0 0;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--lake);font:inherit;font-size:14px;font-weight:600;cursor:pointer}"+
+   ".bk-so{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--muted);font-size:12px;font-weight:600;vertical-align:2px}";
+  document.head.appendChild(st);
+  if(document.getElementById("agenda"))try{render()}catch(e){}
 })();
 </script>
 

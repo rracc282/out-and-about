@@ -400,3 +400,61 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
 - Review: first pass Fix first (later rail acting on the wrong event after a swipe; Next week had no chips; chips
   narrowed search; rail never reached "See all"). All fixed; re-check found the redraw undid "See all" and could
   rebuild a rail mid-swipe; both fixed.
+
+## Batch 16 (branch `batch-16`) · step 4, 8 Dec
+- **Sources** (scripts/harvest.mjs, kinds in sources.json). The sandbox can't reach these sites; a temporary probe
+  workflow on the branch fetched the pages (removed before merge — re-create the same way if needed: a workflow on
+  the branch that curls a URL list with `curl -g` and commits the files).
+  - `amr` (pin:true): month pages `amr-geneve.ch/programme?date=YYYY-MM` (this + next month), `li.performance`;
+    concert pages (`performance?id=`) add "Lieu :" and "Prix :". "STAGE :" (masterclasses) skipped. kind = Jam
+    session / Concert (ateliers, free) / Jazz concert. `pin` = +6 in the day pool and wins duplicates (raw is sorted
+    pinned-first; dedupeSites rank +5), so AMR's venue and price beat ladecadanse/lesgenevois copies.
+  - `nlhockey`: `nationalleague.ch/api/games?season=<Y+1 from July>` JSON; home games of Genève-Servette HC and
+    ZSC Lions only, no exhibitions; UTC → Europe/Zurich. kind "Ice hockey match".
+  - `servette`: `servettefc.ch/equipe-premiere/calendrier/`, `.ds-c-Match` blocks; home = "Stade de Genève".
+  - FC Zürich: NOT added. fcz.ch renders the schedule from app.aico.swiss, which now redirects to a login page.
+    Thesportsdb (free key) answers 403 from Actions. Revisit with another source.
+  - New `ev.kind` passthrough (`x.kind`) so a source can say what it lists.
+  - Networking Meetup groups added: geneva-networking, geneva-entrepreneurs, Geneva-FinTech-Community,
+    zurich-growth-network, marketers-in-zurich, in-around-zurich-professionals-meetup-group. They list mostly
+    monthly events, so the 2-week window holds few; "few listings yet" stays on Networking only (THIN).
+- **Kinds** (GLs, top): Networking; Sport (pickleball, padel, badminton, volleyball…; after Singles so "Padel and
+  speed friending" stays social); Second-hand market (vide appartement…); Circus (added to TK_TYPES, icon theatre);
+  Karaoke (incl. "Mic Drop"). PK map: ice hockey/football match → sportswatch, networking → networking.
+- **Travel line** `travelHTML(e)` in event details (replaces the "from home" text when it applies): only local
+  events with a saved address in that city and coordinates. "≈ N min by tram/bus" → SBB von/nach (from her address),
+  shown when ≥1.2 km; "≈ N min on foot" → Google Maps walking, shown up to 45 min. Straight line ×1.3.
+- **Hikes** `hikeMapLinks(t)`: "Start in Google Maps" (transit directions to hike.start, from her Geneva address
+  if saved) and "SwitzerlandMobility map" (LV95 from WGS84, swisstopo approximation; skipped when area says France).
+- Known, not new: an older rule reads "escalade" as climbing, so Escalade chocolate workshops / escape game show as Sport.
+- **Owner, 8 Dec — Plan lighter, new icons.** Plan hides its top clutter (`.pl-who`, `.pl-chips`, `.pl-usual`, first
+  `.pl-hint`): choosing types belongs to Explore; Plan is the fast, catered swipe. "Don't miss · on now" moves under
+  the plan. Party icon = cocktail glass with a note; new `dance` icon (dancer) via `vis(e)` for dance nights/classes,
+  salsa, tango, swing, bachata, kizomba, ceilidh, folk dance.
+
+## Book ahead (branch `batch-16`, owner 8 Dec) · every relevant concert, a year out
+- Owner: "include absolutely every concert that is relevant, famous ones sell out in advance". Regions she chose:
+  Geneva, Zurich, Lausanne/Montreux, Basel/Bern. Favourite-artist following: "not now".
+- **Collector.** `sources.json` entries with `far:true` are concert halls read up to 366 days ahead (`FAR_UNTIL`);
+  their events always go to `p:"big"`, tonight included. `kind:"venue"` + `venue:<reader>` uses a reader in
+  `scripts/venues.mjs` (one per hall: docks, romandie, metropole, vaudoise, usine, thehall, sjh, z7, bierhuebeli,
+  kursaal); each returns `{title,start,url,kind?,soldOut?}` and never throws. `place`/`geo` in sources.json are the
+  hall's address, used for all its events (also for the Geneva Arena ICS feed). `curl:true` = fetch with curl
+  (Z7, St. Jakobshalle, Kursaal answer Node's fetch with 403 / a stub page). One retry per hall page.
+  Raw items sort pin > far > rest, so the hall's copy wins duplicates every night. Far events in the next two weeks
+  go to their week period like everything else; later ones to "big" (`exhibit` never applies to far sources).
+  Same-URL nights within 14 days become one row with `dayEnd` and "Nights: …" in the description (`mergedRuns`
+  in the report). `inRun` only matches hand-written entries in the same city (Zurich ones sit after `const EVENTS_ZH`).
+  Hallenstadion reads `page/N/` until no new links (≤12 pages, 120 links) — but the live run still finds only ~12
+  events to late January; its later dates probably load another way. Worth a probe.
+  `ev.so = 1` when the hall says sold out ("Complet", "Ausverkauft"). Hall concerts never get the dog tag.
+  A hall night within 3 days of a hand-written entry with the same title (e.g. "Indochine", 15–17 Dec) is dropped
+  (`inRun`); venue+day duplicates too.
+- Not used: Dachstock (its JSON-LD names tours, not bands), PTR/BFM/Alhambra/2m2c/Volkshaus/X-tra/Komplex (404 or
+  JS-only), Songkick (terms). Montreux Jazz posts its line-up in spring; add it then. St. Jakobshalle is mostly
+  sport/fairs, filtered by title words.
+- **App** (index.html, "Batch 17" block). The big period is now "Book ahead · next 12 months". `book()` runs after
+  render on Culture → Concerts & theatre: regroups the rows by month ("January 2027"), 6 per month + "Show N more",
+  region by postcode, then map position, then the address's last part; rows open via focusEvent are never hidden; region chips (ge → Geneva / Lausanne & Montreux; zh → Zurich / Basel & Bern; both → all four; remembered in
+  `oa-bkreg`), town after the type ("Concert · Lausanne"), "Sold out" tag. `isBigName` (highlighted rows) also
+  covers St. Jakobshalle and Vaudoise aréna. Cache oa-v101.

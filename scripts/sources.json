@@ -1,5 +1,5 @@
 {
- "_help": "Pages the nightly collector reads. kind: page = any web page with schema.org event data (JSON-LD or embedded app data); ics = calendar feed. city = which city's list it belongs to if the event has no map position. big = concerts/shows to book ahead. Meetup groups already in the app are added automatically.",
+ "_help": "Pages the nightly collector reads. kind: page = any web page with schema.org event data (JSON-LD or embedded app data); ics = calendar feed. city = which city's list it belongs to if the event has no map position. big = concerts/shows to book ahead. Meetup groups already in the app are added automatically. far = a concert hall read a full year ahead (\"Book ahead\"); venue = which reader in venues.mjs; place/geo = the hall's address, used for all its events.",
  "meetupExtra": [
   "geneva-social-club",
   "drink-paint-and-make-friends",
@@ -12,7 +12,13 @@
   "the-connection-lab",
   "connectionspacezurich",
   "english-yes-please",
-  "amigas-hispanas-en-suiza"
+  "amigas-hispanas-en-suiza",
+  "geneva-networking",
+  "geneva-entrepreneurs",
+  "Geneva-FinTech-Community",
+  "zurich-growth-network",
+  "marketers-in-zurich",
+  "in-around-zurich-professionals-meetup-group"
  ],
  "pages": [
   {
@@ -61,7 +67,8 @@
    "url": "https://hallenstadion.ch/events/",
    "city": "zh",
    "big": true,
-   "kind": "hallenstadion"
+   "kind": "hallenstadion",
+   "far": true
   },
   {
    "url": "https://www.opernhaus.ch/spielplan/kalendarium/",
@@ -240,6 +247,167 @@
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=expats",
    "kind": "meetup",
    "city": "ge"
+  },
+  {
+   "url": "https://www.amr-geneve.ch/programme",
+   "city": "ge",
+   "kind": "amr",
+   "pin": true
+  },
+  {
+   "url": "https://www.nationalleague.ch/api/games",
+   "city": "ge",
+   "kind": "nlhockey"
+  },
+  {
+   "url": "https://servettefc.ch/equipe-premiere/calendrier/",
+   "city": "ge",
+   "kind": "servette"
+  },
+  {
+   "url": "https://geneva-arena.ch/programme/calendar.ics",
+   "city": "ge",
+   "big": true,
+   "far": true,
+   "kind": "ics",
+   "place": "Arena de Genève, Route des Batailleux 3, 1218 Le Grand-Saconnex",
+   "geo": [
+    46.2353,
+    6.1197
+   ]
+  },
+  {
+   "url": "https://www.usine.ch/agenda/",
+   "city": "ge",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "usine",
+   "place": "L'Usine, Place des Volontaires 4, 1204 Genève",
+   "geo": [
+    46.2037,
+    6.1376
+   ]
+  },
+  {
+   "url": "https://www.docks.ch/fr/programme",
+   "city": "ge",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "docks",
+   "place": "Les Docks, Avenue de Sévelin 34, 1004 Lausanne",
+   "geo": [
+    46.5195,
+    6.6141
+   ]
+  },
+  {
+   "url": "https://www.leromandie.ch/",
+   "city": "ge",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "romandie",
+   "place": "Le Romandie, Place de l'Europe 1a, 1003 Lausanne",
+   "geo": [
+    46.5206,
+    6.6297
+   ]
+  },
+  {
+   "url": "https://sallemetropole.ch/evenements/",
+   "city": "ge",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "metropole",
+   "place": "Salle Métropole, Place Bel-Air 1, 1003 Lausanne",
+   "geo": [
+    46.5222,
+    6.6299
+   ]
+  },
+  {
+   "url": "https://www.vaudoisearena.ch/evenements",
+   "city": "ge",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "vaudoise",
+   "place": "Vaudoise aréna, Malley, Lausanne",
+   "geo": [
+    46.5276,
+    6.6091
+   ]
+  },
+  {
+   "url": "https://www.thehall.ch/de/eventkalender/",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "thehall",
+   "place": "The Hall, Hoffnigstrasse 1, 8600 Dübendorf",
+   "geo": [
+    47.3953,
+    8.6085
+   ]
+  },
+  {
+   "url": "https://stjakobshalle.ch/en/wp-json/wp/v2/ajde_events?per_page=100",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "sjh",
+   "place": "St. Jakobshalle, Brüglingerstrasse 19, 4052 Basel",
+   "geo": [
+    47.5394,
+    7.6195
+   ],
+   "curl": true
+  },
+  {
+   "url": "https://www.z-7.ch/",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "z7",
+   "place": "Z7 Konzertfabrik, Kraftwerkstrasse 7, 4133 Pratteln (Basel)",
+   "geo": [
+    47.5249,
+    7.6922
+   ],
+   "curl": true
+  },
+  {
+   "url": "https://www.bierhuebeli.ch/",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "bierhuebeli",
+   "place": "Bierhübeli, Neubrückstrasse 43, 3012 Bern",
+   "geo": [
+    46.9583,
+    7.433
+   ]
+  },
+  {
+   "url": "https://kursaal-bern.ch/en/experience/kultursaal-bern",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "kursaal",
+   "place": "Kursaal Bern, Kornhausstrasse 3, 3013 Bern",
+   "geo": [
+    46.9537,
+    7.4486
+   ],
+   "curl": true
   }
  ],
  "meetupSkip": [
