@@ -134,7 +134,7 @@ const READ = {
     const out = [];
     for (const e of Array.isArray(L) ? L : []) {
       const cls = (e.class_list || []).join(" "); if (/event_type-(sport|messe|fair|kongress)/.test(cls)) continue;
-      const ti = tidy(e.title && e.title.rendered); if (!ti || /\b(fair|messe|cup|championship|meisterschaft|turnier|tournament|jumps|swiss indoors|kongress|congress|economy|wirtschaft|forum|summit|award|gala|expo|ausstellung|graduation|ceremony|diplom\w*|abschluss\w*|generalversammlung|assembly)\b/i.test(ti)) continue;
+      const ti = tidy(e.title && e.title.rendered); if (!ti || /\b(fair|messe|cup|championship|meisterschaft|turnier|tournament|jumps|swiss indoors|kongress|congress|economy|wirtschaft|forum|summit|award|gala|expo|ausstellung|graduation|ceremony|longines|chi|horse|pferd\w*|reit\w*|springreiten|diplom\w*|abschluss\w*|generalversammlung|assembly)\b/i.test(ti)) continue;
       const c = txt(e.content && e.content.rendered); const dm = c.match(/📅\s*([^|📍]{6,60})/u); const day = dm && wordDate(dm[1]); if (!day) continue;
       const tm = c.match(/(?:show|concert|event|programme|beginn?|start)\w*\s*(?:begins|starts|:)?\s*:?\s*(\d{1,2}[:.]\d{2}\s*(?:am|pm)?)/i);
       out.push({ title: ti, start: at(day, tm ? timeOf(tm[1]) : ""), url: e.link || base });

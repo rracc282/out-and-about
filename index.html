@@ -4700,6 +4700,8 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     rows.forEach(({a,e})=>{
       const t=town(e),sub=a.querySelector(".ev-s.ev-en");
       if(t&&sub&&!sub.dataset.town){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
+      /* with both cities shown, the badge names the real town ("Lausanne", not "Geneva") */
+      const cb=a.querySelector(".cbadge");if(cb&&t)cb.textContent=t==="Dübendorf"?"Zurich":t;
       const sub2=a.querySelector(".ev-s");if(e.so&&sub2&&!a.querySelector(".bk-so"))sub2.insertAdjacentHTML("afterbegin",'<span class="bk-so">Sold out</span> ');
       /* an open row (jumped to from My plans or a link) always stays, whatever the chip or month limit */
       const keep=ui.open.has(e.id);
