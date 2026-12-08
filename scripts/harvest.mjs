@@ -517,6 +517,8 @@ const slug = s => clean(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const SRCNAME = { "meetup.com": "Meetup", "eventbrite.ch": "Eventbrite", "eventbrite.com": "Eventbrite", "eventfrog.ch": "Eventfrog", "songkick.com": "Songkick" };
 const out = new Map(), seenVenue = new Set();
+/* a pinned source (AMR's own programme) wins any duplicate: it has the right venue and price */
+raw.sort((a, b) => (b.src.pin ? 1 : 0) - (a.src.pin ? 1 : 0));
 for (const x of raw) {
   const s = when(x.start); if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s.day)) { drop("no date"); continue; }
   const e = when(x.end); const title = clean(x.title).slice(0, 110);
@@ -599,7 +601,8 @@ let events = [...out.values()];
 function dedupeSites() { const STOP = new Set("the and for with from your this that every each will des les une pour avec dans sur par aux est qui que vous nous gratuit gratuite free".split(" "));
   const words = e => new Set(String(e.title + " " + (e.titleEn || "") + " " + (e.desc || "").slice(0, 200)).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{4,}/g)?.filter(w => !STOP.has(w)) || []);
   const t0 = e => (String(e.when).match(/(\d{1,2}:\d{2})/) || [])[1] || "";
-  const rank = e => (e.src === "Meetup" ? 2 : 0) + ((e.desc || "").length > 120 ? 1 : 0) + (/^https?:\/\/[^/]*(lesgenevois|eventfrog)/.test(e.url) ? 0 : 0.5);
+  const PINH = new Set((cfg.pages || []).filter(p => p.pin).map(p => host(p.url)));
+  const rank = e => (PINH.has(host(e.url)) ? 5 : 0) + (e.src === "Meetup" ? 2 : 0) + ((e.desc || "").length > 120 ? 1 : 0) + (/^https?:\/\/[^/]*(lesgenevois|eventfrog)/.test(e.url) ? 0 : 0.5);
   const drop2 = new Set(); const by = {};
   for (const e of events) { const k = e.city + e.day + t0(e); (by[k] = by[k] || []).push(e); }
   for (const g of Object.values(by)) for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const a = g[i], b = g[j]; if (drop2.has(a.id) || drop2.has(b.id) || !t0(a)) continue;
