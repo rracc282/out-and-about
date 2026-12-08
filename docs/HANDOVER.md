@@ -427,3 +427,28 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
 - **Hikes** `hikeMapLinks(t)`: "Start in Google Maps" (transit directions to hike.start, from her Geneva address
   if saved) and "SwitzerlandMobility map" (LV95 from WGS84, swisstopo approximation; skipped when area says France).
 - Known, not new: an older rule reads "escalade" as climbing, so Escalade chocolate workshops / escape game show as Sport.
+- **Owner, 8 Dec — Plan lighter, new icons.** Plan hides its top clutter (`.pl-who`, `.pl-chips`, `.pl-usual`, first
+  `.pl-hint`): choosing types belongs to Explore; Plan is the fast, catered swipe. "Don't miss · on now" moves under
+  the plan. Party icon = cocktail glass with a note; new `dance` icon (dancer) via `vis(e)` for dance nights/classes,
+  salsa, tango, swing, bachata, kizomba, ceilidh, folk dance.
+
+## Book ahead (branch `batch-16`, owner 8 Dec) · every relevant concert, a year out
+- Owner: "include absolutely every concert that is relevant, famous ones sell out in advance". Regions she chose:
+  Geneva, Zurich, Lausanne/Montreux, Basel/Bern. Favourite-artist following: "not now".
+- **Collector.** `sources.json` entries with `far:true` are concert halls read up to 366 days ahead (`FAR_UNTIL`);
+  their events always go to `p:"big"`, tonight included. `kind:"venue"` + `venue:<reader>` uses a reader in
+  `scripts/venues.mjs` (one per hall: docks, romandie, metropole, vaudoise, usine, thehall, sjh, z7, bierhuebeli,
+  kursaal); each returns `{title,start,url,kind?,soldOut?}` and never throws. `place`/`geo` in sources.json are the
+  hall's address, used for all its events (also for the Geneva Arena ICS feed). `curl:true` = fetch with curl
+  (Z7, St. Jakobshalle, Kursaal answer Node's fetch with 403 / a stub page). One retry per hall page.
+  `ev.so = 1` when the hall says sold out ("Complet", "Ausverkauft"). Hall concerts never get the dog tag.
+  A hall night within 3 days of a hand-written entry with the same title (e.g. "Indochine", 15–17 Dec) is dropped
+  (`inRun`); venue+day duplicates too.
+- Not used: Dachstock (its JSON-LD names tours, not bands), PTR/BFM/Alhambra/2m2c/Volkshaus/X-tra/Komplex (404 or
+  JS-only), Songkick (terms). Montreux Jazz posts its line-up in spring; add it then. St. Jakobshalle is mostly
+  sport/fairs, filtered by title words.
+- **App** (index.html, "Batch 17" block). The big period is now "Book ahead · next 12 months". `book()` runs after
+  render on Culture → Concerts & theatre: regroups the rows by month ("January 2027"), 6 per month + "Show N more",
+  region chips (ge → Geneva / Lausanne & Montreux; zh → Zurich / Basel & Bern; both → all four; remembered in
+  `oa-bkreg`), town after the type ("Concert · Lausanne"), "Sold out" tag. `isBigName` (highlighted rows) also
+  covers St. Jakobshalle and Vaudoise aréna. Cache oa-v101.
