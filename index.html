@@ -1197,7 +1197,7 @@ const PERIODS = [
  {"id":"we1","kind":"weekend","title":"This weekend","range":"Sat 10 – Sun 11 Oct","from":"2026-10-10","to":"2026-10-11","note":"Carouge's Braderie weekend, Annecy's Retour des Alpages and an artists' book fair just over the border."},
  {"id":"wd2","kind":"weekday","title":"Next week","range":"Mon 12 – Fri 16 Oct","from":"2026-10-12","to":"2026-10-16","note":"Monday has a beginner bachata/salsa trial, Tuesday F*ck the Small Talk, Thursday the free choir and free salsa at BDG."},
  {"id":"we2","kind":"weekend","title":"Next weekend","range":"Sat 17 – Sun 18 Oct","from":"2026-10-17","to":"2026-10-18","note":""},
- {"id":"big","kind":"weekend","title":"Book ahead","range":"next 12 months","note":"Concerts and big shows from the halls' own programmes. Big names sell out months early."},
+ {"id":"big","kind":"weekend","title":"Book ahead","range":"next 12 months","note":"From the halls' own programmes. Big names sell out early."},
  {"id":"on","kind":"weekend","title":"Exhibitions","range":"open any day","note":"Good fallbacks for a rainy weekend afternoon."}
 ];
 
@@ -4684,7 +4684,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     const sec=[...ag.querySelectorAll(":scope > section.period")].find(x=>/^Book ahead/.test((x.querySelector("h2")||{}).textContent||""));
     if(!sec||sec.dataset.bk)return;sec.dataset.bk="1";sec.classList.add("bk");
     let note=sec.querySelector(".period-note");if(!note){note=document.createElement("p");note.className="period-note";sec.querySelector(".period-head").after(note)}
-    note.innerHTML="Concerts and big shows from the halls' own programmes. Big names sell out months early: the <b>highlighted</b> ones are in the biggest halls.";
+    note.textContent="From the halls' own programmes. Big names sell out early.";
     const day=sec.querySelector(":scope > .day");if(!day)return;
     const rows=[...day.querySelectorAll(":scope > article.ev")].map(a=>({a,e:find(a.id.slice(3))})).filter(r=>r.e);
     const here=regsHere().filter(r=>rows.some(x=>regOf(x.e)===r));
@@ -4714,7 +4714,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     const m=ev.target.closest("[data-bkmonth]");if(m){const k=m.dataset.bkmonth;ui2.open.has(k)?ui2.open.delete(k):ui2.open.add(k);const y=scrollY;render();scrollTo(0,y)}
   });
   const st=document.createElement("style");st.textContent=
-   ".bk-chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 8px;padding:0 0 4px;scrollbar-width:none}.bk-chips::-webkit-scrollbar{display:none}"+
+   ".bk-chips{display:flex;gap:8px;overflow-x:auto;margin:16px 0 8px;padding:0 0 4px;scrollbar-width:none}.bk-chips::-webkit-scrollbar{display:none}"+
    ".bk-chips button{flex:0 0 auto;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}"+
    ".bk-chips button[aria-pressed=\"true\"]{background:var(--lake);border-color:var(--lake);color:var(--on-lake,#fff)}"+
    ".bk-month{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 8px;font-size:18px}.bk-list>.bk-month:first-child{margin-top:8px}"+

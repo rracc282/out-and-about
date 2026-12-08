@@ -413,8 +413,10 @@ async function harvest(src) {
   /* "Book ahead" (owner, 8 Dec): a concert hall's own programme, read up to a year out (venues.mjs) */
   if (src.kind === "venue") {
     /* a few halls answer Node's fetch with 403 but serve curl normally */
-    const r0 = src.curl ? await new Promise(res => execFile("curl", ["-gsL", "-m", "30", "-A", UA["user-agent"], "-H", "Accept-Language: " + UA["accept-language"], src.url], { maxBuffer: 2e7 }, (err, out) => res({ status: err ? "curl failed" : 200, body: err ? "" : String(out) })))
+    const fetchHall = async () => src.curl ? await new Promise(res => execFile("curl", ["-gsL", "-m", "30", "-A", UA["user-agent"], "-H", "Accept-Language: " + UA["accept-language"], src.url], { maxBuffer: 2e7 }, (err, out) => res({ status: err ? "curl failed" : 200, body: err ? "" : String(out) })))
       : await get(src.url);
+    /* one retry: a hall's page that fails tonight would otherwise drop its whole year from the app */
+    let r0 = await fetchHall(); if (!r0.body) { await new Promise(r => setTimeout(r, 5000)); r0 = await fetchHall(); }
     const got = venueRead(src.venue, r0.body, src.url);
     for (const x of got) raw.push({ ...x, place: src.place, geo: src.geo, price: null,
       desc: [x.support && !/^&|special guests?$|support$/i.test(x.support) ? "With " + x.support + "." : "", x.room ? "At " + x.room + "." : ""].filter(Boolean).join(" "), src });
@@ -616,7 +618,9 @@ for (const x of raw) {
   if (multi) ev.dayEnd = e.day; if (free) ev.free = true; if (cat.includes("chien")) ev.dog = true;
   if (x.src.kind === "meetup" && x.organizer) ev.grp = clean(x.organizer);
   if (x.kind) { ev.kind = x.kind; ev.ks = 1; }
-  if (x.soldOut) ev.so = 1; /* a source that knows what it lists (AMR, club fixtures) says so */
+  if (x.soldOut) ev.so = 1;
+  /* a hall's concert is never a dog outing, whatever the support act is called ("Chien Bleu") */
+  if (x.src.far) { delete ev.dog; if (Array.isArray(ev.cat)) ev.cat = ev.cat.filter(c => c !== "chien"); } /* a source that knows what it lists (AMR, club fixtures) says so */
   out.set(key, ev);
 }
 let events = [...out.values()];
