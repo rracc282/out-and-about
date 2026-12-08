@@ -382,17 +382,18 @@ async function harvest(src) {
       const r0 = await get("https://www.amr-geneve.ch/programme?date=" + ym); st = r0.status; bytes += r0.body.length; followed++;
       for (const m of r0.body.matchAll(/<li class="performance[^"]*"\s+onclick="window\.location = '([^']+)'">([\s\S]*?)<\/li>/g)) {
         const b = m[2]; const d = b.match(/performance-header-date-dow[^>]*>[^<]*<\/span><br \/>(\d{2})\.(\d{2})/);
-        const tm = (b.match(/class="horaire">\s*(\d{1,2})[hH:](\d{2})/) || []);
+        const tm = (b.match(/class="horaire">\s*(\d{1,2})[hH:](\d{2})?/) || []); if (tm[1] && !tm[2]) tm[2] = "00";
         const ti = (b.match(/class="value-band">([\s\S]*?)<\/span>/) || [])[1];
         if (!d || !ti) continue;
         const title = tidy(ti); if (/^stage\s*:/i.test(title)) continue; /* masterclasses for musicians */
-        const year = +ym.slice(0, 4) + (+d[2] < +ym.slice(5, 7) ? 1 : 0);
+        /* the year closest to the page's month (a January page can list late-December nights and vice versa) */
+        const pm = +ym.slice(5, 7), dmn = +d[2]; const year = +ym.slice(0, 4) + (dmn - pm > 6 ? -1 : pm - dmn > 6 ? 1 : 0);
         const url = new URL(m[1], "https://www.amr-geneve.ch/").href;
         const desc = clean(unent(((b.match(/class="content-performance">([\s\S]*?)<\/div>/) || [])[1] || "").replace(/<[^>]+>/g, " "))).replace(/^[.,\s]+/, "").slice(0, 400);
         const jam = /\bjam\b/i.test(title), school = /ateliers?/i.test(title);
         seen.set(url + d[1] + d[2], { title, start: `${year}-${d[2]}-${d[1]}T${tm[1] ? tm[1].padStart(2, "0") + ":" + tm[2] : "20:00"}`, end: null, url,
           place: "AMR Sud des Alpes, Rue des Alpes 10, 1201 Genève", geo: [46.2109, 6.1435], price: null, isFree: jam || school, desc,
-          kind: jam ? "Jam session" : school ? "Concert" : "Jazz concert" });
+          kind: jam ? "Jam session" : school ? "Student concert" : /ethno|musique du monde|world/i.test(title) ? "Concert" : "Jazz concert" });
       }
     }
     /* venue and price from each concert page (a few nights are elsewhere, e.g. at a co-producer's hall) */
@@ -437,7 +438,7 @@ async function harvest(src) {
       const time = dm[4] ? dm[4].padStart(2, "0") + ":" + dm[5] : ((t.find(s => /^\d{1,2}:\d{2}$/.test(s)) || "").padStart(5, "0") || "");
       const away = t.slice(4).find(s => !/^\d{1,2}:\d{2}$|^\d+$|billet|^-$/i.test(s)) || "";
       const day = `${dm[3]}-${String(MON[dm[2].toLowerCase()]).padStart(2, "0")}-${dm[1].padStart(2, "0")}`; if (day < TODAY) continue;
-      seen.set(day, { title: `Servette FC vs ${away}`.trim(), start: day + (time ? "T" + time : "T00:00"), end: null, url: src.url,
+      seen.set(day, { title: `Servette FC vs ${away}`.trim(), start: day + (time ? "T" + time : ""), end: null, url: src.url,
         place: "Stade de Genève, Route des Jeunes 16, 1212 Lancy", geo: [46.1774, 6.1278], price: null,
         desc: `${comp || "Football"}: Servette FC at home against ${away}. Tickets on servettefc.ch.`, kind: "Football match" });
     }
@@ -592,7 +593,7 @@ for (const x of raw) {
   if (x.geo) ev.geo = x.geo.map(v => Math.round(v * 1e4) / 1e4);
   if (multi) ev.dayEnd = e.day; if (free) ev.free = true; if (cat.includes("chien")) ev.dog = true;
   if (x.src.kind === "meetup" && x.organizer) ev.grp = clean(x.organizer);
-  if (x.kind) ev.kind = x.kind; /* a source that knows what it lists (AMR, club fixtures) says so */
+  if (x.kind) { ev.kind = x.kind; ev.ks = 1; } /* a source that knows what it lists (AMR, club fixtures) says so */
   out.set(key, ev);
 }
 let events = [...out.values()];
@@ -607,7 +608,9 @@ function dedupeSites() { const STOP = new Set("the and for with from your this t
   for (const e of events) { const k = e.city + e.day + t0(e); (by[k] = by[k] || []).push(e); }
   for (const g of Object.values(by)) for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const a = g[i], b = g[j]; if (drop2.has(a.id) || drop2.has(b.id) || !t0(a)) continue;
     const wa = words(a), wb = words(b); let n = 0; wb.forEach(w => { if (wa.has(w)) n++; });
-    if (n >= 5 || (n >= 4 && n >= 0.35 * Math.min(wa.size, wb.size))) { const lose = rank(a) >= rank(b) ? b : a; drop2.add(lose.id); drop("same event on two sites", { title: lose.title, start: lose.day, place: lose.place, src: { url: lose.url } }); } }
+    const tws = e => new Set((String(e.title).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{4,}/g) || []).filter(w => !STOP.has(w)));
+    const ta = tws(a), tb = tws(b); let nt = 0; tb.forEach(w => { if (ta.has(w)) nt++; });
+    if (n >= 5 || (n >= 4 && n >= 0.35 * Math.min(wa.size, wb.size)) || nt >= 3) { const lose = rank(a) >= rank(b) ? b : a; drop2.add(lose.id); drop("same event on two sites", { title: lose.title, start: lose.day, place: lose.place, src: { url: lose.url } }); } }
   events = events.filter(e => !drop2.has(e.id)); }
 dedupeSites();
 /* pool limit per city per day (the 40-a-day cut now happens per person in the app); meeting people, creative, markets and Meetup first */
