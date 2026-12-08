@@ -26,3 +26,5 @@ amr_perf 200 https://www.amr-geneve.ch/performance?id=5656 31045
 amr_prog_next 200 https://www.amr-geneve.ch/programme?date=2027-01 41607
 nl_api 200 https://www.nationalleague.ch/api/games?season=2027 349371
 sfl_sched 404 https://sfl.ch/superleague/spielplan 101920
+fcz_api ERR
+fcz_api2 ERR
