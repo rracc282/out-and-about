@@ -1197,7 +1197,7 @@ const PERIODS = [
  {"id":"we1","kind":"weekend","title":"This weekend","range":"Sat 10 – Sun 11 Oct","from":"2026-10-10","to":"2026-10-11","note":"Carouge's Braderie weekend, Annecy's Retour des Alpages and an artists' book fair just over the border."},
  {"id":"wd2","kind":"weekday","title":"Next week","range":"Mon 12 – Fri 16 Oct","from":"2026-10-12","to":"2026-10-16","note":"Monday has a beginner bachata/salsa trial, Tuesday F*ck the Small Talk, Thursday the free choir and free salsa at BDG."},
  {"id":"we2","kind":"weekend","title":"Next weekend","range":"Sat 17 – Sun 18 Oct","from":"2026-10-17","to":"2026-10-18","note":""},
- {"id":"big","kind":"weekend","title":"Big concerts & shows","range":"next months","note":"Bigger nights out to book ahead: musicals, opera, arena concerts and stand-up in English."},
+ {"id":"big","kind":"weekend","title":"Book ahead","range":"next 12 months","note":"Concerts and big shows from the halls' own programmes. Big names sell out months early."},
  {"id":"on","kind":"weekend","title":"Exhibitions","range":"open any day","note":"Good fallbacks for a rainy weekend afternoon."}
 ];
 
@@ -3120,7 +3120,7 @@ function GLs(){return [
 /* big names: arena-size venues or headline prices get a highlight in the Concerts & theatre list */
 function isBigName(e){if(e.p!=="big")return false;const v=String(e.place||"");const pr=String(e.price||"");
   const k=String(gloss(e)).replace(/<[^>]+>/g,"");if(!/Concert|Comedy|Show|Musical|Festival/.test(k)||/Classical|Jazz/.test(k))return false;
-  return /\barena\b|hallenstadion|palexpo|stade\b|stadium|th[ée][aâ]tre du l[ée]man|samsung hall|halle 622|the hall\b|victoria hall|alhambra|volkshaus|x-?tra|komplex 457|forces motrices|\bbfm\b/i.test(v)}
+  return /\barena\b|hallenstadion|st\.? ?jakobshalle|vaudoise|palexpo|stade\b|stadium|th[ée][aâ]tre du l[ée]man|samsung hall|halle 622|the hall\b|victoria hall|alhambra|volkshaus|x-?tra|komplex 457|forces motrices|\bbfm\b/i.test(v)}
 /* does this event need a ticket or booking? (drives the 🎟 icon) */
 var TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Circus|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/;
 var TK_NEVER=/^(Flea market|Second-hand market|Market \/ fair|Craft market|Farmers' market|Christmas market|Exhibition|Walk|Hike|Language exchange|Jam session|Music group|Board games|Social meetup|Wellbeing session|Dog-friendly outing|Nature outing|Country festival|Medieval fair|Dance night)$/;
@@ -4662,6 +4662,68 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
 (function(){const mv=()=>{const v=document.getElementById("planview");if(!v)return;const d=v.querySelector(":scope>.pl-dm");if(!d||d.dataset.moved)return;
   const last=[...v.querySelectorAll(":scope>.pl-rs,:scope>.pl-slot,:scope>.pl-day")].pop();if(last){d.dataset.moved="1";last.after(d)}};
   new MutationObserver(mv).observe(document.body,{childList:true,subtree:true});mv()})();
+</script>
+
+<script>/* Batch 17 · Book ahead (owner, 8 Dec): the whole year of concerts, by month, with region chips.
+   The rows are the normal list rows; this only regroups them, so tapping, My plans and hiding work as before. */
+(function(){
+  const REG={ge:"Geneva",vd:"Lausanne & Montreux",zh:"Zurich",bb:"Basel & Bern"};
+  const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const PER=6;
+  const ui2={reg:"all",open:new Set()};
+  try{ui2.reg=localStorage.getItem("oa-bkreg")||"all"}catch(e){}
+  const regOf=e=>{const t=String(e.place||"")+" "+String(e.trip||"");
+    if(/lausanne|montreux|vevey|prilly|malley|morges|\bnyon\b|cully/i.test(t))return"vd";
+    if(/basel|b[aâ]le|pratteln|muttenz|\bbern\b|\bberne\b/i.test(t))return"bb";
+    return cityOf(e)==="zh"?"zh":"ge"};
+  const town=e=>{const t=String(e.place||"");const m=t.match(/\b(Lausanne|Montreux|Vevey|Prilly|Basel|Pratteln|Bern|Dübendorf)\b/);return m?(m[1]==="Prilly"?"Lausanne":m[1]==="Pratteln"?"Basel":m[1]):""};
+  const find=id=>{for(const L of [EVENTS,ALL_EVENTS||[]]){const e=L.find(x=>x&&x.id===id);if(e)return e}return null};
+  const regsHere=()=>ui.city==="ge"?["ge","vd"]:ui.city==="zh"?["zh","bb"]:["ge","vd","zh","bb"];
+  function book(){
+    const ag=document.getElementById("agenda");if(!ag||ui.plans||state.q||ui.tab!=="big"||ui.cult!=="live")return;
+    const sec=[...ag.querySelectorAll(":scope > section.period")].find(x=>/^Book ahead/.test((x.querySelector("h2")||{}).textContent||""));
+    if(!sec||sec.dataset.bk)return;sec.dataset.bk="1";sec.classList.add("bk");
+    let note=sec.querySelector(".period-note");if(!note){note=document.createElement("p");note.className="period-note";sec.querySelector(".period-head").after(note)}
+    note.innerHTML="Concerts and big shows from the halls' own programmes. Big names sell out months early: the <b>highlighted</b> ones are in the biggest halls.";
+    const day=sec.querySelector(":scope > .day");if(!day)return;
+    const rows=[...day.querySelectorAll(":scope > article.ev")].map(a=>({a,e:find(a.id.slice(3))})).filter(r=>r.e);
+    const here=regsHere().filter(r=>rows.some(x=>regOf(x.e)===r));
+    if(ui2.reg!=="all"&&!here.includes(ui2.reg))ui2.reg="all";
+    const chips=here.length>1?'<div class="bk-chips" role="group" aria-label="Where"><button data-bkreg="all" aria-pressed="'+(ui2.reg==="all")+'">All</button>'+here.map(r=>'<button data-bkreg="'+r+'" aria-pressed="'+(ui2.reg===r)+'">'+REG[r]+'</button>').join("")+'</div>':'';
+    const by=new Map();
+    rows.forEach(({a,e})=>{
+      const t=town(e),sub=a.querySelector(".ev-s.ev-en");
+      if(t&&sub&&!sub.dataset.town&&!(cityOf(e)==="ge"&&/Gen[eè]v/.test(t))){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
+      if(e.so&&!a.querySelector(".bk-so")){const tt=a.querySelector(".ev-t");if(tt)tt.insertAdjacentHTML("beforeend",' <span class="bk-so">Sold out</span>')}
+      if(ui2.reg!=="all"&&regOf(e)!==ui2.reg){a.remove();return}
+      const k=(e.day<TODAY?TODAY:e.day).slice(0,7);if(!by.has(k))by.set(k,[]);by.get(k).push(a)});
+    const keys=[...by.keys()].sort();
+    const wrap=document.createElement("div");wrap.className="bk-list";
+    if(!keys.length)wrap.innerHTML='<p class="empty">Nothing announced here yet.</p>';
+    keys.forEach((k,i)=>{const L=by.get(k);const y=+k.slice(0,4),m=+k.slice(5,7)-1;
+      const h=document.createElement("h3");h.className="bk-month";h.textContent=MONTHS[m]+(y!==+TODAY.slice(0,4)?" "+y:"");
+      const n=document.createElement("span");n.className="bk-n";n.textContent=L.length+(L.length===1?" event":" events");h.appendChild(n);wrap.appendChild(h);
+      const open=ui2.open.has(k);L.forEach((a,j)=>{if(!open&&j>=PER)a.hidden=true;wrap.appendChild(a)});
+      if(L.length>PER)wrap.insertAdjacentHTML("beforeend",'<button class="bk-more" data-bkmonth="'+k+'">'+(open?'Show fewer':'Show '+(L.length-PER)+' more in '+MONTHS[m])+'</button>')});
+    day.replaceWith(wrap);
+    if(chips)wrap.insertAdjacentHTML("beforebegin",chips);
+  }
+  const _r=render;render=function(){const r=_r.apply(this,arguments);try{book()}catch(e){console.error(e)}return r};
+  document.addEventListener("click",ev=>{
+    const c=ev.target.closest("[data-bkreg]");if(c){ui2.reg=c.dataset.bkreg;try{localStorage.setItem("oa-bkreg",ui2.reg)}catch(e){}const y=scrollY;render();scrollTo(0,y);return}
+    const m=ev.target.closest("[data-bkmonth]");if(m){const k=m.dataset.bkmonth;ui2.open.has(k)?ui2.open.delete(k):ui2.open.add(k);const y=scrollY;render();scrollTo(0,y)}
+  });
+  const st=document.createElement("style");st.textContent=
+   ".bk-chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 8px;padding:0 0 4px;scrollbar-width:none}.bk-chips::-webkit-scrollbar{display:none}"+
+   ".bk-chips button{flex:0 0 auto;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}"+
+   ".bk-chips button[aria-pressed=\"true\"]{background:var(--lake);border-color:var(--lake);color:var(--on-lake,#fff)}"+
+   ".bk-month{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 8px;font-size:18px}.bk-list>.bk-month:first-child{margin-top:8px}"+
+   ".bk-n{font-size:13px;font-weight:500;color:var(--muted)}"+
+   ".bk-more{display:block;width:100%;min-height:44px;margin:8px 0 0;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--lake);font:inherit;font-size:14px;font-weight:600;cursor:pointer}"+
+   ".bk-so{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--muted);font-size:12px;font-weight:600;vertical-align:2px}";
+  document.head.appendChild(st);
+  if(document.getElementById("agenda"))try{render()}catch(e){}
+})();
 </script>
 
 </body></html>

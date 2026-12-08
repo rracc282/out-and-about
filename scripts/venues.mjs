@@ -60,6 +60,13 @@ const READ = {
   /* Salle Métropole, Lausanne: event blocks with a list of dates */
   metropole(h, base) {
     const out = [];
+    /* the programme page: cards with a linked title and the dates under it */
+    for (const b of h.split("card-event__details").slice(1)) {
+      const a = b.match(/<h3[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/); const ds = [...b.slice(0, 1500).matchAll(/<li>(\d{2}\.\d{2}\.\d{4})<\/li>/g)].map(m => numDate(m[1]));
+      if (!a || !ds.length) continue;
+      out.push({ title: tidy(a[2]), start: ds[0], end: ds.length > 1 ? ds[ds.length - 1] : null, url: a[1] });
+    }
+    if (out.length) return out;
     for (const b of h.split('<h2 class="wp-block-post-title">').slice(1)) {
       const ti = b.slice(0, b.indexOf("</h2>")); const ds = [...b.slice(0, 1500).matchAll(/<li>(\d{2}\.\d{2}\.\d{4})<\/li>/g)].map(m => numDate(m[1]));
       const u = (b.slice(0, 3000).match(/href="(https:\/\/(?:www\.)?sallemetropole\.ch\/evenements\/[^"]+)"/) || [])[1] || base;
@@ -95,9 +102,16 @@ const READ = {
     }
     return out;
   },
-  /* The Hall, Dübendorf: the big names it puts in its header carousel */
+  /* The Hall, Dübendorf: the event calendar's tiles (date, name, type in the tile's classes) */
   thehall(h, base) {
     const out = [];
+    for (const b of h.split('class="g-col-12 g-col-md-6 g-col-xl-4 c-tile c-tile--events').slice(1)) {
+      const cls = b.slice(0, b.indexOf('"')), u = (b.match(/href="(\/de\/eventkalender\/[^"]+)"/) || [])[1];
+      const day = wordDate(txt((b.match(/c-tile__text">([\s\S]*?)<\/span>/) || [])[1])), ti = (b.match(/c-tile__title">([\s\S]*?)<\/h5>/) || [])[1];
+      if (!u || !day || !ti) continue;
+      out.push({ title: tidy(ti), start: day, url: abs(u, base), kind: /comedy/.test(cls) ? "Comedy show" : /musical/.test(cls) ? "Musical" : /show|dinner/.test(cls) ? "Show" : /konzert|concert|music/.test(cls) ? "Concert" : undefined });
+    }
+    if (out.length) return out;
     for (const b of h.split('c-keyvisual__title').slice(1)) {
       const ti = b.slice(b.indexOf(">") + 1, b.indexOf("</h2>")), day = wordDate(txt(b.slice(0, 600)));
       const u = (b.match(/href="(https:\/\/www\.thehall\.ch\/[^"]+)"/) || [])[1];
@@ -112,7 +126,7 @@ const READ = {
     const out = [];
     for (const e of Array.isArray(L) ? L : []) {
       const cls = (e.class_list || []).join(" "); if (/event_type-(sport|messe|fair|kongress)/.test(cls)) continue;
-      const ti = tidy(e.title && e.title.rendered); if (!ti || /\b(fair|messe|cup|championship|meisterschaft|turnier|tournament|jumps|swiss indoors|kongress|congress|economy|wirtschaft|forum|summit|award|gala|expo|ausstellung)\b/i.test(ti)) continue;
+      const ti = tidy(e.title && e.title.rendered); if (!ti || /\b(fair|messe|cup|championship|meisterschaft|turnier|tournament|jumps|swiss indoors|kongress|congress|economy|wirtschaft|forum|summit|award|gala|expo|ausstellung|graduation|ceremony|diplom\w*|abschluss\w*|generalversammlung|assembly)\b/i.test(ti)) continue;
       const c = txt(e.content && e.content.rendered); const dm = c.match(/📅\s*([^|📍]{6,60})/u); const day = dm && wordDate(dm[1]); if (!day) continue;
       const tm = c.match(/(?:show|concert|event|programme|beginn?|start)\w*\s*(?:begins|starts|:)?\s*:?\s*(\d{1,2}[:.]\d{2}\s*(?:am|pm)?)/i);
       out.push({ title: ti, start: at(day, tm ? timeOf(tm[1]) : ""), url: e.link || base });

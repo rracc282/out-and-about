@@ -2,6 +2,7 @@
    merges the weekly curation (data/curated.json) and writes auto.js (read by the app) + data/auto.json + data/report.json. */
 import { venueRead } from "./venues.mjs";
 import fs from "node:fs";
+import { execFile } from "node:child_process";
 const root = new URL("../", import.meta.url);
 const rd = p => fs.readFileSync(new URL(p, root), "utf8");
 const cfg = JSON.parse(rd("scripts/sources.json"));
@@ -411,7 +412,10 @@ async function harvest(src) {
   }
   /* "Book ahead" (owner, 8 Dec): a concert hall's own programme, read up to a year out (venues.mjs) */
   if (src.kind === "venue") {
-    const r0 = await get(src.url); const got = venueRead(src.venue, r0.body, src.url);
+    /* a few halls answer Node's fetch with 403 but serve curl normally */
+    const r0 = src.curl ? await new Promise(res => execFile("curl", ["-gsL", "-m", "30", "-A", UA["user-agent"], "-H", "Accept-Language: " + UA["accept-language"], src.url], { maxBuffer: 2e7 }, (err, out) => res({ status: err ? "curl failed" : 200, body: err ? "" : String(out) })))
+      : await get(src.url);
+    const got = venueRead(src.venue, r0.body, src.url);
     for (const x of got) raw.push({ ...x, place: src.place, geo: src.geo, price: null,
       desc: [x.support && !/^&|special guests?$|support$/i.test(x.support) ? "With " + x.support + "." : "", x.room ? "At " + x.room + "." : ""].filter(Boolean).join(" "), src });
     report.sources.push({ url: src.url, status: r0.status, bytes: r0.body.length, found: got.length, followed: 1, markers: "venue:" + src.venue });
@@ -529,6 +533,10 @@ const existingVenueDay = new Set([...html.matchAll(/"day": ?"(\d{4}-\d{2}-\d{2})
 const slug = s => clean(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const SRCNAME = { "meetup.com": "Meetup", "eventbrite.ch": "Eventbrite", "eventbrite.com": "Eventbrite", "eventfrog.ch": "Eventfrog", "songkick.com": "Songkick" };
+/* a hand-written multi-night run ("Indochine", 15–17 Dec, often without a dayEnd) covers the hall's one-row-per-night listing */
+const existingRun = [...html.matchAll(/\{[^{}]*?"day": ?"\d{4}-\d{2}-\d{2}"[^{}]*\}/g)].map(m => { const o = m[0], f = k => (o.match(new RegExp('"' + k + '": ?"([^"]+)"')) || [])[1];
+  return [norm(f("title") || "").slice(0, 12), f("day"), f("dayEnd") || f("day")]; });
+const inRun = (title, day) => { const t = norm(title).slice(0, 12); return t.length >= 4 && existingRun.some(([n, a, b]) => n === t && day >= a && day <= (b > addD(a, 3) ? b : addD(a, 3))); };
 const out = new Map(), seenVenue = new Set();
 /* a pinned source (AMR's own programme) wins any duplicate: it has the right venue and price */
 raw.sort((a, b) => (b.src.pin ? 1 : 0) - (a.src.pin ? 1 : 0));
@@ -559,6 +567,7 @@ for (const x of raw) {
   const url = urlKey(x.url || x.src.url);
   const key = day + "|" + norm(title);
   if (existing.has(key) || existingUrl.has(url)) { drop("already in app"); continue; }
+  if (x.src.far && inRun(title, day)) { drop("already in app"); continue; }
   if ((x.src.kind === "hallenstadion" || x.src.far) && existingVenueDay.has(day + "|" + norm(String(x.place || "").split(",")[0]))) { drop("already in app"); continue; }
   if (out.has(key)) { drop("duplicate: same title and day", x); continue; }
   /* 33 · forum threads that Meetup lists as if they were events. */

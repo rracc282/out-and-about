@@ -342,7 +342,7 @@
    ]
   },
   {
-   "url": "https://www.thehall.ch/de/",
+   "url": "https://www.thehall.ch/de/eventkalender/",
    "city": "zh",
    "big": true,
    "far": true,
@@ -365,10 +365,11 @@
    "geo": [
     47.5394,
     7.6195
-   ]
+   ],
+   "curl": true
   },
   {
-   "url": "https://z-7.ch/",
+   "url": "https://www.z-7.ch/",
    "city": "zh",
    "big": true,
    "far": true,
@@ -378,7 +379,8 @@
    "geo": [
     47.5249,
     7.6922
-   ]
+   ],
+   "curl": true
   },
   {
    "url": "https://www.bierhuebeli.ch/",
@@ -404,7 +406,8 @@
    "geo": [
     46.9537,
     7.4486
-   ]
+   ],
+   "curl": true
   },
   {
    "url": "https://www.dachstock.ch/",
