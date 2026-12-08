@@ -2048,7 +2048,7 @@ function evHTML(e,p){
   let det='';
   if(open){
     const away=awayH(e), been=beenCount(e);
-    const fh=fromHome(e);const meta=[fh?esc(fh):(e.trip?esc(e.trip):"")].filter(Boolean);
+    const tl=travelHTML(e);const fh=tl?"":fromHome(e);const meta=[tl||(fh?esc(fh):(e.trip?esc(e.trip):""))].filter(Boolean);
     if(e.src)meta.push(esc(e.src));
     if(been)meta.push('Been '+been+'× with this group');
     if(e.book&&BOOKNOTE[e.id])meta.push('Book ahead: '+esc(BOOKNOTE[e.id]));
@@ -2971,6 +2971,23 @@ function evLL(e){if(e.geo)return e.geo;const G=(window.AUTO&&AUTO.geo)||{};retur
 function fromHome(e){const c=cityOf(e),h=homeLL(c),ll=evLL(e);if(!h)return "";
   if(isLocal(e)){if(!ll)return "";const t=cityMin(kmBetween(h,ll));return t.i+" ≈ "+t.m+" min from home"}
   const acc=cityMin(kmBetween(h,STN[c])).m;const tm=(e.trip||"").match(/(\d+)\s*h\s*(\d+)?|(\d+)\s*min/);if(!tm)return "";const base=tm[3]?+tm[3]:(+tm[1])*60+(+(tm[2]||0));return "≈ "+hm(base+acc)+" from home"}
+/* step 4 (owner, 1 Dec): in an event's details, "≈ 12 min by tram/bus · ≈ 25 min on foot", only when she saved an
+   address in that city. Public transport opens the SBB route from her door, on foot opens Google Maps walking.
+   Estimates from straight-line distance (×1.3 for streets); the links give the real times. */
+function travelHTML(e){const c=cityOf(e),a=(S.addr||{})[c],h=homeLL(c),ll=evLL(e);if(!a||!h||!ll||!isLocal(e))return "";
+  const km=kmBetween(h,ll)*1.3;const walk=Math.max(2,Math.round(km*12.5)),tr=km<1.2?0:Math.round(7+km*3.2);
+  const from=(a.q||a.label||"")+", "+(c==="zh"?"Zürich":"Genève"),to=MAPQ[e.id]||e.place||"";if(!from.trim()||!to)return "";
+  const sv=k=>window.OA_ICON?'<span class="emi e-'+k+'" aria-hidden="true">'+OA_ICON.svg(k)+'</span>':"";const P=[];
+  if(tr)P.push('<a class="tlnk" href="https://www.sbb.ch/en?von='+encodeURIComponent(from)+'&nach='+encodeURIComponent(to)+'" target="_blank" rel="noopener">'+sv("tram")+'≈ '+tr+' min by tram/bus</a>');
+  if(walk<=45||!tr)P.push('<a class="tlnk" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'" target="_blank" rel="noopener">'+sv("walk")+'≈ '+walk+' min on foot</a>');
+  return '<span class="tline">'+P.join(' · ')+'</span>'}
+/* item 72: hikes get the trailhead in Google Maps and, in Switzerland, the SwitzerlandMobility map */
+function lv95(lat,lon){const p=(lat*3600-169028.66)/1e4,l=(lon*3600-26782.5)/1e4;
+  return [Math.round(2600072.37+211455.93*l-10938.51*l*p-0.36*l*p*p-44.54*l*l*l),Math.round(1200147.07+308807.95*p+3745.25*l*l+76.63*p*p-194.56*l*l*p+119.79*p*p*p)]}
+function hikeMapLinks(t){const h=t.hike||{},st=h.start;if(!st)return "";const home=homeLL("ge"),a=(S.addr||{}).ge;
+  let o='<a href="https://www.google.com/maps/dir/?api=1&travelmode=transit'+(home&&a?'&origin='+encodeURIComponent((a.q||a.label)+", Genève"):'')+'&destination='+st[0]+','+st[1]+'" target="_blank" rel="noopener">Start in Google Maps</a>';
+  if(!/france/i.test(h.area||"")){const [E,N]=lv95(st[0],st[1]);o+='<a href="https://map.schweizmobil.ch/?lang=en&photos=yes&bgLayer=pk&season=summer&resolution=5&E='+E+'&N='+N+'" target="_blank" rel="noopener">SwitzerlandMobility map</a>'}
+  return o}
 function tripFromHome(t){const c=t.city||"ge",h=homeLL(c);return h?cityMin(kmBetween(h,STN[c])).m:0}
 async function geocode(q){try{const r=await fetch("https://photon.komoot.io/api/?limit=1&q="+encodeURIComponent(q));const j=await r.json();const f=j.features&&j.features[0];return f?f.geometry.coordinates.slice().reverse():null}catch(e){return null}}
 async function saveAddr(ge,zh){S.addr=S.addr||{};const pick={};["ge","zh"].forEach(c=>{const i=document.getElementById("addr-"+c);if(i&&i.dataset.ll)pick[c]={ll:i.dataset.ll.split(",").map(Number),label:i.dataset.lab}});for(const [c,q0,city] of [["ge",ge,"Genève"],["zh",zh,"Zürich"]]){const q=(q0||"").trim();if(!q){delete S.addr[c];continue}
@@ -3034,6 +3051,12 @@ if(window.AUTO&&AUTO.twx)Object.assign(TWX,AUTO.twx);try{renderTrips()}catch(e){
 function GLs(){return [
  [/medieval|mittelalter|médiéval/i,"Medieval fair"],
  [/dating|date my friend|singles? (night|mixer|party)|speed[- ]?dating|speed[- ]?friending/i,"Singles mixer"],
+ /* step 4: the source data's own words misled these (the "ball" in pickleball read as a dance night, a flat
+    clear-out as wellbeing, a karaoke night at the Kulturmarkt as a market, a circus as a concert) */
+ [/pickleball|padel|badminton|volleyball|basketball|futsal|squash|frisbee|table tennis|ping[- ]?pong|bouldering|climbing gym|kletterhalle/i,"Sport"],
+ [/vide[- ]?(appartement|grenier|dressing|maison)|garage sale|yard sale|wohnungsr[äa]umung|haushaltsaufl[öo]sung/i,"Second-hand market"],
+ [/\bcircus\b|\bcirque\b|zirkus/i,"Circus"],
+ [/karaoke|sing[- ]?along|mic drop/i,"Karaoke"],
  [/rally|escape game|escape room|treasure hunt|puzzle hunt|schnitzeljagd/i,"Puzzle game"],
  [/sondheim|songs by|comédie musicale/i,"Musical"],
  [/comedia|humor\b|humour/i,"Comedy show"],
@@ -3096,9 +3119,9 @@ function isBigName(e){if(e.p!=="big")return false;const v=String(e.place||"");co
   const k=String(gloss(e)).replace(/<[^>]+>/g,"");if(!/Concert|Comedy|Show|Musical|Festival/.test(k)||/Classical|Jazz/.test(k))return false;
   return /\barena\b|hallenstadion|palexpo|stade\b|stadium|th[ée][aâ]tre du l[ée]man|samsung hall|halle 622|the hall\b|victoria hall|alhambra|volkshaus|x-?tra|komplex 457|forces motrices|\bbfm\b/i.test(v)}
 /* does this event need a ticket or booking? (drives the 🎟 icon) */
-var TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/;
+var TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Circus|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/;
 var TK_NEVER=/^(Flea market|Second-hand market|Market \/ fair|Craft market|Farmers' market|Christmas market|Exhibition|Walk|Hike|Language exchange|Jam session|Music group|Board games|Social meetup|Wellbeing session|Dog-friendly outing|Nature outing|Country festival|Medieval fair|Dance night)$/;
-function needsTicket(e){if(e._tk!=null)return e._tk;let r=false;const TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/,TK_NEVER=/^(Flea market|Second-hand market|Market \/ fair|Craft market|Farmers' market|Christmas market|Exhibition|Walk|Hike|Language exchange|Jam session|Music group|Board games|Social meetup|Wellbeing session|Dog-friendly outing|Nature outing|Country festival|Medieval fair|Dance night)$/;
+function needsTicket(e){if(e._tk!=null)return e._tk;let r=false;const TK_TYPES=/^(Concert|Classical concert|Jazz concert|Opera|Ballet|Musical|Circus|Theatre play|Theatre walk|Comedy show|Stage show|Show|Film screening|Film festival|Dance show|Party|Festival|Food & drink|Singles mixer|Quiz night|Puzzle game|Guided tour|Workshop|Painting workshop|Ceramics workshop|Art workshop)$/,TK_NEVER=/^(Flea market|Second-hand market|Market \/ fair|Craft market|Farmers' market|Christmas market|Exhibition|Walk|Hike|Language exchange|Jam session|Music group|Board games|Social meetup|Wellbeing session|Dog-friendly outing|Nature outing|Country festival|Medieval fair|Dance night)$/;
   const k=String(gloss(e)).replace(/<[^>]+>/g,"").split(" · ")[0].replace(/&amp;/g,"&");
   const pr=String(e.price||"");const free=e.free||/^(free|gratuit|gratis|kostenlos|entrée libre|eintritt frei|free entry)/i.test(pr);
   if(e.book)r=true;
@@ -3338,7 +3361,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     if(open){const dv=isoAdd(nextSat(),7*(ui.tripWe||0))<TODAY?TODAY:isoAdd(nextSat(),7*(ui.tripWe||0));
       b+='<div class="hk-body"><p>'+esc(t.hook)+'</p><p><b>Views:</b> '+esc(h.views)+'</p><p><b>Getting there:</b> '+esc(t.train.route)+'. '+esc(t.train.fare)+'.</p><p><b>When:</b> '+esc(t.season)+'</p><p><b>Route:</b> '+h.km+' km, ↑ '+h.up+' m ↓ '+h.down+' m, highest point '+h.top+' m. About '+hm(h.min)+' of walking without breaks.</p>'+
         '<ol class="hk-steps">'+t.day.map(x=>'<li><b>'+esc(x.t)+'</b> '+esc(x.do)+'</li>').join("")+'</ol>'+
-        '<div class="hk-acts"><a class="gpx" href="'+h.gpx+'" download="'+t.id.replace(/^hike-/,"")+'.gpx">⬇ GPX for Organic Maps</a><a href="'+esc(t.train.timetable)+'" target="_blank" rel="noopener">Train times</a></div>'+
+        '<div class="hk-acts"><a class="gpx" href="'+h.gpx+'" download="'+t.id.replace(/^hike-/,"")+'.gpx">⬇ GPX for Organic Maps</a><a href="'+esc(t.train.timetable)+'" target="_blank" rel="noopener">Train times</a>'+hikeMapLinks(t)+'</div>'+
         '<div class="hk-acts"><input type="date" id="td-'+t.id+'" min="'+TODAY+'" value="'+dv+'" aria-label="Date"><button class="plan" data-tripplan="'+t.id+'">Add to My plans</button>'+(ds.length?'<button data-openplans>See plan</button>':'')+'</div>'+
         '<p style="color:var(--muted);font-size:13px;margin-top:8px">GPX on iPhone: tap the button, then Share → Organic Maps (or open the file from Files).</p></div>';}
     return b+'</article>';}
@@ -4361,7 +4384,7 @@ html[data-theme="dark"]{--t-cul:#a9c3f2;--t-cul-bg:#1d2a44;--t-ppl:#86d6a8;--t-p
   /* the most specific interest wins, so a jazz night reads as a concert, not as "meet people" */
   /* the event's own kind label wins; tags are only the fallback (the review found tags alone gave
      a photography course the stand-up mic and a play the film icon) */
-  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk)/,"theatre"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
+  const PK=[[/^(classical concert|opera|ballet)/,"classical"],[/^film/,"film"],[/festival/,"festivals"],[/^quiz/,"games"],[/^(dance show|theatre walk|circus)/,"theatre"],[/^(second-hand market|medieval fair)/,"markets"],[/^light show/,"festivals"],[/^art workshop/,"creative"],[/^(concert|jazz concert|jam session|music group|karaoke)/,"concerts"],[/^(theatre play|musical|stage show|show|improv show)/,"theatre"],[/^comedy/,"comedy"],
     [/^film/,"film"],[/^(exhibition|guided tour)/,"exhibitions"],[/^(talk|reading|discussion)/,"talks"],[/^language exchange/,"language"],[/^(singles)/,"dating"],[/^(social meetup|meeting people|pub crawl)/,"meet"],
     [/^board games/,"games"],[/^(christmas market|market|craft market|flea market|farmers)/,"markets"],[/^festival/,"festivals"],[/^(party|dance night)/,"party"],[/^food/,"food"],
     [/^(walk|hike)/,"outdoors"],[/^(wellbeing|dance class)/,"yoga"],[/^sport/,"sportsplay"],[/^(workshop|painting|drawing|craft|ceramics|photography|writing|arts)/,"creative"]];
@@ -4612,5 +4635,11 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   initRails();
 })();
 </script>
+<style>
+/* ===== Batch 16 · step 4: travel line in event details ===== */
+.tline{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.tline .tlnk{display:inline-flex;align-items:center;gap:4px;color:var(--lake);font-weight:600;text-decoration:none;white-space:nowrap}
+.tline .tlnk .emi{color:inherit}
+</style>
 
 </body></html>

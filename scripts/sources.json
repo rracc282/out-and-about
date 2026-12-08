@@ -12,7 +12,13 @@
   "the-connection-lab",
   "connectionspacezurich",
   "english-yes-please",
-  "amigas-hispanas-en-suiza"
+  "amigas-hispanas-en-suiza",
+  "geneva-networking",
+  "geneva-entrepreneurs",
+  "Geneva-FinTech-Community",
+  "zurich-growth-network",
+  "marketers-in-zurich",
+  "in-around-zurich-professionals-meetup-group"
  ],
  "pages": [
   {
@@ -240,6 +246,22 @@
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=expats",
    "kind": "meetup",
    "city": "ge"
+  },
+  {
+   "url": "https://www.amr-geneve.ch/programme",
+   "city": "ge",
+   "kind": "amr",
+   "pin": true
+  },
+  {
+   "url": "https://www.nationalleague.ch/api/games",
+   "city": "ge",
+   "kind": "nlhockey"
+  },
+  {
+   "url": "https://servettefc.ch/equipe-premiere/calendrier/",
+   "city": "ge",
+   "kind": "servette"
   }
  ],
  "meetupSkip": [

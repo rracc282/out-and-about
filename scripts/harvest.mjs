@@ -372,6 +372,78 @@ async function harvest(src) {
     report.sources.push({ url: src.url, status: st, bytes, found: seen.size, followed, markers: "addevent block" });
     seen.forEach(x => raw.push({ ...x, src })); return;
   }
+  /* ---- step 4 (owner, 7 Dec): AMR's own programme, and home games of the four big clubs ---- */
+  /* AMR / Sud des Alpes (the owner lives next door): month pages list every night; detail pages add venue and price */
+  if (src.kind === "amr") {
+    const seen = new Map(); let st = 0, bytes = 0, followed = 0;
+    const months = [0, 1].map(k => { const d = new Date(TODAY + "T12:00:00Z"); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + k); return d.toISOString().slice(0, 7); });
+    const tidy = t => { t = clean(unent(t.replace(/<[^>]+>/g, " "))); if (t === t.toUpperCase()) { t = t.toLowerCase().replace(/\bamr\b/g, "AMR"); t = t.charAt(0).toUpperCase() + t.slice(1); } return t; };
+    for (const ym of months) {
+      const r0 = await get("https://www.amr-geneve.ch/programme?date=" + ym); st = r0.status; bytes += r0.body.length; followed++;
+      for (const m of r0.body.matchAll(/<li class="performance[^"]*"\s+onclick="window\.location = '([^']+)'">([\s\S]*?)<\/li>/g)) {
+        const b = m[2]; const d = b.match(/performance-header-date-dow[^>]*>[^<]*<\/span><br \/>(\d{2})\.(\d{2})/);
+        const tm = (b.match(/class="horaire">\s*(\d{1,2})[hH:](\d{2})/) || []);
+        const ti = (b.match(/class="value-band">([\s\S]*?)<\/span>/) || [])[1];
+        if (!d || !ti) continue;
+        const title = tidy(ti); if (/^stage\s*:/i.test(title)) continue; /* masterclasses for musicians */
+        const year = +ym.slice(0, 4) + (+d[2] < +ym.slice(5, 7) ? 1 : 0);
+        const url = new URL(m[1], "https://www.amr-geneve.ch/").href;
+        const desc = clean(unent(((b.match(/class="content-performance">([\s\S]*?)<\/div>/) || [])[1] || "").replace(/<[^>]+>/g, " "))).replace(/^[.,\s]+/, "").slice(0, 400);
+        const jam = /\bjam\b/i.test(title), school = /ateliers?/i.test(title);
+        seen.set(url + d[1] + d[2], { title, start: `${year}-${d[2]}-${d[1]}T${tm[1] ? tm[1].padStart(2, "0") + ":" + tm[2] : "20:00"}`, end: null, url,
+          place: "AMR Sud des Alpes, Rue des Alpes 10, 1201 Genève", geo: [46.2109, 6.1435], price: null, isFree: jam || school, desc,
+          kind: jam ? "Jam session" : school ? "Concert" : "Jazz concert" });
+      }
+    }
+    /* venue and price from each concert page (a few nights are elsewhere, e.g. at a co-producer's hall) */
+    for (const x of [...seen.values()].filter(x => /performance\?id=/.test(x.url) && !x.isFree).slice(0, 40)) {
+      const d = await get(x.url); bytes += d.body.length; followed++; const t = d.body.replace(/<[^>]+>/g, "|").replace(/\s+/g, " ");
+      const lieu = (t.match(/Lieu :[|\s]*([^|]+)/) || [])[1]; const prix = (t.match(/Prix :[|\s]*([^|]+)/) || [])[1] || "";
+      if (lieu && !/sud des alpes/i.test(lieu)) { x.place = clean(unent(lieu)) + ", Genève"; delete x.geo; }
+      if (/libre|gratuit|free/i.test(prix)) x.isFree = true; else { const n = prix.match(/(\d+)\s*\.?-/); if (n) x.price = +n[1]; }
+    }
+    report.sources.push({ url: src.url, status: st, bytes, found: seen.size, followed, markers: "amr programme" });
+    seen.forEach(x => raw.push({ ...x, src })); return;
+  }
+  /* Ice hockey: the National League's own fixture list covers Genève-Servette (Les Vernets) and the ZSC Lions
+     (Swiss Life Arena). Only their home games, regular season and play-offs, not pre-season friendlies. */
+  if (src.kind === "nlhockey") {
+    const HOME = { "Genève-Servette HC": ["Patinoire des Vernets, Rue Hans-Wilsdorf 4, 1227 Genève", [46.1966, 6.1361]], "ZSC Lions": ["Swiss Life Arena, Vulkanstrasse 130, 8048 Zürich", [47.3954, 8.4800]] };
+    const seen = new Map(); let st = 0, bytes = 0;
+    const y = +TODAY.slice(0, 4) + (+TODAY.slice(5, 7) >= 7 ? 1 : 0);
+    const r0 = await get("https://www.nationalleague.ch/api/games?season=" + y); st = r0.status; bytes += r0.body.length;
+    let L = []; try { L = JSON.parse(r0.body); } catch {}
+    for (const g of Array.isArray(L) ? L : []) {
+      const h = HOME[g.homeTeamName]; if (!h || g.isExhibition || g.status === "finished") continue;
+      const loc = new Date(g.date).toLocaleString("sv-SE", { timeZone: "Europe/Zurich" }).replace(" ", "T").slice(0, 16);
+      if (loc.slice(0, 10) < TODAY) continue;
+      const url = g.homeTeamName === "ZSC Lions" ? "https://www.zsclions.ch/1-mannschaft/spielplan/" : "https://www.gshc.ch/game-center";
+      seen.set(g.gameId, { title: `${g.homeTeamName} vs ${g.awayTeamName}`, start: loc, end: null, url, place: h[0], geo: h[1], price: null,
+        desc: `National League ice hockey: ${g.homeTeamName} at home against ${g.awayTeamName}. Tickets on the club's site; the atmosphere is best in the standing sections.`, kind: "Ice hockey match" });
+    }
+    report.sources.push({ url: src.url, status: st, bytes, found: seen.size, followed: 1, markers: "national league api" });
+    seen.forEach(x => raw.push({ ...x, src })); return;
+  }
+  /* Servette FC: the club's calendar page, home games at the Stade de Genève */
+  if (src.kind === "servette") {
+    const MON = { janvier: 1, "février": 2, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6, juillet: 7, "août": 8, aout: 8, septembre: 9, octobre: 10, novembre: 11, "décembre": 12, decembre: 12 };
+    const seen = new Map(); const r0 = await get(src.url);
+    for (const blk of r0.body.split('class="ds-c-Match ').slice(1)) {
+      if (/data-ended="true"/.test(blk.slice(0, 200))) continue;
+      const t = unent(blk.slice(blk.indexOf(">") + 1, 4000).replace(/<[^>]+>/g, "|")).replace(/\s+/g, " ").split("|").map(s => s.trim()).filter(Boolean);
+      const dm = (t[0] || "").match(/(\d{1,2})\s+([a-zéû]+)\s+(\d{4})(?:,\s*(\d{1,2})h(\d{2}))?/i); if (!dm || !MON[dm[2].toLowerCase()]) continue;
+      const comp = t[1] || "", stadium = t[2] || "", home = t[3] || "";
+      if (!/stade de gen[eè]ve/i.test(stadium) || !/servette/i.test(home)) continue;
+      const time = dm[4] ? dm[4].padStart(2, "0") + ":" + dm[5] : ((t.find(s => /^\d{1,2}:\d{2}$/.test(s)) || "").padStart(5, "0") || "");
+      const away = t.slice(4).find(s => !/^\d{1,2}:\d{2}$|^\d+$|billet|^-$/i.test(s)) || "";
+      const day = `${dm[3]}-${String(MON[dm[2].toLowerCase()]).padStart(2, "0")}-${dm[1].padStart(2, "0")}`; if (day < TODAY) continue;
+      seen.set(day, { title: `Servette FC vs ${away}`.trim(), start: day + (time ? "T" + time : "T00:00"), end: null, url: src.url,
+        place: "Stade de Genève, Route des Jeunes 16, 1212 Lancy", geo: [46.1774, 6.1278], price: null,
+        desc: `${comp || "Football"}: Servette FC at home against ${away}. Tickets on servettefc.ch.`, kind: "Football match" });
+    }
+    report.sources.push({ url: src.url, status: r0.status, bytes: r0.body.length, found: seen.size, followed: 1, markers: "ds-c-Match" });
+    seen.forEach(x => raw.push({ ...x, src })); return;
+  }
   const r = await get(src.url); let items = [];
   if (r.body) {
     if (src.kind === "ics" || /^BEGIN:VCALENDAR/.test(r.body)) items = fromIcs(r.body);
@@ -518,6 +590,7 @@ for (const x of raw) {
   if (x.geo) ev.geo = x.geo.map(v => Math.round(v * 1e4) / 1e4);
   if (multi) ev.dayEnd = e.day; if (free) ev.free = true; if (cat.includes("chien")) ev.dog = true;
   if (x.src.kind === "meetup" && x.organizer) ev.grp = clean(x.organizer);
+  if (x.kind) ev.kind = x.kind; /* a source that knows what it lists (AMR, club fixtures) says so */
   out.set(key, ev);
 }
 let events = [...out.values()];
@@ -538,7 +611,9 @@ dedupeSites();
 /* Ticketed halls score nothing on the rules below, so once a day fills up they are the first
    thing cut — which quietly undid the Kaufleuten and Hallenstadion coverage. Give them a lift. */
 const BIGV = new Set((cfg.pages || []).filter(p => p.big).map(p => host(p.url)).filter(Boolean));
-const pri = e => (e.src === "Meetup" ? 3 : 0) + ((e.cat || []).some(c => /rencontre|creatif|marche/.test(c)) ? 2 : 0) + (e.free ? 1 : 0) + (BIGV.has(host(e.url)) ? 2 : 0);
+/* sources the owner wants never cut (AMR is next door) */
+const PIN = new Set((cfg.pages || []).filter(p => p.pin).map(p => host(p.url)).filter(Boolean));
+const pri = e => (PIN.has(host(e.url)) ? 6 : 0) + (e.src === "Meetup" ? 3 : 0) + ((e.cat || []).some(c => /rencontre|creatif|marche/.test(c)) ? 2 : 0) + (e.free ? 1 : 0) + (BIGV.has(host(e.url)) ? 2 : 0);
 /* Fill each day by taking the best remaining event from every source in turn, rather than
    sorting the whole day by score and cutting at 40. A plain sort let one bulk listing take
    most of a full day: on a Saturday, 15 nightlife entries from a single site displaced the
