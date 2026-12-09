@@ -738,6 +738,8 @@ body[data-view="plans"] #picks,body[data-view="plans"] .searchrow,body[data-view
 .mp-next b{display:block;font-size:18px;margin:6px 0 2px;line-height:1.25}
 .mp-next .mp-pl{opacity:.85;font-size:14px}
 .mp-next .mp-acts{margin-top:12px}
+.mp-next .mp-unplan{display:block;min-height:44px;margin:4px 0 -8px;padding:0;background:none;border:0;color:var(--band-ink);opacity:.85;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mp-more{margin:4px 0 16px;color:var(--muted);font-size:14px}.mp-more .linkbtn{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
 .mp-next .mp-acts a,.mp-next .mp-acts button{border-color:rgba(255,255,255,.45)!important;color:var(--band-ink)!important;background:transparent!important}
 .mp-list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
 .mp-day{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px 4px;background:var(--bg)}
@@ -3217,17 +3219,20 @@ function renderMyPlans(){let el=document.getElementById("myplans");if(!el){el=do
   let h='<div class="mp-head"><h2>My plans</h2><span>'+(it.length?it.length+' coming up':'')+'</span></div>';
   if(!it.length)h+='<p class="mp-empty">No plans yet. Tap <b>I’m going</b> on any event (in Plan or Explore) and it appears here, with a reminder on the day.</p>';
   else{const n=it[0];
-    if(n.k==="ev"){const e=n.e;h+='<div class="mp-next"><div class="mp-k">Next up · '+dayHead(n.day)+(n.t?' · '+n.t:'')+'</div><b>'+esc(e.title)+'</b><div class="mp-pl">'+esc(e.place||"")+'</div><div class="mp-acts"><a href="'+dirURL(e)+'" target="_blank" rel="noopener">Directions</a><button data-mpdetail="'+esc(e.id)+'">Details</button><a href="'+inviteURL(e)+'" target="_blank" rel="noopener" data-share="'+esc(e.id)+'">Share</a></div></div>'}
-    else if(n.k==="film"){const x=n.x,c=(window.CINE&&CINE.cinemas[x.c])||{n:x.cn,q:""};h+='<div class="mp-next"><div class="mp-k">Next up · '+dayHead(n.day)+' · '+x.tm+'</div><b>'+esc(x.t)+'</b><div class="mp-pl">'+esc(c.n+(c.q?", "+c.q:""))+'</div><div class="mp-acts"><a href="'+mapsURL(c.n+", "+(c.q||""))+'" target="_blank" rel="noopener">Directions</a>'+(x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">Book</a>':'')+'</div></div>'}
+    if(n.k==="ev"){const e=n.e;h+='<div class="mp-next"><div class="mp-k">Next up · '+dayHead(n.day)+(n.t?' · '+n.t:'')+'</div><b>'+esc(e.title)+'</b><div class="mp-pl">'+esc(e.place||"")+'</div><div class="mp-acts"><a href="'+dirURL(e)+'" target="_blank" rel="noopener">Directions</a><button data-mpdetail="'+esc(e.id)+'">Details</button><a href="'+inviteURL(e)+'" target="_blank" rel="noopener" data-share="'+esc(e.id)+'">Share</a></div><button class="mp-unplan" data-mprm="'+esc(e.id)+'">Remove from my plans</button></div>'}
+    else if(n.k==="film"){const x=n.x,c=(window.CINE&&CINE.cinemas[x.c])||{n:x.cn,q:""};h+='<div class="mp-next"><div class="mp-k">Next up · '+dayHead(n.day)+' · '+x.tm+'</div><b>'+esc(x.t)+'</b><div class="mp-pl">'+esc(c.n+(c.q?", "+c.q:""))+'</div><div class="mp-acts"><a href="'+mapsURL(c.n+", "+(c.q||""))+'" target="_blank" rel="noopener">Directions</a>'+(x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">Book</a>':'')+'<button data-shfilm="'+esc(x.k)+'">Invite a friend</button></div><button class="mp-unplan" data-mpfilmrm="'+esc(x.k)+'">Remove from my plans</button></div>'}
     else{const t=n.t0;h+='<div class="mp-next"><div class="mp-k">Next up · '+dayHead(n.day)+'</div><b>'+(t.kind==="weekend"?"Weekend in ":t.kind==="hike"?"Hike: ":"Day trip to ")+esc(t.name)+'</b><div class="mp-pl">'+esc(t.hook||"")+'</div>'+tripPlanBody(t,n.day)+'</div>'}
-    let cur="";h+='<div class="mp-list">';
-    it.forEach((x,i)=>{if(x.day!==cur){cur=x.day;h+='<div class="mp-day">'+dayHead(x.day)+'</div>'}
+    /* owner, 9 Dec: the next plan is the big card above, so the list holds only the plans after it */
+    const rest=it.slice(1);let cur="";
+    if(!rest.length)h+='<p class="mp-more">Nothing else planned yet. <button class="linkbtn" data-mpexplore>Find something in Explore</button></p>';
+    else h+='<div class="mp-list">';
+    rest.forEach((x,i)=>{if(x.day!==cur){cur=x.day;h+='<div class="mp-day">'+dayHead(x.day)+'</div>'}
       if(x.k==="ev"){const e=x.e,op=ui.mpOpen===e.id;
         h+='<div class="mp-row'+(op?' open':'')+'"><button class="mp-sum" data-mpopen="'+esc(e.id)+'"><span class="mp-t">'+(x.t||'All day')+'</span><span class="mp-main"><span class="mp-title">'+esc(e.title)+'</span><span class="mp-sub">'+esc((e.place||"").split(",")[0])+'</span></span>'+city(cityOf(e))+'</button>'+
           (op?'<div class="mp-acts"><a href="'+dirURL(e)+'" target="_blank" rel="noopener">Directions</a><a href="'+inviteURL(e)+'" target="_blank" rel="noopener" data-share="'+esc(e.id)+'">Share</a><button data-mpdetail="'+esc(e.id)+'">Details</button><button class="mp-rm" data-mprm="'+esc(e.id)+'">Remove</button></div>':'')+'</div>'}
       else if(x.k==="film"){h+=filmPlanRow(x.x,ui.mpOpen===x.x.k)}
       else{const t=x.t0,op=ui.mpOpen===x.key;h+='<div class="mp-row'+(op?' open':'')+'"><button class="mp-sum" data-mpopen="'+esc(x.key)+'"><span class="mp-t">'+(t.kind==="weekend"?"2 days":"Trip")+'</span><span class="mp-main"><span class="mp-title">'+(t.kind==="weekend"?"Weekend in ":t.kind==="hike"?"Hike: ":"Day trip to ")+esc(t.name)+'</span><span class="mp-sub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></svg> '+hm(t.train.min)+'</span></span>'+city(t.city||"ge")+'</button>'+(op?tripPlanBody(t,x.day):'')+'</div>'}});
-    h+='</div>'}
+    if(rest.length)h+='</div>'}
   const past=EVENTS.filter(e=>goingSet.has(e.id)&&(e.dayEnd||e.day)<TODAY&&(e.dayEnd||e.day)>=isoAdd(TODAY,-30)).sort((a,b)=>b.day.localeCompare(a.day));
   const toRate=past.filter(e=>!(S.hist[e.id]||{}).r);
   if(past.length)h+='<details class="mp-past"'+(toRate.length?' open':'')+'><summary>Past plans'+(toRate.length?' · '+toRate.length+' to rate':'')+'</summary>'+past.map(e=>{const r=(S.hist[e.id]||{}).r;return '<div class="mp-prow"><span class="mp-title">'+esc(e.title)+'</span><span class="mp-sub">'+dLbl(e.day)+'</span>'+(r?'<span class="mp-rated">'+({up:"👍 Liked it",down:"👎 Not for me",skip:"Couldn\'t go"})[r]+'</span>':'<span class="mp-rate"><button data-mprate="'+esc(e.id)+'" data-v="up">👍</button><button data-mprate="'+esc(e.id)+'" data-v="down">👎</button><button data-mprate="'+esc(e.id)+'" data-v="skip">Didn\'t go</button></span>')+'</div>'}).join("")+'</details>';
@@ -3235,9 +3240,10 @@ function renderMyPlans(){let el=document.getElementById("myplans");if(!el){el=do
 document.addEventListener("click",ev=>{if(!ui.plans)return;
   const o=ev.target.closest("[data-mpopen]");if(o){ui.mpOpen=ui.mpOpen===o.dataset.mpopen?null:o.dataset.mpopen;renderMyPlans();return}
   const d=ev.target.closest("[data-mpdetail]");if(d){const id=d.dataset.mpdetail;openPlans(false);focusEvent(id);return}
+  if(ev.target.closest("[data-mpexplore]")){const b=document.querySelector('nav.tabs [data-tab="this"]');if(b)b.click();return}
   const tr=ev.target.closest("[data-mptrip]");if(tr){openPlans(false);ui.tab="trips";ui.tripOpen=tr.dataset.mptrip;render();try{renderTrips()}catch(e){}const t=document.getElementById("trip-"+tr.dataset.mptrip);if(t)setTimeout(()=>t.scrollIntoView({block:"start"}),60);return}
   const trm=ev.target.closest("[data-mptriprm]");if(trm){const [id,d]=trm.dataset.mptriprm.split("|");const ds=tripDates(id).filter(x=>x!==d);if(ds.length)S.trips[id]=ds;else delete S.trips[id];ui.mpOpen=null;persist();renderMyPlans();toast("Removed from your plans");return}
-  const rm=ev.target.closest("[data-mprm]");if(rm){goingSet.delete(rm.dataset.mprm);ui.mpOpen=null;persist();renderMyPlans();toast("Removed from your plans");return}
+  const rm=ev.target.closest("[data-mprm]");if(rm){goingSet.delete(rm.dataset.mprm);ui.mpOpen=null;persist();renderMyPlans();toast("Removed from your plans");const h2=document.querySelector("#myplans .mp-head h2");if(h2){h2.tabIndex=-1;try{h2.focus({preventScroll:true})}catch(e){}}return}
   const ra=ev.target.closest("[data-mprate]");if(ra){const id=ra.dataset.mprate;ensureHist(id);if(S.hist[id]){S.hist[id].r=ra.dataset.v;persist()}renderMyPlans();return}});
 document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{if(ui.plans){ui.plans=false;document.getElementById("tabplans").setAttribute("aria-pressed","false");document.body.dataset.view=ui.tab}},true));
 {const _r4=render;render=function(){if(ui.plans){renderMyPlans();return}_r4.apply(this,arguments);try{placeFooter()}catch(e){}}}
