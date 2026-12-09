@@ -38,7 +38,7 @@ const CTRY = [[/espagne|spanien|spain|argentin|mexi|chili|chile|colombi|kolumbie
 const langOfCountry = c => { c = String(c || "").toLowerCase().trim(); if (EN_COUNTRY.test(c)) return "en"; for (const [re, l] of CTRY) if (re.test(c)) return l; return ""; };
 /* subtitles as codes: "FR, DE" / "deutschen und französischen" / ["de","fr"] → "fr,de" */
 const subsOf = x => { const t = [].concat(x || []).join(" ").toLowerCase(); if (/pas de sous|aucun|keine|^\s*(non|none|nein|-)\s*$/.test(t)) return "";
-  return [...new Set(t.replace(/\bangl\.?/g, "anglais").replace(/\ben (?=fran|angl|allem|ital|espa)/g, "").split(/[\s,/+;-]+/).filter(w => w && !/^(und|et|and|mit|avec|untertiteln?|sous-titres?|sous-titrée?s?|st)$/.test(w)).map(langOf).filter(Boolean))].sort().join(","); };
+  return [...new Set(t.replace(/\bangl\b\.?/g, "anglais").replace(/\ben (?=fran|angl|allem|ital|espa)/g, "").split(/[\s,/+;-]+/).filter(w => w && !/^(und|et|and|mit|avec|untertiteln?|sous-titres?|sous-titrée?s?|st)$/.test(w)).map(langOf).filter(Boolean))].sort().join(","); };
 const genreEn = g => { const k = String(g || "").split(/[,/]/)[0].trim().toLowerCase(); return GENRE[k] || (k ? k[0].toUpperCase() + k.slice(1) : ""); };
 
 const cinemas = {}, films = new Map(), report = {};
@@ -188,7 +188,7 @@ async function riffraff() {
     const f = { t: ent(mv.name), k: genreEn((mv.genre || [])[0]), m: (+dur[1] || 0) * 60 + (+dur[2] || 0), d: ent(mv.description || "") };
     for (const s of lds.filter(j => j["@type"] === "ScreeningEvent")) {
       const subs = [].concat(s.subtitleLanguage || []), il = String(s.inLanguage || "").toLowerCase();
-      const ol = il === "ov" ? "" : langOf(il) || (il && il.length <= 3 ? il : ""); const sb = subsOf(subs);
+      const ol = il === "ov" || /^(mul|und|zxx)$/.test(il) ? "" : il === "gsw" ? "de" : langOf(il) || (il && il.length <= 3 ? il : ""); const sb = subsOf(subs);
       if (ol && ol !== "de") know(f.t, ol);
       const lang = ol === "en" ? "en" : il === "ov" || (ol && ol !== "de") || /\ben\b/.test(sb) ? (sb ? (ol || "ov") : "vo?") : null;
       const loc = String((s.location || {}).name || ""); const cin = /houdini/i.test(loc) ? "houdini" : "riffraff";
@@ -298,7 +298,8 @@ export async function run(write = true) {
       if (lang === "ov") lang = known || langOfCountry(country) || "ov";
       /* an unknown original that only carries the city's own subtitles ("fr" in Geneva, "de" in Zurich) is almost always a
          local film (a Swiss documentary in French, a Swiss-German comedy): treat it as local */
-      if (lang === "ov" && sb === (city === "ge" ? "fr" : "de")) lang = city === "ge" ? "fr" : "de";
+      const c1 = String(country || "").split(",")[0].trim();
+      if (lang === "ov" && sb === (city === "ge" ? "fr" : "de") && (city === "ge" ? /^(suisse|schweiz|france|frankreich|belgique|belgien)$/i : /^(suisse|schweiz|allemagne|deutschland|autriche|österreich)$/i).test(c1)) lang = city === "ge" ? "fr" : "de";
       if ((city === "ge" && lang === "fr" || city === "zh" && lang === "de") && !/\ben\b/.test(sb)) return null;
       return [cin, day, tm, lang, book, lang === "en" ? "" : sb]; }).filter(Boolean);
     if (!F.shows.length) continue;
