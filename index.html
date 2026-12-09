@@ -2243,8 +2243,8 @@ function qOk(e){if(!state.q)return true;const h=(e.title+" "+(e.titleEn||"")+" "
 function wantsDating(){return (S.likes||[]).includes("dating")}
 /* Owner, 9 Dec: a pub quiz or social hour "with optional tables for singles" (Social Circle x Tinder) is a social
    night first, so it shows for everyone; only nights that are about dating stay behind "Dating & singles". */
-const SOFT_SINGLES=/optional (matching|singles)|tables? for singles|singles? tables?|x tinder\b/i,SOCIAL_FIRST=/quiz|trivia|games?|padel|social hour|drinks|hike|bowling|karaoke|board ?games?|apéro|afterwork/i;
-function softSingles(e){return SOFT_SINGLES.test(e.title)&&SOCIAL_FIRST.test(e.title)&&!/speed ?dating|blind ?date/i.test(e.title)}
+const SOFT_SINGLES=/optional (matching|singles)|tables? for singles|singles? tables?/i,SOCIAL_FIRST=/quiz|trivia|games?|padel|social hour|drinks|hike|bowling|karaoke|board ?games?|apéro|afterwork/i;
+function softSingles(e){const t=String(e.title||"");return (SOFT_SINGLES.test(t)||/\bx tinder\b/i.test(t)&&!/singles?|dating|célib|\bdate\b/i.test(t))&&SOCIAL_FIRST.test(t)&&!/^\W*singles?\b|speed ?dating|blind ?date|célibataires?/i.test(t)}
 function isDating(e){if(e._dt==null&&softSingles(e))e._dt=false;if(e._dt==null)e._dt=/\bdating\b|\bsingles?\b|speed ?dating|matchmak|tinder|\bflirt|date my friend|célibataires?|single-?party|blind ?date|lock ?(and|&) ?key|single-?treff|singlebörse|single-?wander|single-?abend|kennenlernabend|solteros|rencontres? (entre |pour )?célib|apéro célib|meet your match|love ?(match|connect|lab)|dating app|\bü ?(30|40|50) party/i.test(e.title+" "+(e.titleOrig||"")+" "+String(e.desc||"").slice(0,200));return e._dt}
 function filterOk(e){return (wantsDating()||!isDating(e))&&inCity(e)&&(!state.rain||isIndoor(e))&&(!state.duo||isDuo(e))&&(state.cat==="all"||(state.cat==="chien"?(e.cat||[]).includes("chien"):window.OA&&OA.tags?OA.tags(e).has(state.cat):(e.cat||[]).includes(state.cat)))&&zoneOk(e)&&(state.energy==="all"||energyOf(e)===state.energy)&&(!state.free||e.free)&&(!state.going||goingSet.has(e.id))&&(!state.new||isNew(e))&&qOk(e)}
 /* "+ N more outside your interests" under each day (filled in by the Batch 11 block) */
@@ -3260,6 +3260,7 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
   const lname=l=>LNG[l]||String(l||"").toUpperCase();
   const subsTxt=s=>s&&s[3]!=="en"?(s[5]?String(s[5]).toUpperCase().replace(/,/g,"/")+" subs":s[3]==="sub"?"EN subs":""):"";
   const langLbl=(l,s)=>l==="en"?"English":[lname(l),subsTxt(s||[0,0,0,l])].filter(Boolean).join(" · ");
+  window.OA_FILMLANG=(l,sb)=>langLbl(l,[0,0,0,l,"",sb||""]); /* the Plan's film cards use the same words */
   const langKey=s=>s[3]==="sub"?"ov":s[3];
   let cineLang="all";try{cineLang=localStorage.getItem("oa-cinelang")||"all"}catch(e){}
   const langOk=s=>cineLang==="all"||langKey(s)===cineLang;
@@ -3534,7 +3535,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
       title:f.t,day,dayEnd:day,when:DAYNAMES[dow(day)].slice(0,3)+" "+(+day.slice(8))+" · "+tm+(end?"–"+end:""),
       place:(c.n||"")+(c.q?", "+c.q:""),city:c.c||"ge",zone:c.c||"ge",cat:["culture"],kind:"Film",
       desc:String(f.d||""),price:"",url:book||c.u||"",geo:c.ll||null,indoor:true,book:true,
-      _lang:lang,_mins:run,_genre:f.k||"",_imdb:f.imdb||0,
+      _lang:lang,_subs:sh[5]||"",_mins:run,_genre:f.k||"",_imdb:f.imdb||0,
       _pk:"Film",_ptg:new Set(["film"]),_ptx:(f.t+" film cinema "+(f.k||"")).toLowerCase()};
     return e}
   /* Rebuild one screening from a plan id, so the detail sheet survives a re-render. */
@@ -3542,8 +3543,8 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     const f=((window.CINE||{}).films||[]).find(x=>x.id===fid);if(!f)return null;
     const sh=(f.shows||[]).find(x=>x[0]+"|"+x[1]+"|"+x[2]===k.split("|").slice(1).join("|"));
     return sh?filmEv(f,sh):null}
-  /* One row per film per slot — the best showtime that fits: English original ahead of English
-     subtitles, then the earliest. Offering every screening would bury everything else, since one
+  /* One row per film per slot — the best showtime that fits: English original ahead of other
+     languages with subtitles, then the earliest. Offering every screening would bury everything else, since one
      film can run a dozen times across three cinemas on the same evening. */
   /* A showtime already in My plans wins outright — otherwise the Plan would offer a different
      showtime of a film she has already booked, and "＋ My plans" would add it a second time. */
@@ -3608,7 +3609,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   function why(e){const p=PICKS().find(x=>x.id===e.id);if(p&&p.why)return p.why;let d=String(e.desc||"").replace(/^Age range:[^.]*\.\s*/,"").replace(/\s+/g," ").trim();if(!d)return "";const m=d.match(/^(.{40,150}?[.!?])(\s|$)/);d=m?m[1]:d.slice(0,140)+(d.length>140?"…":"");return d}
   function meta(e){if(e.hike){const h=e.hike.hike;return "Hike · "+hm(h.min)+" · "+h.km+" km · ↑ "+h.up+" m · 🐕 · GPX"}
     if(e.film)return [e._genre||"Film",(e.when.split(" · ")[1]||""),String(e.place||"").split(",")[0],
-      e._lang==="en"?"English":"EN subs",e._mins?hm(e._mins):"",e._imdb?"IMDb "+e._imdb.toFixed(1):""].filter(Boolean).join(" · ");
+      OA_FILMLANG(e._lang,e._subs),e._mins?hm(e._mins):"",e._imdb?"IMDb "+e._imdb.toFixed(1):""].filter(Boolean).join(" · ");
     const t=(e.when||"").replace(/^[A-Z][a-z]{2} \d{1,2} · /,"");const pl=String(e.place||"").split(",")[0];let k="";try{k=gloss(e).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/ · free| · 🌧 outdoors/g,"")}catch(x){}
     return [k,t,pl,e.free?"free":(e.price&&!/^\s*$/.test(e.price)&&e.price.length<18?e.price:"")].filter(Boolean).join(" · ")+((e.cat||[]).includes("chien")&&hasDog()?" · 🐕":"")}
   function card(r,ctx){const s=r.s,w=wx(s.d,s.k);const wtx=r._short?"":w?(w.r>=50?"🌧 ":w.r>=25?"⛅ ":"☀️ ")+w.t+"° · 💧"+w.r+"%":"";
@@ -3935,6 +3936,9 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     [/\bperformance\b|\bperf\b/i,"Stage show"],
     [/late night shopping|shopping night/i,"Shopping night"],
     [/language exchange|[ée]change linguistique|tandem|\blingo|sprach(?:caf|tandem)|(?:french|english|german|spanish|russian|italian)["”]?\s+(?:conversation|practice)|practi[cs]e \w+ language|conversation (?:en|in) /i,"Language exchange"],
+    /* a quiz or social hour with optional singles tables is still a quiz or a social night (owner, 9 Dec) */
+    [/^(?!\W*singles?\b)(?=.*(?:quiz|trivia))(?=.*(?:tables? for singles|optional (?:matching|singles)|x tinder))/i,"Quiz night"],
+    [/^(?!\W*singles?\b)(?=.*social hour)(?=.*x tinder)/i,"Social meetup"],
     [/speed ?dating|\bsingles?\b|c[ée]l(?:i)?bat|flirt|date my friend/i,"Singles event"],
     [/pub crawl/i,"Pub crawl"],
     [/pub quiz|quiz night|\bquiz\b|trivia|blind test/i,"Quiz night"],

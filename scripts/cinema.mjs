@@ -17,7 +17,7 @@ const DAYS = [...Array(8)].map((_, i) => { const d = new Date(tz); d.setDate(d.g
 const ent = s => String(s || "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;|&#8217;/g, "’").replace(/&quot;/g, '"').replace(/&eacute;/g, "é").replace(/&egrave;/g, "è").replace(/&[a-z]+;/g, " ");
 const txt = s => ent(String(s || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-const EN_COUNTRY = /^(etats-unis|états-unis|usa|royaume-uni|grande-bretagne|grossbritannien|vereinigtes königreich|vereinigte staaten|irlande|irland|australie|australien|nouvelle-zélande|neuseeland|uk|united states|united kingdom|ireland|australia|new zealand)$/i;
+const EN_COUNTRY = /^(etats-unis|états-unis|usa|royaume-uni|grande-bretagne|grossbritannien|vereinigtes königreich|vereinigte staaten|irlande|irland|australie|australien|nouvelle-zélande|neuseeland|canada|kanada|uk|united states|united kingdom|ireland|australia|new zealand)$/i;
 const GENRE = { "action": "Action", "aventure": "Adventure", "abenteuer": "Adventure", "animation": "Animation", "biographie": "Biopic", "biografie": "Biopic", "comédie": "Comedy", "komödie": "Comedy", "comédie dramatique": "Comedy drama", "tragikomödie": "Comedy drama", "documentaire": "Documentary", "dokumentation": "Documentary", "dokumentarfilm": "Documentary", "drame": "Drama", "drama": "Drama", "fantastique": "Fantasy", "fantasy": "Fantasy", "horreur": "Horror", "horror": "Horror", "policier": "Crime", "krimi": "Crime", "romance": "Romance", "liebesfilm": "Romance", "science-fiction": "Sci-fi", "sci-fi": "Sci-fi", "thriller": "Thriller", "famille": "Family", "familie": "Family", "familienfilm": "Family", "musical": "Musical", "musique": "Music film", "musik": "Music film", "historique": "Period drama", "historie": "Period drama", "guerre": "War", "kriegsfilm": "War", "western": "Western", "mystery": "Mystery", "court métrage": "Shorts", "kurzfilm": "Shorts", "opéra": "Opera", "oper": "Opera" };
 /* the spoken language, from what a cinema writes: a language name (French or German), a Swiss code ("Sp/d/f"),
    or failing that the film's first country */
@@ -37,7 +37,8 @@ const CTRY = [[/espagne|spanien|spain|argentin|mexi|chili|chile|colombi|kolumbie
   [/tchéqu|tschechi|czech/, "cs"], [/finlande|finnland|finland/, "fi"], [/islande|island\b|iceland/, "is"], [/liban|libanon|lebanon|égypte|ägypten|egypt|maroc|marokko|morocco|tunisie|tunesien|tunisia|algérie|algerien|algeria|syrie|syrien|syria|palestin|jordan|irak|iraq|arabie|saudi/, "ar"]];
 const langOfCountry = c => { c = String(c || "").toLowerCase().trim(); if (EN_COUNTRY.test(c)) return "en"; for (const [re, l] of CTRY) if (re.test(c)) return l; return ""; };
 /* subtitles as codes: "FR, DE" / "deutschen und französischen" / ["de","fr"] → "fr,de" */
-const subsOf = x => [...new Set([].concat(x || []).join(" ").toLowerCase().split(/[\s,/+;]+/).filter(w => w && !/^(und|et|and|mit|avec|untertiteln?|sous-titres?|st)$/.test(w)).map(langOf).filter(Boolean))].join(",");
+const subsOf = x => { const t = [].concat(x || []).join(" ").toLowerCase(); if (/pas de sous|aucun|keine|^\s*(non|none|nein|-)\s*$/.test(t)) return "";
+  return [...new Set(t.replace(/\bangl\.?/g, "anglais").replace(/\ben (?=fran|angl|allem|ital|espa)/g, "").split(/[\s,/+;-]+/).filter(w => w && !/^(und|et|and|mit|avec|untertiteln?|sous-titres?|sous-titrée?s?|st)$/.test(w)).map(langOf).filter(Boolean))].sort().join(","); };
 const genreEn = g => { const k = String(g || "").split(/[,/]/)[0].trim().toLowerCase(); return GENRE[k] || (k ? k[0].toUpperCase() + k.slice(1) : ""); };
 
 const cinemas = {}, films = new Map(), report = {};
@@ -93,9 +94,8 @@ async function pathe() {
     const info = await get(`${base}/show/${slug}?language=en`, true); if (!info || info.isMovie === false) continue;
     const f = { t: info.title, k: (info.genres || [])[0] || "", m: info.duration || 0, dEn: info.synopsis || "" };
     for (const [d, x] of want) {
-      const ol = tagLang(x.tags); if (ol) know(f.t, ol);
       const st = await get(`${base}/show/${slug}/showtimes/cinema-pathe-balexert/${d}?language=en`, true) || [];
-      for (const s2 of st) { const p = pick(s2.version, s2.tags); if (p) add(f, cin, s2.time.slice(0, 10), s2.time.slice(11, 16), p.lang, s2.refCmd, "", p.sb); }
+      for (const s2 of st) { const p = pick(s2.version, s2.tags); if (p) { if (p.lang !== "ov") know(f.t, p.lang); add(f, cin, s2.time.slice(0, 10), s2.time.slice(11, 16), p.lang, s2.refCmd, "", p.sb); } }
     }
   }
 }
@@ -118,8 +118,9 @@ async function scala() {
           if (m[1] != null) { ver = m[1].trim(); subs = ""; }
           else if (m[2] != null) subs = m[2];
           else {
-            const sb = subsOf(subs), ol = langOfCountry(country);
-            const lang = ver !== "VO" && !/\ben\b/.test(sb) ? null : sb ? (ol || "ov") : "vo?";
+            /* VF is French audio (a French film or a dub): only with English subtitles, and then it is French */
+            const sb = subsOf(subs);
+            const lang = ver === "VO" ? (sb ? "ov" : "vo?") : /\ben\b/.test(sb) ? "fr" : null;
             const day = m[4].slice(0, 4) + "-" + m[4].slice(4, 6) + "-" + m[4].slice(6, 8);
             add(f, cin, day, pad(m[5]) + ":" + m[6], lang, m[3], country, sb);
           }
@@ -145,7 +146,7 @@ async function grutli() {
     const M = meta[link];
     const ol = langOf(String(M.lang).split(/[,/ ]/)[0]); if (ol) know(t, ol);
     const sb = subsOf(M.subs), vo = !M.ver || /^vo/i.test(M.ver);
-    const lang = !vo ? null : sb ? (ol || "ov") : ol === "en" ? "en" : null;
+    const lang = !vo ? (/\ben\b/.test(sb) ? "fr" : null) : sb ? (ol || "ov") : ol === "en" ? "en" : null;
     for (const s of w.matchAll(/href="([^"]*)"[^>]*>\s*<span class="date-display-single"[^>]*content="(\d{4}-\d\d-\d\d)T(\d\d:\d\d)/g)) add({ t, k: M.k, m: M.m, d: M.d }, "grutli", s[2], s[3], lang, s[1], "", sb);
   }
 }
@@ -162,9 +163,12 @@ async function arena() {
       for (const sc of blk.split('class="schedule-container"').slice(1)) {
         const tip = (sc.match(/uk-tooltip="title:\s*([^;"]*)/) || [])[1] || "";
         /* "Spanische Version mit deutschen und französischen Untertiteln", "Englische Version", "Deutsche Version" */
-        const vm = tip.match(/^\s*(\S+) Version(?: mit (.*?) Untertiteln)?/i); const ol = vm ? langOf(vm[1]) || (/^hindi/i.test(vm[1]) ? "hi" : "") : "";
-        const sb = vm ? subsOf(vm[2]) : ""; if (ol) know(f.t, ol);
-        const lang = !vm || !ol ? null : ol === "en" ? "en" : sb ? ol : null;
+        /* the German dub ("Deutsche Version") is usually listed first, so only subtitled or English versions say what the
+           original language is; "Originalversion mit englischen Untertiteln" has no language name at all */
+        const vm = tip.match(/^\s*(?:(\S+) )?(?:Original)?version(?: mit (.*?) Untertiteln)?/i);
+        const ol = vm ? (vm[1] ? langOf(vm[1].replace(/^originale?/i, "")) : "") : ""; const sb = vm ? subsOf(vm[2]) : "";
+        const lang = !vm ? null : ol === "en" ? "en" : sb ? (ol || "ov") : null;
+        if (lang && lang !== "ov") know(f.t, lang);
         for (const t of sc.matchAll(/uk-text-large">(\d\d:\d\d)</g)) add(f, "arena-sihlcity", d, t[1], lang, tm[1], "", sb);
       }
     }
@@ -184,8 +188,8 @@ async function riffraff() {
     const f = { t: ent(mv.name), k: genreEn((mv.genre || [])[0]), m: (+dur[1] || 0) * 60 + (+dur[2] || 0), d: ent(mv.description || "") };
     for (const s of lds.filter(j => j["@type"] === "ScreeningEvent")) {
       const subs = [].concat(s.subtitleLanguage || []), il = String(s.inLanguage || "").toLowerCase();
-      const ol = il === "ov" ? langOfCountry(country) : langOf(il); if (ol && il !== "ov") know(f.t, ol);
-      const sb = subsOf(subs);
+      const ol = il === "ov" ? "" : langOf(il) || (il && il.length <= 3 ? il : ""); const sb = subsOf(subs);
+      if (ol && ol !== "de") know(f.t, ol);
       const lang = ol === "en" ? "en" : il === "ov" || (ol && ol !== "de") || /\ben\b/.test(sb) ? (sb ? (ol || "ov") : "vo?") : null;
       const loc = String((s.location || {}).name || ""); const cin = /houdini/i.test(loc) ? "houdini" : "riffraff";
       const sd = String(s.startDate || ""); add(f, cin, sd.slice(0, 10), sd.slice(11, 16), lang, s.url || s.offers?.url, country, sb);
