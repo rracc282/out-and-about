@@ -458,3 +458,19 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   region by postcode, then map position, then the address's last part; rows open via focusEvent are never hidden; region chips (ge → Geneva / Lausanne & Montreux; zh → Zurich / Basel & Bern; both → all four; remembered in
   `oa-bkreg`), town after the type ("Concert · Lausanne"), "Sold out" tag. `isBigName` (highlighted rows) also
   covers St. Jakobshalle and Vaudoise aréna. Cache oa-v101.
+
+## Batch 17 (branch `batch-17`, owner 9 Dec) · subtitled films, language filter, social quiz nights
+- **Cinema** (`scripts/cinema.mjs`). Owner: "add foreign films with subtitles only and a filter by language" (she
+  wanted La bola negra: Spanish, FR/DE subs). Kept now: original version in English, or any original with subtitles.
+  Dropped: dubbed screenings, and local films without English subtitles (French in Geneva, German in Zurich; an
+  unknown original whose only subtitles are the city's own language counts as local). Show tuple is now
+  `[cinema, day, time, lang, bookUrl, subs]`: `lang` = spoken language code ("en", "es", "ja"…, "ov" if unknown),
+  `subs` = "fr,de". Language comes from: Pathé tags ("Anglais", "Coréen") + version ("it-sub-fr", "sub-fr", bare
+  "fr" = French audio, skipped); Scala VO/VF + "Sous-titres" + country; Grütli "Langue du film"; Arena tooltips
+  ("Spanische Version mit deutschen … Untertiteln"); Riffraff inLanguage/subtitleLanguage/country; Filmpodium codes
+  ("Sp/d/f"). Helpers: `langOf`, `subsOf`, `langOfCountry`.
+- **App**: cinema rows say "Spanish", times say "Spanish · FR/DE subs"; language chips (All, English first, then by
+  number of screenings; remembered in `oa-cinelang`). Old data with "sub" still reads as "Original version".
+- **Dating filter**: `softSingles(e)`: a quiz / games / social hour / padel night "with optional singles tables" or
+  "x Tinder" is a social night and shows for everyone; speed dating and singles parties stay behind "Dating & singles".
+  Both `isDating` and its later wrapper check it first. Cache oa-v104.

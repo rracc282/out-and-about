@@ -290,8 +290,11 @@ export async function run(write = true) {
     const known = L && L !== "other" ? L : "";
     F.shows = F.shows.map(x => { let [cin, day, tm, lang, book, country, sb] = x;
       if (lang === "vo?") { if (known === "en" || (!known && langOfCountry(country) === "en")) lang = "en"; else return null; }
-      if (lang === "ov") lang = known || langOfCountry(country) || "ov";
       const city = (cinemas[cin] || {}).c;
+      if (lang === "ov") lang = known || langOfCountry(country) || "ov";
+      /* an unknown original that only carries the city's own subtitles ("fr" in Geneva, "de" in Zurich) is almost always a
+         local film (a Swiss documentary in French, a Swiss-German comedy): treat it as local */
+      if (lang === "ov" && sb === (city === "ge" ? "fr" : "de")) lang = city === "ge" ? "fr" : "de";
       if ((city === "ge" && lang === "fr" || city === "zh" && lang === "de") && !/\ben\b/.test(sb)) return null;
       return [cin, day, tm, lang, book, lang === "en" ? "" : sb]; }).filter(Boolean);
     if (!F.shows.length) continue;
