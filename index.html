@@ -739,7 +739,7 @@ body[data-view="plans"] #picks,body[data-view="plans"] .searchrow,body[data-view
 .mp-next .mp-pl{opacity:.85;font-size:14px}
 .mp-next .mp-acts{margin-top:12px}
 .mp-next .mp-unplan{display:block;min-height:44px;margin:4px 0 -8px;padding:0;background:none;border:0;color:var(--band-ink);opacity:.85;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.mp-more{margin:4px 0 16px;color:var(--muted);font-size:14px}
+.mp-more{margin:4px 0 16px;color:var(--muted);font-size:14px}.mp-more .linkbtn{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
 .mp-next .mp-acts a,.mp-next .mp-acts button{border-color:rgba(255,255,255,.45)!important;color:var(--band-ink)!important;background:transparent!important}
 .mp-list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
 .mp-day{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px 4px;background:var(--bg)}
@@ -3243,7 +3243,7 @@ document.addEventListener("click",ev=>{if(!ui.plans)return;
   if(ev.target.closest("[data-mpexplore]")){const b=document.querySelector('nav.tabs [data-tab="this"]');if(b)b.click();return}
   const tr=ev.target.closest("[data-mptrip]");if(tr){openPlans(false);ui.tab="trips";ui.tripOpen=tr.dataset.mptrip;render();try{renderTrips()}catch(e){}const t=document.getElementById("trip-"+tr.dataset.mptrip);if(t)setTimeout(()=>t.scrollIntoView({block:"start"}),60);return}
   const trm=ev.target.closest("[data-mptriprm]");if(trm){const [id,d]=trm.dataset.mptriprm.split("|");const ds=tripDates(id).filter(x=>x!==d);if(ds.length)S.trips[id]=ds;else delete S.trips[id];ui.mpOpen=null;persist();renderMyPlans();toast("Removed from your plans");return}
-  const rm=ev.target.closest("[data-mprm]");if(rm){goingSet.delete(rm.dataset.mprm);ui.mpOpen=null;persist();renderMyPlans();toast("Removed from your plans");return}
+  const rm=ev.target.closest("[data-mprm]");if(rm){goingSet.delete(rm.dataset.mprm);ui.mpOpen=null;persist();renderMyPlans();toast("Removed from your plans");const h2=document.querySelector("#myplans .mp-head h2");if(h2){h2.tabIndex=-1;try{h2.focus({preventScroll:true})}catch(e){}}return}
   const ra=ev.target.closest("[data-mprate]");if(ra){const id=ra.dataset.mprate;ensureHist(id);if(S.hist[id]){S.hist[id].r=ra.dataset.v;persist()}renderMyPlans();return}});
 document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("click",()=>{if(ui.plans){ui.plans=false;document.getElementById("tabplans").setAttribute("aria-pressed","false");document.body.dataset.view=ui.tab}},true));
 {const _r4=render;render=function(){if(ui.plans){renderMyPlans();return}_r4.apply(this,arguments);try{placeFooter()}catch(e){}}}
