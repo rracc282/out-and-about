@@ -1,0 +1,8 @@
+pathe_shows https://www.pathe.ch/api/cinema/cinema-pathe-balexert/shows?language=en
+pathe_bola https://www.pathe.ch/api/show/la-bola-negra-54506?language=en
+pathe_bola_st https://www.pathe.ch/api/show/la-bola-negra-54506/showtimes/cinema-pathe-balexert/2026-12-16?language=en
+scala_today https://les-scala.ch/fr/a-l-affiche?dDate=2026-12-09
+scala_soon https://les-scala.ch/fr/prochainement
+grutli https://www.cinemas-du-grutli.ch/programme
+arena_today https://www.arena.ch/de/sihlcity/programm/tickets-kaufen?StartDate=20261209
+riff https://www.riffraff-houdini.ch/de-ch/programm.html
