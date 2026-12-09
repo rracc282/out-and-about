@@ -474,3 +474,7 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
 - **Dating filter**: `softSingles(e)`: a quiz / games / social hour / padel night "with optional singles tables" or
   "x Tinder" is a social night and shows for everyone; speed dating and singles parties stay behind "Dating & singles".
   Both `isDating` and its later wrapper check it first. Cache oa-v104.
+- **My plans (owner, 9 Dec: "both show in the same page, a bit repetitive")**: the list under the "Next up" card skips
+  the plan already in the card (`rest = it.slice(1)`); with nothing else, one line "Nothing else planned yet" + a link
+  to Explore (`data-mpexplore`). The card got a quiet "Remove from my plans" link (`.mp-unplan`, events and films;
+  trips already had Remove in their body) and films got "Invite a friend" there too. Cache oa-v105.
