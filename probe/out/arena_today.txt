@@ -16,7 +16,7 @@
 	<link href="/templates/yootheme_arena/css/theme.9.css?1795508791" rel="stylesheet">
 	<link href="/media/plg_system_jcepro/site/css/content.min.css?86aa0286b6232c4a5b58f892ce080277" rel="stylesheet">
 
-        <script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"ERROR":"Fehler","MESSAGE":"Nachricht","NOTICE":"Hinweis","WARNING":"Warnung","SUCCESS":"Success","JCLOSE":"Schließen","JOK":"OK","JOPEN":"Öffnen"},"system.paths":{"root":"","rootFull":"https:\/\/www.arena.ch\/","base":"","baseFull":"https:\/\/www.arena.ch\/"},"csrf.token":"17304388d75387b40aa0560262fd052b"}</script>
+        <script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"ERROR":"Fehler","MESSAGE":"Nachricht","NOTICE":"Hinweis","WARNING":"Warnung","SUCCESS":"Success","JCLOSE":"Schließen","JOK":"OK","JOPEN":"Öffnen"},"system.paths":{"root":"","rootFull":"https:\/\/www.arena.ch\/","base":"","baseFull":"https:\/\/www.arena.ch\/"},"csrf.token":"abb0d345e7eb09d659dfcff6b459e901"}</script>
 	<script src="/media/system/js/core.min.js?5e71ff"></script>
 	<script src="/media/system/js/messages.min.js?5e71ff" type="module"></script>
 	<script src="/media/vendor/jquery/js/jquery.min.js?3.7.1"></script>

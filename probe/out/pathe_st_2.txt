@@ -1,0 +1,3 @@
+met-opera-2026-27-silent-night-52785 2027-03-20
+200
+[{"time":"2027-03-20 17:55:00","version":"sub-fr","tags":["Anglais","DEFAULT","metch"],"status":"available","reservabilityStart":"2026-05-19T10:52:03+02:00","reservabilityEnd":"2027-03-20T18:15:00+01:00","isMovie":false,"refCmd":"https:\/\/s.pathe.ch\/en\/VBALS242849\/booking","auditoriumName":"Balexert 3","auditoriumCapacity":"390","endTime":"2027-03-20 21:15:00","specialShowtimeDetails":null}]
