@@ -1,0 +1,1777 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<base href="https://les-scala.ch" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Cinémas Les Scala - Le City - Le Nord-Sud à Genève : Films à l&#039;affiche, avant-premières, réservations en ligne</title>
+
+
+
+
+<meta name="keywords" content="les scala, le city, cinéma, cinema, cinéma indépendant, Genève, geneve, Cinepass, Ciné Pass, Cinépass, horaires, avant-première, événement, cinéma d&#039;auteur, film indépendant, débat, programme, programmation, séance, seance" lang="fr" /><meta name="description" content="Découvrez toutes les prochaines sorties cinémas." lang="fr" />
+	
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cinémas Les Scala - Le City - Le Nord-Sud à Genève : Films à l&#039;affiche, avant-premières, réservations en ligne" />
+<meta property="og:description" content="Découvrez toutes les prochaines sorties cinémas." />
+<meta property="og:url" content="https://les-scala.ch/fr/prochainement" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://les-scala.ch/img/logo_oeil_2.png" />
+<meta property="og:image:url" content="https://les-scala.ch/img/logo_oeil_2.png" />
+<meta name="twitter:image" content="https://les-scala.ch/img/logo_oeil_2.png" />
+	
+<link href="//les-scala.ch/fr/prochainement" rel="canonical" />
+<link href="//les-scala.ch/fr/prochainement" hreflang="fr" rel="alternate" />
+<meta property="og:site_name" content="Les Scala" />
+<meta name="twitter:title" content="Cinémas Les Scala - Le City - Le Nord-Sud à Genève : Films à l&#039;affiche, avant-premières, réservations en ligne" />
+<meta name="twitter:description" content="Découvrez toutes les prochaines sorties cinémas." />
+<meta name="twitter:url" content="https://les-scala.ch/fr/prochainement" />
+<link rel="icon" type="image/png" href="/img/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg" />
+<link rel="shortcut icon" href="/img/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Les Scala" />
+<link rel="manifest" href="/img/favicon/site.webmanifest" />
+
+
+<link href="/css/scala_all.min.css?ck=1794305882" rel="stylesheet" type="text/css" /><script src="/js/scala_all.min.js?ck=1794305882"></script>
+	
+	
+<script>
+	
+	
+window.addEventListener("load", function(){
+window.cookieconsent.initialise({
+  "palette": {
+	"popup": {
+	  "background": "#413996",
+	  "text":"#fff"
+	},
+	"button": {
+	  "background": "#ffffff",
+	  "text":"#413996"
+	}
+  },
+  "theme": "classic",
+  "content": {
+	"message": "Notre site utilise des cookies uniquement à des fins statistiques. En naviguant sur notre site sans bloquer les cookies vous en acceptez l’utilisation. Nous ne stockons pas de donnée personnelle vous concernant ni ne les communiquons à des tiers.",
+	"dismiss": "OK",
+	"link": "Plus d'information",
+	"href": "http://www.les-scala.ch/fr/cookie"
+  }
+})});
+</script>	
+	
+	
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DSY9G4KP2W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-DSY9G4KP2W');
+</script>
+
+<noscript><style>.lazy[data-bg]{background-image:var(--scala-bg)}</style></noscript>
+</head>
+<body >
+
+ 
+<div id="header" class="no-mobile">
+
+
+	<div class="inside">
+    <div id="logo"><a href="/fr/home-page"><img src="../img/logo.svg" width="402"  alt="Cinémas Les Scala - Le City - Le Nord-Sud à Genève : Films à l'affiche, avant-premières, réservations en ligne" border="0"/></a></div>
+     <div id="menu_top">
+     <ul class="menu_top">
+                
+                    <li class="menutop first "><a class="menutop first " href="/fr/ecoles" >Écoles</a></li>
+                 
+                
+                    <li class="menutop  "><a class="menutop  " href="/fr/newsletter" >Newsletter</a></li>
+                 
+                
+                    <li class="menutop  "><a class="menutop  " href="/fr/archives" >Archives</a></li>
+                 
+                
+                    <li class="menutop   last"><a class="menutop   last" href="/fr/liens" >Liens</a></li>
+                 
+               <li><a class="icon_menu_top" href="https://instagram.com/cinemalesscala/" target="_blank"><img loading="lazy" src="/img/picto_instagram.svg"  height="16" border="0" /></a></li>
+              
+                <li><a class="icon_menu_top" href="https://www.facebook.com/CinemaLesScalaGeneve/" target="_blank"><img loading="lazy" src="/img/picto_facebook.svg"  height="16" border="0" /></a></li>
+       
+</ul>
+     </div>
+
+    </div>
+    
+    <div id="menu_barre">
+    
+    <div class="inside">
+    <ul class="menu">
+                
+                    <li class="menu first "><a class="menu first " href="/fr/a-l-affiche" >À l’affiche</a></li>
+                 
+                
+                    <li class="menu   current_menu"><a class="menu   current_menu" href="/fr/prochainement" >Prochainement</a></li>
+                 
+                
+                    <li class="menu  "><a class="menu  " href="/fr/evenements" >Événements</a></li>
+                 
+                
+                    <li class="menu  "><a class="menu  " href="/fr/infos-pratiques" >Infos pratiques</a></li>
+                 
+                
+                    <li class="menu   last whatson"><a class="menu   last whatson" href="/fr/what-s-on" >What’s on</a></li>
+                 
+    
+</ul>
+     <div id="mysearch"><form><div class="input_container"><ul id="myfilm_list_id"></ul><input type="text" id="myfilm_id"  placeholder="Rechercher un film" autocomplete="off"></div></form></div>
+    </div>
+    
+    </div>
+    
+    
+</div>
+
+
+
+<div id="headermobile" class="mobile"><a href="/fr/home-page"><img src="/img/logo_mobile.svg" height="40" alt="" id="mobilelogo" border="0" style="margin-top: 10px" /></a><a href="#" id="mobilemenubtn"><img src="/img/icone_menu.svg"  height="20" border="0" /></a></div>
+
+<div id="content" class="inside">
+	
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  style="background-image:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k4t1d59n19t4ukf4gcapk1a364.jpg&amp;sx=0&amp;sy=0&amp;sw=1470&amp;sh=927&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/casablanca?dDate=2026-12-09">Casablanca</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 10 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#005a64">
+<a href="/fr/evenements?eventsID=885">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p><strong>Réalisé par </strong>Michael Curtiz</br><strong>Avec </strong>Humphrey Bogart, Ingrid Bergman, Paul Henreid, Madeleine Lebeau</br></p><p class="film_duree">Drame / 1h42  /  Etats-Unis</p>
+
+<p>A Casablanca, pendant la Seconde Guerre mondiale, le night-club le plus couru de la ville est tenu par Rick Blaine, un Am&eacute;ricain en exil. Lorsque Rick voit d&eacute;barquer un soir le dissident politique Victor Laszlo et son &eacute;pouse Ilsa, quelle n'est pas sa surprise de retrouver dans ces circonstances le grand amour de sa vie...</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/casablanca?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  style="background-image:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k4o2koo51jr41bmq2hn1pth1ts4.jpg&amp;sx=0&amp;sy=64&amp;sw=1600&amp;sh=1007&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205098" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/mariage-au-gout-dorange?dDate=2026-12-09">Mariage au goût d'orange</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 16 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#413996">
+<a href="/fr/evenements?eventsID=893">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p><strong>Réalisé par </strong>Christophe Honoré</br><strong>Avec </strong>Adèle Exarchopoulos, Vincent Lacoste, Paul Kircher, Alban Lenoir</br></p><p class="film_duree">Comédie dramatique / 1h55  /  France</p>
+
+<p>La fratrie Puig comprend sept enfants. Et c&rsquo;est aujourd&rsquo;hui qu&rsquo;on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le p&egrave;re n&rsquo;assiste pas aux noces, il a &eacute;t&eacute; banni de la famille. Les fr&egrave;res et les s&oelig;urs eux sont tous l&agrave;, heureux de se retrouver. Jacques va &eacute;pouser Martine.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/mariage-au-gout-dorange?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k4o340slqlp1taishnfb71vum4.jpg&amp;sx=174&amp;sy=0&amp;sw=1426&amp;sh=900&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k4o340slqlp1taishnfb71vum4.jpg&amp;sx=174&amp;sy=0&amp;sw=1426&amp;sh=900&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205100" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/la-bola-negra?dDate=2026-12-09">La Bola Negra</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 16 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Javier Calvo, Javier Ambrossi</br><strong>Avec </strong>Guitarricadelafuente, Miguel Bernardeau, Carlos González</br></p><p class="film_duree">Drame / 2h39  /  Espagne,  France</p>
+
+<p>Trois jeunes hommes en Espagne, trois &eacute;poques: en 1937, le soldat Sebasti&aacute;n garde Rafael, un prisonnier r&eacute;publicain, et se sent attir&eacute; par lui. En 1932, Carlos se voit refuser l'acc&egrave;s &agrave; un casino hupp&eacute; en raison de rumeurs concernant son amour pour les hommes.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/la-bola-negra?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b169619737c4.jpg&amp;sx=0&amp;sy=54&amp;sw=3000&amp;sh=1892&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b169619737c4.jpg&amp;sx=0&amp;sy=54&amp;sw=3000&amp;sh=1892&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205210" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/le-poisson-arc-en-ciel?dDate=2026-12-09">Le poisson Arc-en-ciel</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 16 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Florian Moch</br></p><p class="film_duree">Animation / 1h08  /  Suisse</p>
+
+<p>Avec ses &eacute;cailles chatoyantes, Arc-en-ciel est le plus beau poisson des oc&eacute;ans. Lorsqu&rsquo;un jour il perd l&rsquo;une de ses pr&eacute;cieuses &eacute;cailles scintillantes, le Petit poisson bleu l&rsquo;accompagne dans les profondeurs de l&rsquo;oc&eacute;an pour la retrouver. Un voyage maritime plein d&rsquo;aventures commence...</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/le-poisson-arc-en-ciel?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af3277d986b8.jpg&amp;sx=0&amp;sy=7&amp;sw=1500&amp;sh=946&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af3277d986b8.jpg&amp;sx=0&amp;sy=7&amp;sw=1500&amp;sh=946&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205163" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/le-fils-ideal-sheep-in-the-box?dDate=2026-12-09">Le fils idéal (Sheep in the box)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 23 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Hirokazu Kore-eda</br><strong>Avec </strong>Haruka Ayase, Daigo Yamamoto, Rimu Kuwaki</br></p><p class="film_duree">Drame / 2h06  /  Japon</p>
+
+<p>&Agrave; la suite de la perte tragique de leur jeune fils, un couple tente de surmonter son deuil en accueillant chez lui un robot humano&iuml;de totalement identique &agrave; celui-ci. &Agrave; mesure que cet &ecirc;tre artificiel s&rsquo;int&egrave;gre &agrave; leur quotidien, la fronti&egrave;re entre l&rsquo;humain et la machine s&rsquo;estompe, faisant autant rena&icirc;tre l&rsquo;espoir que les blessures enfouies.<span class="Apple-converted-space">&nbsp;</span></p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/le-fils-ideal-sheep-in-the-box?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4s24b3hkpvue5omvs179r4.jpg&amp;sx=0&amp;sy=0&amp;sw=1600&amp;sh=1011&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4s24b3hkpvue5omvs179r4.jpg&amp;sx=0&amp;sy=0&amp;sw=1600&amp;sh=1011&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=204848" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/opera-passion-casse-noisette-royal-ballet-opera-2026?dDate=2026-12-09">Opéra Passion : Casse-Noisette (Royal Ballet & Opera 2026)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 28 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#9e1a1b">
+<a href="/fr/evenements?eventsID=853">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p></p><p class="film_duree">Ballet / 2h20 </p>
+
+<p>Lors d&rsquo;une f&ecirc;te de No&euml;l au coin du feu, la jeune Clara rencontre le myst&eacute;rieux magicien Drosselmeyer, qui lui offre une figurine de casse-noisette. Apr&egrave;s le d&eacute;part des invit&eacute;s, alors que la maison est assoupie, Clara se faufile dans le salon pour chercher sa figurine. &Agrave; sa place, elle trouve Drosselmeyer, qui l&rsquo;embarque dans un p&eacute;riple magique au c&oelig;ur d&rsquo;un monde enchant&eacute; : des paysages fantastiques entre bourrasques de neige et friandises scintillantes o&ugrave; les jouets prennent vie et la magie ne s&rsquo;endort jamais.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/opera-passion-casse-noisette-royal-ballet-opera-2026?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k66ctrv11nme1gd51m9h30l162v4.jpg&amp;sx=0&amp;sy=0&amp;sw=656&amp;sh=414&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k66ctrv11nme1gd51m9h30l162v4.jpg&amp;sx=0&amp;sy=0&amp;sw=656&amp;sh=414&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205142" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/you-can-see-everything?dDate=2026-12-09">You Can See Everything</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 30 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Nathan Fielder, Lance Oppenheim</br><strong>Avec </strong>Elizabeth Holmes, Nathan Fielder, Lance Oppenheim</br></p><p class="film_duree">Documentaire / 2h55  /  Etats-Unis</p>
+
+<p>Trente-quatre jours avant son incarc&eacute;ration, Elizabeth Holmes, ancienne figure de la Silicon Valley et fondatrice d&eacute;chue de Theranos, condamn&eacute;e &agrave; plus de onze ans de prison pour avoir escroqu&eacute; ses investisseurs, invite une &eacute;quipe &agrave; filmer son quotidien.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/you-can-see-everything?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af3286a7a54b.jpg&amp;sx=0&amp;sy=47&amp;sw=3000&amp;sh=1893&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af3286a7a54b.jpg&amp;sx=0&amp;sy=47&amp;sw=3000&amp;sh=1893&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205145" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/les-coeurs-affames-succedera-questa-notte?dDate=2026-12-09">Les coeurs affamés (Succederà questa notte)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 30 décembre</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Nanni Moretti</br><strong>Avec </strong>Nanni Moretti, Louis Garrel, Jasmine Trinca</br></p><p class="film_duree">Drame / 1h43  /  Italie,  France,  Espagne</p>
+
+<p>Lorsque Matteo s&rsquo;installe &agrave; Rome, sa compagne le quitte et le laisse seul avec leur fils. Au m&ecirc;me moment, Greta revient en Italie. Peu avant le mariage de Greta, leurs chemins se croisent par hasard et un d&eacute;sir inavou&eacute; na&icirc;t entre eux. Pendant sept ans, leurs vies suivent des trajectoires parall&egrave;les, jusqu&rsquo;au jour o&ugrave; ils se retrouvent.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/les-coeurs-affames-succedera-questa-notte?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b191d84a6dfd.jpg&amp;sx=0&amp;sy=0&amp;sw=654&amp;sh=413&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b191d84a6dfd.jpg&amp;sx=0&amp;sy=0&amp;sw=654&amp;sh=413&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205214" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/everest-the-other-side?dDate=2026-12-09">Everest : The Other Side</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 6 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Jimmy Chin, Elizabeth Chai Vasarhelyi</br><strong>Avec </strong>Hilaree Nelson, Jim Morrison, Mikey Schafer</br></p><p class="film_duree">Aventure / 1h55  /  Etats-Unis</p>
+
+<p>Les skieurs-alpinistes Jim Morrison et Hilaree Nelson sont li&eacute;s par leur sport et par leur relation amoureuse. Ils partagent un projet: gravir l'Everest par la face nord directe, puis la descendre &agrave; skis. Alors que des milliers de personnes ont atteint le sommet par l'ar&ecirc;te sud-est au N&eacute;pal personne n'a encore accompli la descente int&eacute;grale &agrave; skis.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/everest-the-other-side?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af329d6a2fae.jpg&amp;sx=391&amp;sy=9&amp;sw=2173&amp;sh=1369&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af329d6a2fae.jpg&amp;sx=391&amp;sy=9&amp;sw=2173&amp;sh=1369&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205164" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/mona-the-debut?dDate=2026-12-09">Mona (The Debut)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 13 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Jesse Eisenberg</br><strong>Avec </strong>Julianne Moore, Paul Giamatti, Halle Bailey</br></p><p class="film_duree">Comédie / 1h45  /  Etats-Unis</p>
+
+<p>Lorsque Mona Friedman d&eacute;croche un tout petit r&ocirc;le dans un th&eacute;&acirc;tre de quartier, cette femme au foyer discr&egrave;te et effac&eacute;e d&eacute;couvre un espace o&ugrave;, pour la premi&egrave;re fois, elle peut exister pleinement. Elle se prend au jeu avec une intensit&eacute; inattendue, jusqu&rsquo;&agrave; transformer ce petit r&ocirc;le en v&eacute;ritable combat personnel.<span class="Apple-converted-space">&nbsp;</span></p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/mona-the-debut?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af32a50895d1.jpg&amp;sx=20&amp;sy=34&amp;sw=3000&amp;sh=1892&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6af32a50895d1.jpg&amp;sx=20&amp;sy=34&amp;sw=3000&amp;sh=1892&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205165" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/viva?dDate=2026-12-09">Viva</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 13 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Aina Clotet</br><strong>Avec </strong>Aina Clotet, Naby Dakhli, Marc Soler</br></p><p class="film_duree">Comédie / 1h53  /  Espagne</p>
+
+<p>Nora, 40 ans fait un retour fracassant dans sa vie ! Sa carri&egrave;re d&eacute;colle, son mari, Tom, est plus amoureux que jamais, mais Max est beaucoup trop s&eacute;duisant &hellip; Cette renaissance la d&eacute;tourne d&rsquo;un combat qu&rsquo;elle pensait gagn&eacute;.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/viva?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b043f9b6f2a7.jpg&amp;sx=11&amp;sy=0&amp;sw=1600&amp;sh=1010&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b043f9b6f2a7.jpg&amp;sx=11&amp;sy=0&amp;sw=1600&amp;sh=1010&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205194" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/gentle-monster?dDate=2026-12-09">Gentle Monster</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 13 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Marie Kreutzer</br><strong>Avec </strong>Léa Seydoux, Jella Haase, Laurence Rupp</br></p><p class="film_duree">Drame / 1h55  /  Autriche,  France,  Allemagne</p>
+
+<p>Lucy et Philip sont heureux, ils viennent d&rsquo;emm&eacute;nager avec leur fils dans une maison de campagne pr&egrave;s de Munich. Un matin, leur vie bascule lorsque la police se pr&eacute;sente &agrave; leur domicile pour arr&ecirc;ter Philip et saisir ses ordinateurs. Boulevers&eacute;e, Lucy cherche la v&eacute;rit&eacute; sur son mari. Qui est-il r&eacute;ellement ? Doit-elle l&rsquo;&eacute;loigner de son fils ?</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/gentle-monster?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6afda045d0161.jpg&amp;sx=46&amp;sy=0&amp;sw=1828&amp;sh=1153&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6afda045d0161.jpg&amp;sx=46&amp;sy=0&amp;sw=1828&amp;sh=1153&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/barry-lyndon?dDate=2026-12-09">Barry Lyndon</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 14 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#005a64">
+<a href="/fr/evenements?eventsID=894">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p><strong>Réalisé par </strong>Stanley Kubrick</br><strong>Avec </strong>Ryan O'Neal, Marisa Berenson, Patrick Magee, Hardy Krüger</br></p><p class="film_duree">Drame,  Aventure / 3h05  /  Grande-Bretagne</p>
+
+<p>Le destin d'un jeune intrigant irlandais sans le sou, Barry Lyndon, dans la fastueuse soci&eacute;t&eacute; anglaise du XVIIIe si&egrave;cle. Son ascension sociale pleine d'audace et de perversit&eacute; apr&egrave;s avoir &eacute;pous&eacute; une lady qui lui apportera une fortune consid&eacute;rable et lui donnera un fils&hellip; Le magicien Stanley Kubrick convoque Ryan O&rsquo;Neal et Marisa Berenson pour&nbsp; un chef-d&rsquo;&oelig;uvre absolu, couronn&eacute; de quatre Oscars.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/barry-lyndon?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b000247051b5.jpg&amp;sx=98&amp;sy=5&amp;sw=1287&amp;sh=811&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b000247051b5.jpg&amp;sx=98&amp;sy=5&amp;sw=1287&amp;sh=811&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205182" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/le-faux-soir?dDate=2026-12-09">Le Faux Soir</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 20 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Michaël R. Roskam</br><strong>Avec </strong>Arieh Worthalter, Mélanie Thierry, Karim Leklou</br></p><p class="film_duree">Drame / 2h14  /  Belgique,  France</p>
+
+<p>1943. Les Nazis occupent la Belgique et confisquent le quotidien national Le Soir &agrave; ses propri&eacute;taires pour en faire leur outil de propagande. Alors qu&rsquo;il est interdit de comm&eacute;morer le 11 novembre, un groupe de r&eacute;sistants a une id&eacute;e folle : et si, pour remonter le moral des Belges, ils parvenaient &agrave; imprimer une fausse &eacute;dition du Soir.<span class="Apple-converted-space">&nbsp;</span></p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/le-faux-soir?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b04426ecb14e.jpeg&amp;sx=375&amp;sy=0&amp;sw=2504&amp;sh=1582&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b04426ecb14e.jpeg&amp;sx=375&amp;sy=0&amp;sw=2504&amp;sh=1582&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205196" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/bunker?dDate=2026-12-09">Bunker</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 27 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Florian Zeller</br><strong>Avec </strong>Penélope Cruz, Javier Bardem, Patrick Schwarzenegger</br></p><p class="film_duree">Drame / 1h58  /  France,  Espagne</p>
+
+<p>Un architecte de renom se voit proposer de concevoir, dans le plus grand secret, un bunker de survie pour un milliardaire convaincu que la fin du monde est proche. Tandis qu&rsquo;il se laisse s&eacute;duire par ce projet moralement ambigu, son &eacute;pouse commence &agrave; remettre en question leur mariage.<span class="Apple-converted-space">&nbsp;</span></p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/bunker?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d797f262e7.jpeg&amp;sx=0&amp;sy=0&amp;sw=2560&amp;sh=1615&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d797f262e7.jpeg&amp;sx=0&amp;sy=0&amp;sw=2560&amp;sh=1615&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205202" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/madame-serife?dDate=2026-12-09">Madame Serife</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 27 janvier</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Tareq Daoud</br><strong>Avec </strong>Nihal Koldas, Onur Gözeten, Selin Köseoglu</br></p><p class="film_duree">Comédie / 1h45  /  Suisse,  Turquie</p>
+
+<p>&Agrave; plus de 70 ans, Şerife se retrouve seule pour la premi&egrave;re fois de sa vie lorsque de son mari meurt. Inquiets pour elle, ses trois fils lui envoient son petit fils Onur en guise de chaperon. Mais loin de se morfondre, Şerife d&eacute;couvre le go&ucirc;t savoureux de la libert&eacute;.<span class="Apple-converted-space">&nbsp;</span></p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/madame-serife?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4tggii1fvnk8r10as1hdc1ong4.jpg&amp;sx=0&amp;sy=83&amp;sw=1600&amp;sh=1007&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4tggii1fvnk8r10as1hdc1ong4.jpg&amp;sx=0&amp;sy=83&amp;sw=1600&amp;sh=1007&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=204849" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/opera-passion-le-crepuscule-des-dieux-royal-ballet-opera-202?dDate=2026-12-09">Opéra Passion : Le crépuscule des Dieux (Royal Ballet & Opera 2027)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 3 février</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#9e1a1b">
+<a href="/fr/evenements?eventsID=854">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p></p><p class="film_duree">Opéra / 5h50 </p>
+
+<p>La tromperie m&egrave;ne &agrave; la trahison, puis &agrave; la d&eacute;solation, quand Siegfried est amen&eacute; par la ruse &agrave; trahir Br&uuml;nnhilde. En d&eacute;couvrant la v&eacute;rit&eacute; et l&rsquo;innocence de son bien-aim&eacute;, Br&uuml;nnhilde rend enfin l&rsquo;anneau aux Filles du Rhin, avant d&rsquo;ordonner que le Valhalla soit englouti dans les flammes.&nbsp;</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/opera-passion-le-crepuscule-des-dieux-royal-ballet-opera-202?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d7c85d7ca1.jpg&amp;sx=0&amp;sy=0&amp;sw=3000&amp;sh=1893&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d7c85d7ca1.jpg&amp;sx=0&amp;sy=0&amp;sw=3000&amp;sh=1893&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205203" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/frank-louis?dDate=2026-12-09">Frank & Louis</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 3 février</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Petra Volpe</br><strong>Avec </strong>Kingsley Ben-Adir, Rob Morgan, René Pérez Joglar</br></p><p class="film_duree">Drame / 1h35  /  Suisse,  Grande-Bretagne</p>
+
+<p>Frank, un homme d'une quarantaine d'ann&eacute;es, purge une peine d'emprisonnement &agrave; perp&eacute;tuit&eacute;, avec une possibilit&eacute; de lib&eacute;ration conditionnelle. Pour supporter la r&eacute;alit&eacute; brutale du quotidien carc&eacute;ral, il s'est renferm&eacute; sur lui-m&ecirc;me. Lorsqu'il est transf&eacute;r&eacute; dans un nouvel &eacute;tablissement, il d&eacute;cide de rejoindre les gold coats.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/frank-louis?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d7ed88de0b.jpg&amp;sx=0&amp;sy=0&amp;sw=1714&amp;sh=1080&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d7ed88de0b.jpg&amp;sx=0&amp;sy=0&amp;sw=1714&amp;sh=1080&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+         <a class="fancybox fancyboxIframe"  href="/templates/bande_annonce.php?filmID=205204" data-fancybox-type="iframe">
+         <div class="vignette_player" style=" position:absolute; left:0px; right:0px; top:0px; bottom:0px; background-image:url(/img/img_play_vignette.png); background-repeat:no-repeat; background-position:center center;">
+     <!--vide-->
+    </div>
+    </a>
+      <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/dua?dDate=2026-12-09">Dua</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 10 février</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Blerta Basholli</br><strong>Avec </strong>Pinea Matoshi, Vlera Bilalli, Kaona Matoshi</br></p><p class="film_duree">Drame / 1h40  /  Kosovo,  Suisse,  France</p>
+
+<p>Prishtina, Kosova, fin des ann&eacute;es 1990. Alors que la guerre se profile et que les tensions ethniques s&rsquo;exacerbent, Dua, 13 ans, peine &agrave; trouver sa place parmi les siens et dans son corps en plein changement. &Agrave; la suite d&rsquo;un incident qui &eacute;branle sa communaut&eacute;, elle devient elle-m&ecirc;me une cible et se lie avec une fille intr&eacute;pide, Maki.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/dua?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d811fa463b.jpg&amp;sx=465&amp;sy=8&amp;sw=1994&amp;sh=1257&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/films_galerie/6b0d811fa463b.jpg&amp;sx=465&amp;sy=8&amp;sw=1994&amp;sh=1257&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/un-detour-par-diane?dDate=2026-12-09">Un détour par Diane</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 17 février</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+
+
+
+<p><strong>Réalisé par </strong>Ann Sirot, Raphaël Balboni</br><strong>Avec </strong>Ninon Borsei, Sandrine Blancke, Lucas Meister</br></p><p class="film_duree">Comédie / 1h32  /  Belgique,  France</p>
+
+<p>Diane d&eacute;teste les hommes autant qu'elle les d&eacute;sire. Sa m&egrave;re a &eacute;t&eacute; victime d&rsquo;un viol trois ans avant sa naissance. Lorsque Diane l&rsquo;apprend, elle n'a plus qu'une id&eacute;e en t&ecirc;te : venger sa m&egrave;re. Mais celle-ci ne veut qu'une chose : devenir enfin la femme qu'elle aurait d&ucirc; &ecirc;tre.<span class="Apple-converted-space">&nbsp;</span></p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/un-detour-par-diane?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k34723e6otl15145g81d5p8314.jpg&amp;sx=0&amp;sy=13&amp;sw=1280&amp;sh=806&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1k34723e6otl15145g81d5p8314.jpg&amp;sx=0&amp;sy=13&amp;sw=1280&amp;sh=806&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/opera-passion-cosi-fan-tutte-royal-ballet-opera-2027?dDate=2026-12-09">Opéra Passion : Così fan tutte (Royal Ballet & Opera 2027)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 23 février</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#9e1a1b">
+<a href="/fr/evenements?eventsID=855">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p></p><p class="film_duree">Opéra / 3h30 </p>
+
+<p>Pouss&eacute;s par un pari, deux jeunes hommes fomentent un plan pour tester la fid&eacute;lit&eacute; de leurs amantes. S&rsquo;ensuit un jeu malsain de s&eacute;duction et de pouvoir, les quatre amants plongeant dans un monde &eacute;tourdissant &agrave; la r&eacute;alit&eacute; changeante, o&ugrave; la v&eacute;rit&eacute; vacille de plus en plus.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/opera-passion-cosi-fan-tutte-royal-ballet-opera-2027?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4v3elf13ns1hibe1j9q614d34.jpeg&amp;sx=0&amp;sy=0&amp;sw=1600&amp;sh=1011&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4v3elf13ns1hibe1j9q614d34.jpeg&amp;sx=0&amp;sy=0&amp;sw=1600&amp;sh=1011&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/opera-passion-alice-au-pays-des-merveilles-royal-ballet-oper?dDate=2026-12-09">Opéra Passion : Alice au pays des merveilles (Royal Ballet & Opera 2027)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 23 mars</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#9e1a1b">
+<a href="/fr/evenements?eventsID=857">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p></p><p class="film_duree">Ballet / 2h50 </p>
+
+<p>Un apr&egrave;s-midi ensoleill&eacute;, lors d&rsquo;une garden-party, Alice est surprise de voir l&rsquo;ami de ses parents Lewis Carroll se changer en lapin blanc. Quand elle le suit dans un terrier, les &eacute;v&eacute;nements prennent une tournure de plus en plus curieuse&hellip; Pendant son p&eacute;riple &agrave; travers le Pays des merveilles, Alice rencontre d&rsquo;&eacute;tranges cr&eacute;atures. Elle est charm&eacute;e par le Valet de c&oelig;ur, en fuite pour avoir vol&eacute; les tartes. Les bizarreries s&rsquo;encha&icirc;nent, puis Alice se r&eacute;veille en sursaut. Aurait-elle r&ecirc;v&eacute; ?</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/opera-passion-alice-au-pays-des-merveilles-royal-ballet-oper?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4vil3laan1b021l7i1hab1hr54.jpg&amp;sx=0&amp;sy=0&amp;sw=1326&amp;sh=837&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp4vil3laan1b021l7i1hab1hr54.jpg&amp;sx=0&amp;sy=0&amp;sw=1326&amp;sh=837&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/opera-passion-le-lac-des-cygnes-royal-ballet-opera-2027?dDate=2026-12-09">Opéra Passion : Le lac des Cygnes (Royal Ballet & Opera 2027)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 22 avril</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#9e1a1b">
+<a href="/fr/evenements?eventsID=859">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p></p><p class="film_duree">Ballet / 3h25 </p>
+
+<p>La princesse Odette a &eacute;t&eacute; frapp&eacute;e par une mal&eacute;diction et chang&eacute;e en cygne par le sorcier mal&eacute;fique Von Rothbart. Le sort ne peut &ecirc;tre rompu que par la promesse d&rsquo;un amour &eacute;ternel. Quand elle rencontre le prince Siegfried, ce dernier est imm&eacute;diatement enchant&eacute; par sa beaut&eacute; &eacute;vanescente et fait le serment de la lib&eacute;rer. Mais cette libert&eacute; &eacute;chappe &agrave; Odette, car Von Rothbart &oelig;uvre dans l'ombre pour contrecarrer les projets des amoureux.<br /><br /></p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/opera-passion-le-lac-des-cygnes-royal-ballet-opera-2027?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp50b38n17fr4phn0rlh1vk64.jpg&amp;sx=0&amp;sy=57&amp;sw=1600&amp;sh=1009&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp50b38n17fr4phn0rlh1vk64.jpg&amp;sx=0&amp;sy=57&amp;sw=1600&amp;sh=1009&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/opera-passion-tosca-royal-ballet-opera-2027?dDate=2026-12-09">Opéra Passion : Tosca (Royal Ballet & Opera 2027)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 5 mai</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#9e1a1b">
+<a href="/fr/evenements?eventsID=862">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p></p><p class="film_duree">Opéra / 3h15 </p>
+
+<p>Floria Tosca et Mario Cavaradossi vivent l'un pour l'autre et pour leur art. Mais quand Cavaradossi aide un prisonnier &eacute;vad&eacute;, les amants s&rsquo;attirent un ennemi mortel en la personne du Baron Scarpia, le chef de la police. &Agrave; la merci des d&eacute;sirs d&eacute;prav&eacute;s de Scarpia, Tosca est forc&eacute;e de passer un march&eacute; r&eacute;pugnant : coucher avec l&rsquo;homme qu&rsquo;elle d&eacute;teste, afin de sauver celui qu&rsquo;elle aime. Peut-elle trouver une &eacute;chappatoire ?</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/opera-passion-tosca-royal-ballet-opera-2027?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+
+
+	
+    <div class="container_liste" >
+    
+    
+    
+
+    <div class="lazy film_img"  data-bg="/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp50sktg4kn1rf513anoo3nna4.jpg&amp;sx=0&amp;sy=0&amp;sw=1326&amp;sh=837&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1" style="--scala-bg:url(&quot;/phpThumb/phpThumb.php?src=/useruploads/module_galleries/p1jp50sktg4kn1rf513anoo3nna4.jpg&amp;sx=0&amp;sy=0&amp;sw=1326&amp;sh=837&amp;w=390&amp;h=246&amp;q=90&amp;f=jpg&amp;aoe=1&quot;);">
+  <!--vide-->
+  
+     </div>
+     
+     <div class="film_titre">
+       <div style="position:relative">
+    <h2><a href="/fr/a-l-affiche/opera-passion-romeo-et-juliette-royal-ballet-opera-2027?dDate=2026-12-09">Opéra Passion : Roméo et Juliette (Royal Ballet & Opera 2027)</a></h2> 
+
+    
+     <span class="film_date_sortie " >
+	Sortie le : 7 juin</span>
+    
+    </div>
+     </div>
+     
+     
+    
+<div class="film_text">
+
+<div class="film_text_txt_after" style="border-bottom:none !important" >
+
+
+<div class="event_lie " style="background-color:#9e1a1b">
+<a href="/fr/evenements?eventsID=864">
+<img loading="lazy" src="/img/picto_event_fr.png" width="124" height="123" border="0" />
+</a>
+<!--vide-->
+</div>
+
+
+
+<p></p><p class="film_duree">Ballet / 2h50 </p>
+
+<p>L&rsquo;histoire intemporelle des amants maudits de Shakespeare est transform&eacute;e dans le ballet captivant de Kenneth MacMillan. La fougue des premi&egrave;res amours est tout aussi pr&eacute;sente dans la rencontre de Rom&eacute;o et Juliette sur le balcon que dans leurs derniers instants, quand ils se raccrochent d&eacute;sesp&eacute;r&eacute;ment &agrave; la vie dans le tombeau. La musique &eacute;vocatrice de Prokofiev est la toile de fond parfaite aux gestes d&rsquo;amour vol&eacute;s et aux rivalit&eacute;s mortelles, et entra&icirc;ne le ballet vers sa conclusion tragique et in&eacute;vitable.</p>
+</div>
+    </div>
+    
+ <div class="myhoraire" >   
+ 
+     
+
+<a class="plus_info" href="/fr/a-l-affiche/opera-passion-romeo-et-juliette-royal-ballet-opera-2027?dDate=2026-12-09">+ d'infos</a>
+  </div>  
+  
+  
+     <div class="clear"><!-- --></div>
+    
+    
+    </div>
+   
+	
+
+    <div class="clear"> <!--vide--> </div>
+</div>
+
+ <div id="footer" ><div class=" inside">
+
+<div style="position:absolute; top:50px; right:0px; width:240px;" class="footer_newsletter">
+<a href="/fr/newsletter"  style="color:#FFF;"><b>Inscrivez-vous</b> à la newsletter</a>
+
+</div>
+<div style="border-bottom:1px solid #a7a9ac; display:inline-block; padding-bottom:17px; margin-bottom:17px; padding-top:33px;" class="no-mobile ">
+    <ul class="footernav menufooter1">
+        
+        
+       <li><a class="  first" href="/fr/a-l-affiche" >À l’affiche</a></li>
+        
+        
+       <li><a class="  current" href="/fr/prochainement" >Prochainement</a></li>
+        
+        
+       <li><a class=" " href="/fr/evenements" >Événements</a></li>
+        
+        
+       <li><a class=" " href="/fr/infos-pratiques" >Infos pratiques</a></li>
+        
+        
+       <li><a class=" " href="/fr/what-s-on" >What’s on</a></li>
+        
+   
+    </ul>
+</div>    
+    
+   
+<div class="no-mobile ">
+    <ul class="footernav menufooter2">
+        
+        
+       <li><a class=" " href="/fr/ecoles" >Écoles</a></li>
+        
+        
+       <li><a class=" " href="/fr/newsletter" >Newsletter</a></li>
+        
+        
+       <li><a class=" " href="/fr/archives" >Archives</a></li>
+        
+        
+       <li><a class=" " href="/fr/liens" >Liens</a></li>
+        
+   
+    </ul>
+</div>   
+    
+
+    
+    
+    
+    <div class="footer_content" style="text-align:center; color:#FFF; padding-top:70px">
+    
+    <img loading="lazy" src="/img/logo_cine_independant.png" width="130" height="35" />
+    <p style="margin-top:20px; padding-bottom:0px; ">
+    <a href="https://www.monoloco.ch" target="_blank" style="font-size:12px; color:#FFF">Développé par monoloco</a> | <a href="https://www.krolstudio.com/" target="_blank" style="font-size:12px; color:#FFF">Design  par krolstudio</a>
+    </p>
+    </div>
+    
+</div></div>
+<div id="mobilemenu" class="mobile"><ul class="mainnavmobile">
+    			
+		<li class="menu first "><a class="menu first " href="/fr/a-l-affiche" >À l’affiche</a></li>
+        
+    			
+		<li class="menu   current"><a class="menu   current" href="/fr/prochainement" >Prochainement</a></li>
+        
+    			
+		<li class="menu  "><a class="menu  " href="/fr/evenements" >Événements</a></li>
+        
+    			
+		<li class="menu  "><a class="menu  " href="/fr/infos-pratiques" >Infos pratiques</a></li>
+        
+    			
+		<li class="menu   last"><a class="menu   last" href="/fr/what-s-on" >What’s on</a></li>
+        
+    	
+	
+ <li class="has-submenu" ><a class="has-submenu" style="border-top: 1px solid #d5d5d5; width:200px; height:20px; display:block" > <!--vide--> </a></li>
+	
+	        <ul class="main_sous_navmobile">
+         
+        <li class="menu_sous  first "><a class="menu_sous  first " href="/fr/ecoles" >Écoles</a></li>
+          
+        <li class="menu_sous "><a class="menu_sous " href="/fr/newsletter" >Newsletter</a></li>
+          
+        <li class="menu_sous "><a class="menu_sous " href="/fr/archives" >Archives</a></li>
+          
+        <li class="menu_sous "><a class="menu_sous " href="/fr/liens" >Liens</a></li>
+                </ul>
+        
+               
+	
+	<li>
+
+</ul><div id="menumobilecoords">
+<div class="clear"><!-- --></div>
+<p><br /> <!--vide--> </p>
+<div class="clear"><!-- --></div>
+<div style="border-top:1px solid #d5d5d5; margin-top:10px; margin-bottom:10px;"><!-- --></div>
+<p>Cinéma Les Scala</p>
+<p>23, rue des Eaux-Vives <br />
+1207 Genève</p>
+<p>Tel. <a href="tel:+41 22 736 04 22" style=" text-decoration:none">+41 22 736 04 22</a> </p><p> <a href="mailto:mailing@les-scala.ch" style="color:#FFF; text-decoration:none">mailing@les-scala.ch</a></p>
+<div style="border-top:1px solid #d5d5d5; margin-top:10px;"><!-- --></div>
+</div></div>
+
+
+</body>
+</html>
+
