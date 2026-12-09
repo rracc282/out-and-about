@@ -1,5 +1,8 @@
 /* Cinema collector (free, runs nightly on GitHub). Writes cine.js: window.CINE = { at, cinemas, films, links }.
-   Only screenings in original English, or with English subtitles, are kept.
+   Kept (owner, 9 Dec): films in their original language, if that is English or if they are subtitled; dubbed
+   screenings and local films without English subtitles (French in Geneva, German in Zurich) are left out.
+   Each screening carries the spoken language ("en", "es", "ja"…, "ov" when only "original version" is known)
+   and its subtitles ("fr,de"), so the app can filter by language.
    Sources: Pathé Balexert (API), Les Scala / Le City / Le Nord-Sud, Cinémas du Grütli (Geneva);
             Arena Sihlcity, Riffraff / Houdini (Zurich). Other cinemas are listed as links to their own programme. */
 import fs from "node:fs";
@@ -16,6 +19,25 @@ const txt = s => ent(String(s || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, "
 const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const EN_COUNTRY = /^(etats-unis|états-unis|usa|royaume-uni|grande-bretagne|grossbritannien|vereinigtes königreich|vereinigte staaten|irlande|irland|australie|australien|nouvelle-zélande|neuseeland|uk|united states|united kingdom|ireland|australia|new zealand)$/i;
 const GENRE = { "action": "Action", "aventure": "Adventure", "abenteuer": "Adventure", "animation": "Animation", "biographie": "Biopic", "biografie": "Biopic", "comédie": "Comedy", "komödie": "Comedy", "comédie dramatique": "Comedy drama", "tragikomödie": "Comedy drama", "documentaire": "Documentary", "dokumentation": "Documentary", "dokumentarfilm": "Documentary", "drame": "Drama", "drama": "Drama", "fantastique": "Fantasy", "fantasy": "Fantasy", "horreur": "Horror", "horror": "Horror", "policier": "Crime", "krimi": "Crime", "romance": "Romance", "liebesfilm": "Romance", "science-fiction": "Sci-fi", "sci-fi": "Sci-fi", "thriller": "Thriller", "famille": "Family", "familie": "Family", "familienfilm": "Family", "musical": "Musical", "musique": "Music film", "musik": "Music film", "historique": "Period drama", "historie": "Period drama", "guerre": "War", "kriegsfilm": "War", "western": "Western", "mystery": "Mystery", "court métrage": "Shorts", "kurzfilm": "Shorts", "opéra": "Opera", "oper": "Opera" };
+/* the spoken language, from what a cinema writes: a language name (French or German), a Swiss code ("Sp/d/f"),
+   or failing that the film's first country */
+const LNAME = [[/^(anglais|englisch\w*|english|e|en|engl)$/, "en"], [/^(espagnol|spanisch\w*|spanish|sp|span|esp|castillan)$/, "es"], [/^(italien|italienisch\w*|italian|i|it|ital)$/, "it"],
+  [/^(français|francais|französisch\w*|french|f|fr|franz)$/, "fr"], [/^(allemand|deutsch\w*|german|d|de|dt|schweizerdeutsch\w*|dial|schwdt|mundart)$/, "de"], [/^(japonais|japanisch\w*|japanese|jap|ja)$/, "ja"],
+  [/^(coréen|koreen|koreanisch\w*|korean|kor|ko)$/, "ko"], [/^(portugais|portugiesisch\w*|portuguese|port|pt|brasilianisch\w*)$/, "pt"], [/^(chinois|mandarin|cantonais|chinesisch\w*|kantonesisch\w*|chinese|chin|mand|kant|zh)$/, "zh"],
+  [/^(russe|russisch\w*|russian|russ|ru)$/, "ru"], [/^(arabe|arabisch\w*|arabic|arab|ar)$/, "ar"], [/^(persan|farsi|persisch\w*|persian|pers|fa)$/, "fa"], [/^(turc|türkisch\w*|turkish|türk|turk|tr)$/, "tr"],
+  [/^(hindi|hi)$/, "hi"], [/^(tamoul|tamil)$/, "ta"], [/^(telugu)$/, "te"], [/^(polonais|polnisch\w*|polish|pol|pl)$/, "pl"], [/^(suédois|schwedisch\w*|swedish|schw|sv)$/, "sv"], [/^(danois|dänisch\w*|danish|dän|da)$/, "da"],
+  [/^(norvégien|norwegisch\w*|norwegian|norw|no)$/, "no"], [/^(néerlandais|niederländisch\w*|holländisch\w*|dutch|holl|nl)$/, "nl"], [/^(grec|griechisch\w*|greek|griech|el)$/, "el"], [/^(hébreu|hebräisch\w*|hebrew|hebr|he)$/, "he"],
+  [/^(ukrainien|ukrainisch\w*|ukrainian|ukr|uk)$/, "uk"], [/^(roumain|rumänisch\w*|romanian|rum|ro)$/, "ro"], [/^(hongrois|ungarisch\w*|hungarian|ung|hu)$/, "hu"], [/^(tchèque|tschechisch\w*|czech|tsch|cs)$/, "cs"],
+  [/^(finnois|finnisch\w*|finnish|finn|fi)$/, "fi"], [/^(islandais|isländisch\w*|icelandic|isl|is)$/, "is"], [/^(catalan|katalanisch\w*)$/, "ca"], [/^(thaï|thai)$/, "th"], [/^(vietnamien|vietnamesisch\w*|vietnamese)$/, "vi"]];
+const langOf = n => { n = String(n || "").toLowerCase().replace(/\.$/, "").trim(); for (const [re, c] of LNAME) if (re.test(n)) return c; return ""; };
+const CTRY = [[/espagne|spanien|spain|argentin|mexi|chili|chile|colombi|kolumbien|pérou|peru|cuba|kuba|uruguay|venezuela|bolivi|ecuador|équateur/, "es"], [/italie|italien|italy/, "it"], [/japon|japan/, "ja"],
+  [/corée|korea/, "ko"], [/brésil|brasilien|brazil|portugal/, "pt"], [/chine|china|taïwan|taiwan|hong kong|hongkong/, "zh"], [/^(allemagne|deutschland|germany|autriche|österreich|austria)/, "de"], [/^(france|frankreich)/, "fr"],
+  [/iran/, "fa"], [/inde\b|indien|india/, "hi"], [/russie|russland|russia/, "ru"], [/turquie|türkei|turkey/, "tr"], [/pologne|polen|poland/, "pl"], [/suède|schweden|sweden/, "sv"], [/danemark|dänemark|denmark/, "da"],
+  [/norvège|norwegen|norway/, "no"], [/pays-bas|niederlande|netherlands/, "nl"], [/grèce|griechenland|greece/, "el"], [/israël|israel/, "he"], [/ukraine/, "uk"], [/roumanie|rumänien|romania/, "ro"], [/hongrie|ungarn|hungary/, "hu"],
+  [/tchéqu|tschechi|czech/, "cs"], [/finlande|finnland|finland/, "fi"], [/islande|island\b|iceland/, "is"], [/liban|libanon|lebanon|égypte|ägypten|egypt|maroc|marokko|morocco|tunisie|tunesien|tunisia|algérie|algerien|algeria|syrie|syrien|syria|palestin|jordan|irak|iraq|arabie|saudi/, "ar"]];
+const langOfCountry = c => { c = String(c || "").toLowerCase().trim(); if (EN_COUNTRY.test(c)) return "en"; for (const [re, l] of CTRY) if (re.test(c)) return l; return ""; };
+/* subtitles as codes: "FR, DE" / "deutschen und französischen" / ["de","fr"] → "fr,de" */
+const subsOf = x => [...new Set([].concat(x || []).join(" ").toLowerCase().split(/[\s,/+;]+/).filter(w => w && !/^(und|et|and|mit|avec|untertiteln?|sous-titres?|st)$/.test(w)).map(langOf).filter(Boolean))].join(",");
 const genreEn = g => { const k = String(g || "").split(/[,/]/)[0].trim().toLowerCase(); return GENRE[k] || (k ? k[0].toUpperCase() + k.slice(1) : ""); };
 
 const cinemas = {}, films = new Map(), report = {};
@@ -40,10 +62,11 @@ const links = [
   { n: "Xenix", c: "zh", u: "https://www.xenix.ch/" },
 ];
 
-/* add one screening; lang: "en" = original English, "sub" = other original with English subtitles */
-const LANG = {}; /* norm title -> "en" | "other": what a source says about the original language */
+/* add one screening. lang: the spoken language code, "ov" = original version of unknown language,
+   "vo?" = original version without subtitles (kept only if it turns out to be English); subs: "fr,de" */
+const LANG = {}; /* norm title -> spoken language code (or "other"): what a source says about the original language */
 const know = (t, l) => { const k = norm(t); if (k && l && !LANG[k]) LANG[k] = l; };
-function add(f, cin, day, time, lang, book, country) {
+function add(f, cin, day, time, lang, book, country, subs) {
   if (!lang || !DAYS.includes(day) || !/^\d\d:\d\d$/.test(time)) return;
   const key = norm(f.t); if (!key) return;
   let F = films.get(key);
@@ -51,7 +74,7 @@ function add(f, cin, day, time, lang, book, country) {
   if (!F.k && f.k) F.k = f.k; if (!F.m && f.m) F.m = f.m;
   if (f.dEn && !F.d) F.d = f.dEn; if (f.d && !F.de) F.de = f.d;
   if (f.y && !F.y) F.y = f.y;
-  if (!F.shows.some(s => s[0] === cin && s[1] === day && s[2] === time)) F.shows.push([cin, day, time, lang, book || cinemas[cin].u, country || ""]);
+  if (!F.shows.some(s => s[0] === cin && s[1] === day && s[2] === time)) F.shows.push([cin, day, time, lang, book || cinemas[cin].u, country || "", subs || ""]);
   report[cin] = (report[cin] || 0) + 1;
 }
 
@@ -59,20 +82,20 @@ function add(f, cin, day, time, lang, book, country) {
 async function pathe() {
   const cin = "pathe-balexert", base = "https://www.pathe.ch/api";
   const b = await get(`${base}/cinema/cinema-pathe-balexert/shows?language=en`, true); if (!b || !b.shows) { report[cin + "!"] = "no data"; return; }
+  /* a showtime is { version: "sub-fr" | "it-sub-fr" | "en-sub-de-fr" | "fr" | "it", tags: ["Anglais"…] }: "…sub-xx" is
+     spoken audio (or the tag's language) with those subtitles; a bare language is audio without subtitles */
+  const tagLang = tags => { for (const t of tags || []) { const l = langOf(t); if (l) return l; } return ""; };
+  const pick = (v, tags) => { const ol = tagLang(tags); const m = String(v || "").match(/^(?:([a-z]{2})-)?sub-(.+)$/); /* "sub-fr", "it-sub-fr", "en-sub-de-fr" */
+    if (m) return { lang: m[1] || ol || "ov", sb: subsOf(m[2].split("-")) }; if (v === "en" || (ol === "en" && v === "vo")) return { lang: "en", sb: "" }; return null; };
   for (const [slug, s] of Object.entries(b.shows)) {
-    const want = Object.entries(s.days || {}).filter(([d]) => DAYS.includes(d)).map(([d, x]) => [d, x]).filter(([, x]) => {
-      const en = (x.tags || []).includes("Anglais"); return (x.versions || []).some(v => /(^|-)en$|sub-(?:.*-)?en/.test(v) || (en && /^sub/.test(v)) || (en && v === "en"));
-    });
+    const want = Object.entries(s.days || {}).filter(([d]) => DAYS.includes(d)).filter(([, x]) => (x.versions || []).some(v => pick(v, x.tags)));
     if (!want.length) continue;
     const info = await get(`${base}/show/${slug}?language=en`, true); if (!info || info.isMovie === false) continue;
     const f = { t: info.title, k: (info.genres || [])[0] || "", m: info.duration || 0, dEn: info.synopsis || "" };
     for (const [d, x] of want) {
-      const en = (x.tags || []).includes("Anglais"); if (en) know(f.t, "en");
+      const ol = tagLang(x.tags); if (ol) know(f.t, ol);
       const st = await get(`${base}/show/${slug}/showtimes/cinema-pathe-balexert/${d}?language=en`, true) || [];
-      for (const s2 of st) {
-        const v = s2.version || ""; const lang = /sub-(?:.*-)?en|(^|-)en$/.test(v) && !en ? "sub" : en && (/^sub/.test(v) || v === "en") ? "en" : /sub-(?:.*-)?en/.test(v) ? "sub" : null;
-        add(f, cin, s2.time.slice(0, 10), s2.time.slice(11, 16), lang, s2.refCmd);
-      }
+      for (const s2 of st) { const p = pick(s2.version, s2.tags); if (p) add(f, cin, s2.time.slice(0, 10), s2.time.slice(11, 16), p.lang, s2.refCmd, "", p.sb); }
     }
   }
 }
@@ -95,10 +118,10 @@ async function scala() {
           if (m[1] != null) { ver = m[1].trim(); subs = ""; }
           else if (m[2] != null) subs = m[2];
           else {
-            const enSub = /\bEN\b/.test(subs);
-            const lang = enSub ? "sub" : ver === "VO" ? "vo?" : null;
+            const sb = subsOf(subs), ol = langOfCountry(country);
+            const lang = ver !== "VO" && !/\ben\b/.test(sb) ? null : sb ? (ol || "ov") : "vo?";
             const day = m[4].slice(0, 4) + "-" + m[4].slice(4, 6) + "-" + m[4].slice(6, 8);
-            add(f, cin, day, pad(m[5]) + ":" + m[6], lang, m[3], country);
+            add(f, cin, day, pad(m[5]) + ":" + m[6], lang, m[3], country, sb);
           }
         }
       }
@@ -120,9 +143,10 @@ async function grutli() {
       meta[link] = { lang: fld("Langue du film"), ver: fld("Version"), subs: fld("Sous-titres"), k: genreEn(fld("Genre")), m: +(fld("Durée").match(/\d+/) || [0])[0], d: syn };
     }
     const M = meta[link];
-    if (M.lang) know(t, /^anglais/i.test(M.lang) ? "en" : "other");
-    const lang = /anglais/i.test(M.subs) ? "sub" : /^anglais/i.test(M.lang) && /^vo/i.test(M.ver) ? "en" : null;
-    for (const s of w.matchAll(/href="([^"]*)"[^>]*>\s*<span class="date-display-single"[^>]*content="(\d{4}-\d\d-\d\d)T(\d\d:\d\d)/g)) add({ t, k: M.k, m: M.m, d: M.d }, "grutli", s[2], s[3], lang, s[1]);
+    const ol = langOf(String(M.lang).split(/[,/ ]/)[0]); if (ol) know(t, ol);
+    const sb = subsOf(M.subs), vo = !M.ver || /^vo/i.test(M.ver);
+    const lang = !vo ? null : sb ? (ol || "ov") : ol === "en" ? "en" : null;
+    for (const s of w.matchAll(/href="([^"]*)"[^>]*>\s*<span class="date-display-single"[^>]*content="(\d{4}-\d\d-\d\d)T(\d\d:\d\d)/g)) add({ t, k: M.k, m: M.m, d: M.d }, "grutli", s[2], s[3], lang, s[1], "", sb);
   }
 }
 
@@ -137,9 +161,11 @@ async function arena() {
       const f = { t: ot || txt(tm[2]), k: genreEn((info.match(/\|\s*([A-Za-zÄÖÜäöü\- ,]+?)\s*\|/) || [])[1] || ""), m: +(info.match(/(\d+)\s*Min/) || [0, 0])[1], d: txt((blk.match(/class="movie-oneline">([\s\S]*?)<\/p>/) || [])[1]) };
       for (const sc of blk.split('class="schedule-container"').slice(1)) {
         const tip = (sc.match(/uk-tooltip="title:\s*([^;"]*)/) || [])[1] || "";
-        const lang = /^Englische Version/i.test(tip) ? "en" : /englischen Untertiteln|englische Untertitel/i.test(tip) ? "sub" : null;
-        if (/^Englische Version/i.test(tip)) know(f.t, "en"); else if (/^\w+ Version mit/i.test(tip) && !/^Deutsche|^Französische/i.test(tip)) know(f.t, "other");
-        for (const t of sc.matchAll(/uk-text-large">(\d\d:\d\d)</g)) add(f, "arena-sihlcity", d, t[1], lang, tm[1]);
+        /* "Spanische Version mit deutschen und französischen Untertiteln", "Englische Version", "Deutsche Version" */
+        const vm = tip.match(/^\s*(\S+) Version(?: mit (.*?) Untertiteln)?/i); const ol = vm ? langOf(vm[1]) || (/^hindi/i.test(vm[1]) ? "hi" : "") : "";
+        const sb = vm ? subsOf(vm[2]) : ""; if (ol) know(f.t, ol);
+        const lang = !vm || !ol ? null : ol === "en" ? "en" : sb ? ol : null;
+        for (const t of sc.matchAll(/uk-text-large">(\d\d:\d\d)</g)) add(f, "arena-sihlcity", d, t[1], lang, tm[1], "", sb);
       }
     }
   }
@@ -158,10 +184,11 @@ async function riffraff() {
     const f = { t: ent(mv.name), k: genreEn((mv.genre || [])[0]), m: (+dur[1] || 0) * 60 + (+dur[2] || 0), d: ent(mv.description || "") };
     for (const s of lds.filter(j => j["@type"] === "ScreeningEvent")) {
       const subs = [].concat(s.subtitleLanguage || []), il = String(s.inLanguage || "").toLowerCase();
-      if (il === "en") know(f.t, "en"); else if (il === "ov" && subs.includes("en")) know(f.t, "other");
-      const lang = il === "en" ? "en" : subs.includes("en") ? "sub" : il === "ov" ? "vo?" : null;
+      const ol = il === "ov" ? langOfCountry(country) : langOf(il); if (ol && il !== "ov") know(f.t, ol);
+      const sb = subsOf(subs);
+      const lang = ol === "en" ? "en" : il === "ov" || (ol && ol !== "de") || /\ben\b/.test(sb) ? (sb ? (ol || "ov") : "vo?") : null;
       const loc = String((s.location || {}).name || ""); const cin = /houdini/i.test(loc) ? "houdini" : "riffraff";
-      const sd = String(s.startDate || ""); add(f, cin, sd.slice(0, 10), sd.slice(11, 16), lang, s.url || s.offers?.url, country);
+      const sd = String(s.startDate || ""); add(f, cin, sd.slice(0, 10), sd.slice(11, 16), lang, s.url || s.offers?.url, country, sb);
     }
   }
 }
@@ -175,9 +202,9 @@ function fpLang(code) {
   /* subtitle lists appear both as "Jap/d/e" and as "Jap/d,e" */
   const p = String(code || "").split(/[/,]/).map(x => x.trim().replace(/\.$/, "")).filter(Boolean);
   if (!p.length) return null;
-  if (FP_EN.test(p[0])) return "en";
-  if (p.slice(1).some(s => FP_EN.test(s))) return "sub";
-  return null;
+  const ol = langOf(p[0]) || "ov", sb = subsOf(p.slice(1));
+  if (ol === "en") return { lang: "en", sb };
+  return sb ? { lang: ol, sb } : null;
 }
 async function filmpodium() {
   const base = "https://www.filmpodium.ch", cin = "filmpodium";
@@ -203,13 +230,13 @@ async function filmpodium() {
     const fu = (f.match(/^"(\/film\/\d+\/[^"]+)"/) || [])[1]; if (!fu) continue;
     const st = (f.match(/value="(\d{12})"\s+name="showtime"/) || [])[1]; if (!st) continue;
     const info = meta[fu]; if (!info) continue;
-    const lang = fpLang(info.lang); if (!lang) continue;
+    const fl = fpLang(info.lang); if (!fl) continue; const lang = fl.lang;
     const d = st.slice(0, 4) + "-" + st.slice(4, 6) + "-" + st.slice(6, 8), tm = st.slice(8, 10) + ":" + st.slice(10, 12);
     if (!DAYS.includes(d)) continue;
     const book = (f.match(/href="(https:\/\/www\.advance-ticket\.ch\/[^"]+)"/) || [])[1] || "";
-    want.set(fu + "|" + d + "|" + tm, { fu, info, lang, d, tm, book });
+    want.set(fu + "|" + d + "|" + tm, { fu, info, lang, sb: fl.sb, d, tm, book });
   }
-  /* one page per film that actually screens in English, for the synopsis */
+  /* one page per film we keep, for the synopsis */
   const desc = {};
   for (const fu of [...new Set([...want.values()].map(x => x.fu))].slice(0, 25)) {
     const p = await get(base + fu); if (!p) continue;
@@ -219,7 +246,7 @@ async function filmpodium() {
   }
   for (const x of want.values()) {
     const f = { t: x.info.t, k: "", m: x.info.m, d: desc[x.fu] || "", y: x.info.y };
-    add(f, cin, x.d, x.tm, x.lang, x.book || (base + x.fu), x.info.country);
+    add(f, cin, x.d, x.tm, x.lang, x.book || (base + x.fu), x.info.country, x.sb);
   }
 }
 
@@ -258,7 +285,15 @@ export async function run(write = true) {
   const out = [];
   for (const F of films.values()) {
     const L = LANG[norm(F.t)];
-    F.shows = F.shows.map(x => x[3] !== "vo?" ? x : (L === "en" || (!L && EN_COUNTRY.test(x[5]))) ? [x[0], x[1], x[2], "en", x[4]] : null).filter(Boolean).map(x => x.slice(0, 5));
+    /* resolve what we know: an unknown "original version" takes the language another cinema gave for the same film,
+       or its country's; a subtitle-less original is kept only when it is English; local films need English subtitles */
+    const known = L && L !== "other" ? L : "";
+    F.shows = F.shows.map(x => { let [cin, day, tm, lang, book, country, sb] = x;
+      if (lang === "vo?") { if (known === "en" || (!known && langOfCountry(country) === "en")) lang = "en"; else return null; }
+      if (lang === "ov") lang = known || langOfCountry(country) || "ov";
+      const city = (cinemas[cin] || {}).c;
+      if ((city === "ge" && lang === "fr" || city === "zh" && lang === "de") && !/\ben\b/.test(sb)) return null;
+      return [cin, day, tm, lang, book, lang === "en" ? "" : sb]; }).filter(Boolean);
     if (!F.shows.length) continue;
     F.shows.sort((a, b) => (a[1] + a[2]).localeCompare(b[1] + b[2]));
     let d = F.d; if (!d && F.de) d = await toEn(F.de, /[äöüß]|\b(der|die|und|das|ein)\b/i.test(F.de) ? "de" : "fr");

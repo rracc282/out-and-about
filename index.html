@@ -794,6 +794,7 @@ nav.tabs [data-tab="big"][aria-selected="true"] .cnote{color:#e0a100}
 .cine .period-head{align-items:center}
 .datebtn{position:relative;display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--surface);color:var(--ink);cursor:pointer}
 .datebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.cl-chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0 8px;padding:0 0 4px;scrollbar-width:none}.cl-chips::-webkit-scrollbar{display:none}.cl-chips button{flex:0 0 auto;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}.cl-chips button[aria-pressed="true"]{background:var(--lake);border-color:var(--lake);color:var(--on-lake,#fff)}
 .cine .lang{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;padding:2px 7px;border-radius:999px;background:var(--sun-soft);color:var(--pt,var(--p));white-space:nowrap}
 .cine .shows{padding:0 4px 14px 74px}
 @media (max-width:560px){.cine .shows{padding:0 4px 14px 4px}}
@@ -2240,7 +2241,11 @@ function energyOf(e){const b=ENERGY[e.rep||e.id];if(b)return b;if(e.p==="big"||e
 const deFold=t=>t.replace(/ue/g,"u").replace(/oe/g,"o").replace(/ae/g,"a").replace(/\u00df/g,"ss");
 function qOk(e){if(!state.q)return true;const h=(e.title+" "+(e.titleEn||"")+" "+(e.titleOrig||"")+" "+e.place+" "+(e.desc||"")+" "+(GRP[e.rep||e.id]||"")+" "+(e.src||"")+" "+e.cat.map(c=>CATLBL[c]||"").join(" ")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const hf=deFold(h);return state.q.split(/\s+/).every(w=>h.includes(w)||hf.includes(deFold(w)))}
 function wantsDating(){return (S.likes||[]).includes("dating")}
-function isDating(e){if(e._dt==null)e._dt=/\bdating\b|\bsingles?\b|speed ?dating|matchmak|tinder|\bflirt|date my friend|célibataires?|single-?party|blind ?date|lock ?(and|&) ?key|single-?treff|singlebörse|single-?wander|single-?abend|kennenlernabend|solteros|rencontres? (entre |pour )?célib|apéro célib|meet your match|love ?(match|connect|lab)|dating app|\bü ?(30|40|50) party/i.test(e.title+" "+(e.titleOrig||"")+" "+String(e.desc||"").slice(0,200));return e._dt}
+/* Owner, 9 Dec: a pub quiz or social hour "with optional tables for singles" (Social Circle x Tinder) is a social
+   night first, so it shows for everyone; only nights that are about dating stay behind "Dating & singles". */
+const SOFT_SINGLES=/optional (matching|singles)|tables? for singles|singles? tables?|x tinder\b/i,SOCIAL_FIRST=/quiz|trivia|games?|padel|social hour|drinks|hike|bowling|karaoke|board ?games?|apéro|afterwork/i;
+function softSingles(e){return SOFT_SINGLES.test(e.title)&&SOCIAL_FIRST.test(e.title)&&!/speed ?dating|blind ?date/i.test(e.title)}
+function isDating(e){if(e._dt==null&&softSingles(e))e._dt=false;if(e._dt==null)e._dt=/\bdating\b|\bsingles?\b|speed ?dating|matchmak|tinder|\bflirt|date my friend|célibataires?|single-?party|blind ?date|lock ?(and|&) ?key|single-?treff|singlebörse|single-?wander|single-?abend|kennenlernabend|solteros|rencontres? (entre |pour )?célib|apéro célib|meet your match|love ?(match|connect|lab)|dating app|\bü ?(30|40|50) party/i.test(e.title+" "+(e.titleOrig||"")+" "+String(e.desc||"").slice(0,200));return e._dt}
 function filterOk(e){return (wantsDating()||!isDating(e))&&inCity(e)&&(!state.rain||isIndoor(e))&&(!state.duo||isDuo(e))&&(state.cat==="all"||(state.cat==="chien"?(e.cat||[]).includes("chien"):window.OA&&OA.tags?OA.tags(e).has(state.cat):(e.cat||[]).includes(state.cat)))&&zoneOk(e)&&(state.energy==="all"||energyOf(e)===state.energy)&&(!state.free||e.free)&&(!state.going||goingSet.has(e.id))&&(!state.new||isNew(e))&&qOk(e)}
 /* "+ N more outside your interests" under each day (filled in by the Batch 11 block) */
 /* 71 · dogs are mentioned only to people who said in setup that they have one */
@@ -3249,20 +3254,28 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
   const cityNow=()=>ui.city==="both"?null:ui.city;
   const okCin=id=>{const c=CN().cinemas[id];return c&&(!cityNow()||c.c===cityNow())};
   const upcoming=s=>s[1]>TODAY||(s[1]===TODAY&&s[2]>=nowHM());
-  const langLbl=l=>l==="en"?"English":"EN subs";
+  /* owner, 9 Dec: subtitled films in any language, with a language filter. A show is [cinema, day, time, spoken
+     language, booking link, subtitles "fr,de"]; older data says "sub" for "other language with English subtitles". */
+  const LNG={en:"English",es:"Spanish",fr:"French",de:"German",it:"Italian",ja:"Japanese",ko:"Korean",pt:"Portuguese",zh:"Chinese",ru:"Russian",ar:"Arabic",fa:"Persian",tr:"Turkish",hi:"Hindi",ta:"Tamil",te:"Telugu",pl:"Polish",sv:"Swedish",da:"Danish",no:"Norwegian",nl:"Dutch",el:"Greek",he:"Hebrew",uk:"Ukrainian",ro:"Romanian",hu:"Hungarian",cs:"Czech",fi:"Finnish",is:"Icelandic",ca:"Catalan",th:"Thai",vi:"Vietnamese",ov:"Original version",sub:"Original version"};
+  const lname=l=>LNG[l]||String(l||"").toUpperCase();
+  const subsTxt=s=>s&&s[3]!=="en"?(s[5]?String(s[5]).toUpperCase().replace(/,/g,"/")+" subs":s[3]==="sub"?"EN subs":""):"";
+  const langLbl=(l,s)=>l==="en"?"English":[lname(l),subsTxt(s||[0,0,0,l])].filter(Boolean).join(" · ");
+  const langKey=s=>s[3]==="sub"?"ov":s[3];
+  let cineLang="all";try{cineLang=localStorage.getItem("oa-cinelang")||"all"}catch(e){}
+  const langOk=s=>cineLang==="all"||langKey(s)===cineLang;
   function travel(cid){const c=CN().cinemas[cid];if(!c||!c.ll)return "";const h=homeLL(c.c);if(!h)return "";const r=cityMin(kmBetween(h,c.ll));return r.i+" "+r.m+" min"}
   function dist(cid){const c=CN().cinemas[cid];const h=c&&homeLL(c.c);return h&&c.ll?kmBetween(h,c.ll):99}
   function filmRow(f,shows,mode){
-    const open=ui.cineOpen===f.id,first=shows[0];const lang=shows.some(s=>s[3]==="en")?"en":"sub";
+    const open=ui.cineOpen===f.id,first=shows[0];const lang=first[3],ls=first;
     const when=mode==="search"?(first[1]===TODAY?"Today":dLbl(first[1]).split(" ").slice(0,2).join(" "))+"<br>"+first[2]:first[2];
-    let h='<article class="ev cfilm" id="film-'+esc(f.id)+'"><button class="ev-sum" data-film="'+esc(f.id)+'" aria-expanded="'+open+'"><span class="when">'+when+'</span><span class="ev-main"><span class="ev-t">'+(ui.city==="both"?'<span class="cbadge">'+(CN().cinemas[first[0]].c==="zh"?"Zurich":"Geneva")+'</span>':'')+esc(f.t)+'</span><span class="ev-s ev-en">'+esc([f.k,hmin(f.m)].filter(Boolean).join(" · ")||"Film")+(f.imdb?' · <span class="imdb">IMDb '+f.imdb.toFixed(1)+'</span>':'')+'</span></span><span class="ev-ic"><span class="lang">'+langLbl(lang)+'</span><span class="chev">▾</span></span></button>';
+    let h='<article class="ev cfilm" id="film-'+esc(f.id)+'"><button class="ev-sum" data-film="'+esc(f.id)+'" aria-expanded="'+open+'"><span class="when">'+when+'</span><span class="ev-main"><span class="ev-t">'+(ui.city==="both"?'<span class="cbadge">'+(CN().cinemas[first[0]].c==="zh"?"Zurich":"Geneva")+'</span>':'')+esc(f.t)+'</span><span class="ev-s ev-en">'+esc([f.k,hmin(f.m)].filter(Boolean).join(" · ")||"Film")+(f.imdb?' · <span class="imdb">IMDb '+f.imdb.toFixed(1)+'</span>':'')+'</span></span><span class="ev-ic"><span class="lang">'+esc(lang==="en"?"English":lname(langKey(ls)))+'</span><span class="chev">▾</span></span></button>';
     if(open){
       h+='<div class="shows">'+(f.d?'<p class="desc">'+esc(f.d)+'</p>':'');
       const days=[...new Set(shows.map(s=>s[1]))].slice(0,mode==="search"?3:1);
       days.forEach(d=>{if(mode==="search")h+='<div class="cdh">'+(d===TODAY?"Today":dLbl(d))+'</div>';
         const byC={};shows.filter(s=>s[1]===d).forEach(s=>{(byC[s[0]]=byC[s[0]]||[]).push(s)});
         Object.keys(byC).sort((a,b)=>dist(a)-dist(b)).forEach(cid=>{const c=CN().cinemas[cid];const L=byC[cid];const tv=travel(cid);
-          h+='<div class="cin"><span><b>'+esc(c.n)+'</b><small>'+[tv,langLbl(L.some(s=>s[3]==="en")?"en":"sub")].filter(Boolean).join(" · ")+'</small></span><span class="tms">'+L.map(s=>{const k=f.id+"|"+cid+"|"+s[1]+"|"+s[2];return '<button class="tm" data-tm="'+esc(k)+'" aria-pressed="'+(ui.cineSel===k)+'">'+s[2]+'</button>'}).join("")+'</span></div>'})});
+          h+='<div class="cin"><span><b>'+esc(c.n)+'</b><small>'+[tv,...[...new Set(L.map(s=>langLbl(s[3],s)))]].filter(Boolean).map(esc).join(" · ")+'</small></span><span class="tms">'+L.map(s=>{const k=f.id+"|"+cid+"|"+s[1]+"|"+s[2];return '<button class="tm" data-tm="'+esc(k)+'" aria-pressed="'+(ui.cineSel===k)+'">'+s[2]+'</button>'}).join("")+'</span></div>'})});
       const sel=ui.cineSel&&ui.cineSel.startsWith(f.id+"|")?ui.cineSel.split("|"):null;
       const selShow=sel&&shows.find(s=>s[0]===sel[1]&&s[1]===sel[2]&&s[2]===sel[3]);
       const going=sel&&(S.films||[]).some(x=>x.k===ui.cineSel);
@@ -3273,11 +3286,17 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
   function dayList(){const D=CN().days||[];return D.length?D:[TODAY]}
   function cinemaSection(){
     const C=CN(),day=ui.cineDay||TODAY,cn=cityNow();const cityName=cn?CITY[cn].name:"Geneva & Zurich";
-    const list=C.films.map(f=>({f,sh:f.shows.filter(s=>s[1]===day&&okCin(s[0])&&upcoming(s))})).filter(x=>x.sh.length).sort((a,b)=>a.sh[0][2].localeCompare(b.sh[0][2]));
+    const all=C.films.map(f=>({f,sh:f.shows.filter(s=>s[1]===day&&okCin(s[0])&&upcoming(s))})).filter(x=>x.sh.length);
+    /* language chips: the languages on screen that day, most screenings first */
+    const cnt={};all.forEach(x=>x.sh.forEach(s=>{const k=langKey(s);cnt[k]=(cnt[k]||0)+1}));
+    const langs=Object.keys(cnt).sort((a,b)=>(a==="en"?-1:b==="en"?1:0)||cnt[b]-cnt[a]||lname(a).localeCompare(lname(b)));
+    if(cineLang!=="all"&&!langs.includes(cineLang)&&!all.length)cineLang="all";
+    const list=all.map(x=>({f:x.f,sh:x.sh.filter(langOk)})).filter(x=>x.sh.length).sort((a,b)=>a.sh[0][2].localeCompare(b.sh[0][2]));
+    const chips=langs.length>1||cineLang!=="all"?'<div class="cl-chips" role="group" aria-label="Language"><button data-cinelang="all" aria-pressed="'+(cineLang==="all")+'">All</button>'+[...new Set((cineLang==="all"?[]:[cineLang]).concat(langs))].map(k=>'<button data-cinelang="'+esc(k)+'" aria-pressed="'+(cineLang===k)+'">'+esc(lname(k))+'</button>').join("")+'</div>':'';
     const D=dayList();const inRange=D.includes(day);
-    let h='<section class="period weekend cine"><div class="period-head"><h2>Cinema · '+cityName+'</h2><label class="datebtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> '+(day===TODAY?"Today":dLbl(day))+' ▾<input type="date" id="cineday" value="'+day+'" min="'+TODAY+'"></label></div><p class="period-note">English original or English subtitles only</p>';
+    let h='<section class="period weekend cine"><div class="period-head"><h2>Cinema · '+cityName+'</h2><label class="datebtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> '+(day===TODAY?"Today":dLbl(day))+' ▾<input type="date" id="cineday" value="'+day+'" min="'+TODAY+'"></label></div><p class="period-note">Original version: English, or with subtitles</p>'+chips;
     if(!inRange)h+='<p class="empty">Times for this day aren\'t out yet. Cinemas usually publish about a week ahead.</p>';
-    else if(!list.length)h+='<p class="empty">No English screenings left on this day.</p>';
+    else if(!list.length)h+='<p class="empty">'+(cineLang!=="all"?'Nothing in '+esc(lname(cineLang))+' left on this day. Try another day or <button class="linkbtn" data-cinelang="all">all languages</button>.':'No screenings left on this day.')+'</p>';
     else{const showAll=ui.cineAll;h+='<div class="day">'+list.slice(0,showAll?99:6).map(x=>filmRow(x.f,x.sh,"day")).join("")+'</div>'+(!showAll&&list.length>6?'<button class="more" data-cineall>+'+(list.length-6)+' more films on this day</button>':'')}
     const L=(C.links||[]).filter(l=>!cn||l.c===cn);
     if(L.length)h+='<p class="clinks">Also check: '+L.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+esc(l.n)+'</a>').join(" · ")+'</p>';
@@ -3287,7 +3306,7 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
     const n=x=>String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
     const list=C.films.filter(f=>n(f.t).includes(n(q))).map(f=>({f,sh:f.shows.filter(s=>okCin(s[0])&&upcoming(s))})).filter(x=>x.sh.length);
     if(!list.length)return "";
-    return '<section class="period weekend cine"><div class="period-head"><h2>🎬 Films matching “'+esc(q)+'”</h2></div><p class="period-note">English original or English subtitles · '+(cityNow()?CITY[cityNow()].name:"both cities")+'</p><div class="day">'+list.map(x=>filmRow(x.f,x.sh,"search")).join("")+'</div></section>'}
+    return '<section class="period weekend cine"><div class="period-head"><h2>🎬 Films matching “'+esc(q)+'”</h2></div><p class="period-note">Original version: English, or with subtitles · '+(cityNow()?CITY[cityNow()].name:"both cities")+'</p><div class="day">'+list.map(x=>filmRow(x.f,x.sh,"search")).join("")+'</div></section>'}
   function decorate(){
     const ag=document.getElementById("agenda");if(!ag||ui.plans)return;
     if(state.q){const sx=searchSection(state.q);if(sx){const em=ag.querySelector(':scope > p.empty');if(em)em.remove();const sn=ag.querySelector(':scope > p.searchnote');if(sn)sn.insertAdjacentHTML("afterend",sx);else ag.insertAdjacentHTML("afterbegin",sx)}return}
@@ -3304,12 +3323,13 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
     const f=ev.target.closest("[data-film]");if(f){ui.cineOpen=ui.cineOpen===f.dataset.film?null:f.dataset.film;ui.cineSel=null;rerender();return}
     const t=ev.target.closest("[data-tm]");if(t){ui.cineSel=ui.cineSel===t.dataset.tm?null:t.dataset.tm;rerender();return}
     if(ev.target.closest("[data-cineall]")){ui.cineAll=true;rerender();return}
+    const lg=ev.target.closest("[data-cinelang]");if(lg){cineLang=lg.dataset.cinelang;try{localStorage.setItem("oa-cinelang",cineLang)}catch(e){}ui.cineOpen=null;ui.cineAll=false;rerender();const b=document.querySelector('.cl-chips [data-cinelang="'+cineLang+'"]');if(b)try{b.focus({preventScroll:true})}catch(e){}return}
     const g=ev.target.closest("[data-filmgo]");if(g){const k=g.dataset.filmgo;const [fid,cid,d,tm]=k.split("|");S.films=S.films||[];const i=S.films.findIndex(x=>x.k===k);
       if(i>=0){S.films.splice(i,1);toast("Removed from your plans")}else{const fl=CN().films.find(x=>x.id===fid),sh=fl&&fl.shows.find(s=>s[0]===cid&&s[1]===d&&s[2]===tm);S.films.push({k,id:fid,t:fl?fl.t:fid,c:cid,cn:(CN().cinemas[cid]||{}).n||"",city:(CN().cinemas[cid]||{}).c||"ge",d,tm,u:sh?sh[4]:""});toast("Added to My plans · "+dLbl(d)+" "+tm)}
       persist();rerender();return}
     const sh=ev.target.closest("[data-filmshare]");if(sh){const fl=CN().films.find(x=>x.id===sh.dataset.filmshare);if(!fl)return;const sel=ui.cineSel&&ui.cineSel.split("|");
       const s0=sel&&sel[0]===fl.id?fl.shows.find(s=>s[0]===sel[1]&&s[1]===sel[2]&&s[2]===sel[3]):fl.shows.find(s=>okCin(s[0])&&upcoming(s));
-      const msg="Fancy seeing "+fl.t+"?"+(s0?" "+CN().cinemas[s0[0]].n+", "+(s0[1]===TODAY?"today":dLbl(s0[1]))+" at "+s0[2]+" ("+langLbl(s0[3])+").":"")+(fl.d?"\n\n"+fl.d:"")+(s0&&s0[4]?"\n\nTickets: "+s0[4]:"");
+      const msg="Fancy seeing "+fl.t+"?"+(s0?" "+CN().cinemas[s0[0]].n+", "+(s0[1]===TODAY?"today":dLbl(s0[1]))+" at "+s0[2]+" ("+langLbl(s0[3],s0)+").":"")+(fl.d?"\n\n"+fl.d:"")+(s0&&s0[4]?"\n\nTickets: "+s0[4]:"");
       if(navigator.share){navigator.share({text:msg}).catch(()=>{})}else window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");return}
   });
   document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="cineday"&&ev.target.value){ui.cineDay=ev.target.value<TODAY?TODAY:ev.target.value;ui.cineOpen=null;ui.cineSel=null;ui.cineAll=false;rerender()}});
@@ -3898,7 +3918,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
 
 /* Batch 2: "Never show me" applies in Explore too (search still finds everything); singles mixers count as dating */
 (function(){const _f=filterOk;filterOk=function(e){if(!_f(e))return false;if(state.q)return true;try{return !(S.prof&&window.OA&&OA.never(e))}catch(x){return true}};
-  const _d=isDating;isDating=function(e){if(_d(e))return true;if(e._dt2==null){let k="";try{k=gloss(e)}catch(x){}e._dt2=/^Singles|singles mixer|speed ?dating|c[ée]lib(?:at|ataires?)|célbat/i.test(k+" "+e.title)}return e._dt2}})();
+  const _d=isDating;isDating=function(e){if(softSingles(e))return false;if(_d(e))return true;if(e._dt2==null){let k="";try{k=gloss(e)}catch(x){}e._dt2=/^Singles|singles mixer|speed ?dating|c[ée]lib(?:at|ataires?)|célbat/i.test(k+" "+e.title)}return e._dt2}})();
 /* Batch 3 · event types: clear title words win over the old guess (which also looked at venue names and descriptions) */
 (function(){
   const R=[
