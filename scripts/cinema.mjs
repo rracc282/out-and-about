@@ -249,6 +249,8 @@ async function filmpodium() {
     const og = (p.match(/<meta[^>]+property="og:description"[^>]*content="([^"]*)"/) || [])[1]
       || (p.match(/<meta[^>]+name="description"[^>]*content="([^"]*)"/) || [])[1] || "";
     desc[fu] = txt(og).replace(/^[“”"'\s]+|[“”"'\s]+$/g, "").slice(0, 400);
+    /* some film pages carry only the cinema's phone number ("T +41 22 …") as their description */
+    if (desc[fu].length < 40 || /^(t\s*)?\+?\d[\d\s.]{6,}$/i.test(desc[fu])) desc[fu] = "";
   }
   for (const x of want.values()) {
     const f = { t: x.info.t, k: "", m: x.info.m, d: desc[x.fu] || "", y: x.info.y };
@@ -291,11 +293,13 @@ async function imdbRatings(ids) {
 async function findSynopsis(F) {
   const u = PAGE[norm(F.t)];
   if (u) { const p = await get(u); const og = p && ((p.match(/<meta[^>]+property="og:description"[^>]*content="([^"]*)"/) || [])[1] || (p.match(/<meta[^>]+name="description"[^>]*content="([^"]*)"/) || [])[1]);
-    const t = txt(og || "").replace(/^[“”"'\s]+|[“”"'\s]+$/g, ""); if (t.length > 40 && !/^les scala|cinémas? /i.test(t)) return { fr: t.slice(0, 450) }; }
+    const t = txt(og || "").replace(/^[“”"'\s]+|[“”"'\s]+$/g, ""); if (t.length > 40 && !/^les scala|cinémas? |^(t\s*)?\+?\d[\d\s.]{6,}$/i.test(t)) return { fr: t.slice(0, 450) }; }
   const yr = F.y || "", base = String(F.t).replace(/\s*[-–:]\s.*$/, "").trim();
   for (const q of [yr && `${base} (${yr} film)`, `${base} (film)`, base].filter(Boolean)) {
     const j = await get("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(q.replace(/ /g, "_")), true);
-    if (j && j.type === "standard" && /\bfilm\b|\bdocumentary\b|\bmovie\b/i.test((j.description || "") + " " + (j.extract || "").slice(0, 200))) return { en: String(j.extract || "").slice(0, 450) };
+    const about = (j && (j.description || "") + " " + (j.extract || "").slice(0, 300)) || "";
+    /* the right film: Wikipedia calls it a film, and when we know the year, it says that year */
+    if (j && j.type === "standard" && /\bfilm\b|\bdocumentary\b|\bmovie\b/i.test(about) && (!yr || about.includes(String(yr)))) return { en: String(j.extract || "").slice(0, 450) };
   }
   return {};
 }
