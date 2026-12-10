@@ -580,8 +580,6 @@ body.city-both .pick .pcity{display:inline}
 [data-pal="city"]{--bg:#f6f6f5;--lake:#DA291C;--band:#DA291C;--lake-soft:#fde5e3;--sun:#2b2f38;--sun-soft:#e9ebee}
 [data-pal="lavender"]{--bg:#f5f3fa;--surface:#ffffff;--ink:#231d33;--muted:#6d6585;--line:#e2dcef;--lake:#6a4fa3;--lake-soft:#ece6f7;--sun:#d4618f;--sun-soft:#fbe4ee;--red:#b3402e;--night:#3a4f8a;--night-soft:#e2e7f4;--go:#2e7d5b;--go-soft:#e0f1e8;--band:#4f3a80;--band-ink:#fff;--band-card:rgba(255,255,255,.13)}
 [data-pal="forest"]{--bg:#f2f5f1;--surface:#ffffff;--ink:#17261b;--muted:#5d6f61;--line:#d7e2d8;--lake:#2f6b45;--lake-soft:#dfeee4;--sun:#e2a21b;--sun-soft:#fbf0d4;--red:#b3402e;--night:#3a4f8a;--night-soft:#e2e7f4;--go:#2e7d5b;--go-soft:#e0f1e8;--band:#24533a;--band-ink:#fff;--band-card:rgba(255,255,255,.13)}
-[data-pal="custom"]{--lake:var(--c1,#00a35c);--band:var(--c1,#00a35c);--lake-soft:color-mix(in srgb,var(--c1,#00a35c) 14%,white);--sun:var(--c2,#ff8a00);--sun-soft:color-mix(in srgb,var(--c2,#ff8a00) 16%,white);--band-ink:#fff;--band-card:rgba(255,255,255,.13)}
-.custompal{display:flex;gap:10px;align-items:center;margin:8px 0 4px;font-size:13px}.custompal input{width:38px;height:30px;border:0;padding:0;background:none}
 
 .searchrow{margin-top:16px!important}
 .quickrow{margin-bottom:0!important}
@@ -602,26 +600,14 @@ body.city-both .pick .pcity{display:inline}
 .top h1{font-size:36px!important}
 .citytog{margin-left:14px!important;font-size:16px!important;padding:6px 14px!important;background:var(--ink)!important;color:var(--surface,#fff)!important;border-color:var(--ink)!important;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 @media (max-width:370px){.top h1{font-size:31px!important}.citytog{margin-left:8px!important;font-size:15px!important}}
-.custompal{display:flex!important;align-items:center;gap:16px;margin:10px 2px 6px}
-.custompal>span{font-size:13px;font-weight:600}
-.custompal label{display:flex;align-items:center;gap:8px;font-size:13px}
-.custompal input[type=color]{-webkit-appearance:none;appearance:none;width:26px!important;height:26px!important;border-radius:50%;border:1px solid var(--line,#ccc)!important;padding:0!important;overflow:hidden;cursor:pointer;background:none}
-.custompal input[type=color]::-webkit-color-swatch-wrapper{padding:0}
-.custompal input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
-.custompal input[type=color]::-moz-color-swatch{border:none;border-radius:50%}
 .top h1{flex-wrap:nowrap!important;white-space:nowrap;font-size:clamp(26px,8.2vw,36px)!important}.citytog{margin-left:clamp(6px,2.5vw,14px)!important;font-size:clamp(13px,3.9vw,16px)!important;padding:5px 11px!important}.top .tl{min-width:0;flex:1 1 auto}
 .top h1{font-size:clamp(22px,7vw,36px)!important}.citytog{font-size:clamp(12.5px,3.6vw,16px)!important;padding:4px 10px!important;margin-left:clamp(6px,2vw,14px)!important}#acctbtn{margin-left:auto!important;flex:0 0 auto}.top{gap:6px!important}
 
-.custompal{justify-content:space-between!important;border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px!important;margin:10px 0 6px!important;background:var(--surface,#fff)}
-.custompal .cps{display:flex;gap:14px;align-items:center}
-.custompal>span:first-child{font-size:14px;font-weight:600}
-:root[data-pal="custom"] .custompal{border:2px solid var(--ink,#14212b);padding:9px 13px!important}
 /* ===== design system: every template = one main colour + one accent on shared neutrals ===== */
 html:root{--p:#0f6e7f;--a:#e2725b;--bg0:#f4f6f7}
 html:root[data-pal="atelier"]{--p:#a24a2a;--a:#5f7d34;--bg0:#f8f3ee}
 html:root[data-pal="city"]{--p:#c8102e;--a:#1d2433;--bg0:#f6f5f4}
 html:root[data-pal="forest"]{--p:#275c41;--a:#d39b2a;--bg0:#f2f5f1}
-html:root[data-pal="custom"]{--p:var(--c1,#00a35c);--a:var(--c2,#ff8a00);--bg0:#f4f6f6}
 html:root,html:root[data-pal]{
   --bg:var(--bg0);--surface:#ffffff;--ink:#17202a;--muted:#5d6874;--line:#e2e7eb;
   --lake:var(--p);--band:var(--p);--night:var(--p);--go:var(--p);--sun:var(--a);
@@ -983,9 +969,6 @@ button[data-pal]{background:transparent!important;color:inherit!important}
 button[data-pal][aria-pressed="false"]{border-color:rgba(128,128,128,.3)!important}
 .pl-acts button{white-space:nowrap}
 @media (max-width:380px){.pl-acts{gap:6px!important;flex-wrap:wrap;row-gap:6px}.pl-acts button{padding-inline:10px!important;font-size:13.5px!important}nav.tabs button{font-size:10.5px!important;white-space:nowrap;letter-spacing:-.01em}}
-/* custom colours: keep text readable when a light colour is chosen */
-html:root[data-pal="custom"].c1-light{--p:color-mix(in srgb,var(--c1) 50%,#000)!important}
-html:root[data-pal="custom"].c2-light{--a:color-mix(in srgb,var(--c2) 50%,#000)!important}
 /* older iPhones (iOS 15–16.1) have no color-mix: use plain colours that still read well */
 @supports not (color:color-mix(in srgb,red,red)){
  html:root{--lake-soft:#e3eff2!important;--night-soft:#e3eff2!important;--go-soft:#e3eff2!important;--sun-soft:#fbeae6!important}
@@ -1040,7 +1023,7 @@ html[data-theme="dark"] .toast>span::before,html[data-theme="dark"] .toast butto
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
 </style>
 
-<script>try{var _t=JSON.parse(localStorage.getItem("sorties-theme")||"{}");if(_t.pal&&_t.pal!=="classic")document.documentElement.setAttribute("data-pal",_t.pal);if(_t.mode==="light"||_t.mode==="dark")document.documentElement.setAttribute("data-theme",_t.mode)}catch(e){}</script>
+<script>try{var _t=JSON.parse(localStorage.getItem("sorties-theme")||"{}");if(_t.pal==="custom"){_t.pal="classic";delete _t.c1;delete _t.c2;localStorage.setItem("sorties-theme",JSON.stringify(_t))}if(_t.pal&&_t.pal!=="classic")document.documentElement.setAttribute("data-pal",_t.pal);if(_t.mode==="light"||_t.mode==="dark")document.documentElement.setAttribute("data-theme",_t.mode)}catch(e){}</script>
 <div class="wrap">
 <header class="top">
   <div class="tl"><h1>Out &amp; About <button class="citytog" id="citytog" aria-label="Switch city">Geneva ⇄</button></h1>
@@ -1065,7 +1048,6 @@ html[data-theme="dark"] .toast>span::before,html[data-theme="dark"] .toast butto
       <button data-pal="city"><span class="sw"><i style="background:#c8102e"></i><i style="background:#1d2433"></i><i style="background:#f6f5f4"></i></span>Red</button>
       <button data-pal="forest"><span class="sw"><i style="background:#275c41"></i><i style="background:#d39b2a"></i><i style="background:#f2f5f1"></i></span>Forest</button>
     </div>
-    <div class="custompal" id="custompal"><span>Your own</span><span class="cps"><label>Main <input type="color" id="cc1" value="#00a35c"></label><label>Accent <input type="color" id="cc2" value="#ff8a00"></label></span></div>
     <p class="lbl">Mode</p>
     <div class="modes"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div>
   </div>
@@ -3166,14 +3148,7 @@ document.addEventListener("input",ev=>{const inp=ev.target.closest("#onb input[d
 document.addEventListener("click",ev=>{const b=ev.target.closest(".addrsug [data-ll]");if(!b)return;const box=b.parentElement,c=box.id.slice(4),inp=document.getElementById("addr-"+c);
   inp.value=b.dataset.lab;inp.dataset.ll=b.dataset.ll;inp.dataset.lab=b.dataset.lab;box.innerHTML="";const ok=document.getElementById("ok-"+c);if(ok)ok.innerHTML='<span class="ok">✓ Found: '+esc(b.dataset.lab)+'</span>'},true);
 
-/* custom colours */
-function applyCustom(){let t={};try{t=JSON.parse(localStorage.getItem("sorties-theme")||"{}")}catch(e){}const r=document.documentElement;
-  if(t.c1){r.style.setProperty("--c1",t.c1);const a=document.getElementById("cc1");if(a)a.value=t.c1;const s1=document.getElementById("cs1");if(s1)s1.style.background=t.c1}
-  if(t.c2){r.style.setProperty("--c2",t.c2);const b=document.getElementById("cc2");if(b)b.value=t.c2;const s2=document.getElementById("cs2");if(s2)s2.style.background=t.c2}
-  const L=h=>{const m=String(h||"").match(/^#?([0-9a-f]{6})$/i);if(!m)return 0;const v=[0,2,4].map(i=>parseInt(m[1].substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]};
-  r.classList.toggle("c1-light",L(t.c1||"#00a35c")>.3);r.classList.toggle("c2-light",L(t.c2||"#ff8a00")>.3)}
-["cc1","cc2"].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener("input",()=>{let t={};try{t=JSON.parse(localStorage.getItem("sorties-theme")||"{}")}catch(e){}t[id==="cc1"?"c1":"c2"]=el.value;t.pal="custom";try{localStorage.setItem("sorties-theme",JSON.stringify(t))}catch(e){}document.documentElement.setAttribute("data-pal","custom");applyCustom();document.querySelectorAll(".pals [data-pal]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pal==="custom")))})});
-applyCustom();
+/* (custom colours removed 10 Dec: only the preset looks, in light and dark) */
 
 /* settings: colours & mode live inside the one settings panel */
 (function(){const ap=document.getElementById("acctpanel"),tp=document.getElementById("themepanel");if(!ap||!tp)return;
@@ -3555,12 +3530,14 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   /* A showtime already in My plans wins outright — otherwise the Plan would offer a different
      showtime of a film she has already booked, and "＋ My plans" would add it a second time. */
   const fRank=e=>(filmIn(e)?0:1)*100000+(e._lang==="en"?0:1)*10000+((interval(e)||{}).s||0);
+  /* owner, 10 Dec: "don't add movies to the plans just to explore, they create a lot of noise" — films stay in
+     Culture → Cinema; the Plan no longer offers them; a film she already added still holds its slot. */
   function filmCands(s,c){const C=window.CINE;if(!C||!C.films)return [];const best=new Map();
     C.films.forEach(f=>{
       if(hidden.has("filmid~"+f.id))return;
       (f.shows||[]).forEach(sh=>{
         if(sh[1]!==s.d)return;const cin=CINEMAS()[sh[0]];if(!cin||cin.c!==c)return;
-        const e=filmEv(f,sh);if(!e||isPast(e)||never(e))return;
+        const e=filmEv(f,sh);if(!e||isPast(e)||never(e)||!filmIn(e))return; /* only films she already chose */
         const i=interval(e);if(!i)return;
         if(s.d===TODAY&&i.s<nowMin()+45)return;
         if(!fits(e,s))return;
@@ -3581,6 +3558,8 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
   function cands(s,ctx,moods,who){const c=city();/* read the dearest figure anywhere in the price, with or without a CHF in front: ticketed shows
    write "CHF 27–137", "ab 80.-" and plenty else, and only the top of the range tells us anything */
     const pricey=e=>{const n=(String(e.price||"").match(/\d{2,4}/g)||[]).map(Number);return n.length&&Math.max(...n)>150&&!goingSet.has(e.id)};let L=EVENTS.filter(e=>cityOf(e)===c&&!e.folded&&!pricey(e)&&!isPast(e)&&!isDel(e)&&!hidden.has(e.id)&&(wantsDating()||!isDating(e))&&fits(e,s)&&!never(e)&&(goingSet.has(e.id)||(isLocal(e)&&!e.fr&&!far(e))));
+    /* owner, 10 Dec: no film screenings in the Plan (festivals still count); they are all in Culture */
+    L=L.filter(e=>goingSet.has(e.id)||/festival|in concert|ciné-?concert/i.test(e.title)||!/\b(film|cinema|cinéma|kino|screening|projection|movie)\b/i.test((e.kind||"")+" "+(e._pk||"")+" "+e.title));
     if(ctx==="we"&&s.k==="m")L=L.concat(hikes());
     L=L.concat(filmCands(s,c));
     return L.map(e=>({e,v:score(e,s,ctx,moods,who)})).sort((a,b)=>b.v-a.v)}
@@ -4764,6 +4743,179 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
    ".bk-so{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--muted);font-size:12px;font-weight:600;vertical-align:2px}";
   document.head.appendChild(st);
   if(document.getElementById("agenda"))try{render()}catch(e){}
+})();
+</script>
+
+<script>/* Batch 18 · owner, 10 Dec: a slimmer top, aligned menus, hike routes with a map, skiing within 90 min */
+(function(){
+  const st=document.createElement("style");st.id="b18css";st.textContent=[
+  /* one slim header: title, city and settings on one line; no "Updated…" line */
+  "html body header.top{padding-top:6px!important;padding-bottom:2px!important;margin-bottom:4px!important;align-items:center!important;min-height:0!important}",
+  "html body header.top h1{font-size:26px!important;line-height:1.2!important;margin:0!important}",
+  "html body header.top .stamp{margin:0!important;min-height:0!important}html body #stamp-upd{display:none!important}",
+  "html body header.top .themebtn{width:44px!important;height:44px!important}",
+  "@media (max-width:374px){html body header.top h1{font-size:22px!important;gap:6px!important}html body header.top .citytog{font-size:14px!important;padding:5px 10px!important}html body header.top{gap:6px!important}}",
+  "#planview .pl-tune svg{display:inline-block!important;flex:0 0 auto;stroke:var(--lake)!important}",
+  /* Plan card buttons: one row at every width, "I'm going" visible in dark mode too */
+  "#planview .pl-acts{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;align-items:center!important}",
+  "#planview .pl-acts>[data-plkeep]{background:var(--lake-soft)!important;color:var(--lake)!important;border:1px solid color-mix(in srgb,var(--lake) 35%,transparent)!important}",
+  "#planview .pl-acts>.x{margin-left:auto!important}",
+  "@media (max-width:374px){#planview .pl-acts{flex-wrap:wrap!important;row-gap:8px!important}#planview .pl-acts>button{font-size:14px!important;padding:0 12px!important;min-height:44px!important}}",
+  "#planview .pl-acts>button{white-space:nowrap!important;flex:0 0 auto}",
+  "#plsheet .pl-iacts>[data-plgo]{background:var(--lake)!important;color:var(--on-lake,#fff)!important;border-color:var(--lake)!important}",
+  /* Plan: no 'Your week' heading or date line; tighter day header */
+  "#planview .pl-top{margin:0 0 12px!important}",
+  "#planview .pl-top+.pl-h+.pl-sub{display:none!important}",
+  "#planview .pl-top+.pl-h{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important}",
+  "#planview .pl-day>h3,#planview .pl-day h3:first-child{margin-top:4px!important}",
+  /* the ⋯ actions row: three equal-height buttons with the same border, ⋯ a square */
+  "article.ev .acts{display:flex!important;gap:8px!important;align-items:stretch!important;flex-wrap:nowrap!important}",
+  "article.ev .acts>*{min-height:44px!important;border-radius:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important}",
+  "article.ev .acts>*{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;line-height:1.15!important;text-align:center!important;padding-inline:12px!important}",
+  "article.ev .acts>.lnk.cal{flex:0 0 44px!important;width:44px!important;padding:0!important}",
+  "@media (max-width:359px){article.ev .acts{flex-wrap:wrap!important}}",
+  "article.ev .acts>.morebtn{flex:0 0 44px!important;width:44px!important;padding:0!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important}",
+  "article.ev .acts>.morebtn[aria-expanded=\"true\"]{background:var(--lake-soft)!important;border-color:var(--lake)!important}",
+  /* the ⋯ panel: an even two-column grid */
+  ".morepanel{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:12px!important;border-radius:12px!important}",
+  ".morepanel>a,.morepanel>button{width:100%!important;min-height:44px!important;margin:0!important;border-radius:10px!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important}",
+  ".morepanel>:not(a):not(button){grid-column:1/-1}",
+  /* Plan detail sheet: actions in an even grid, option rows all alike */
+  "#plsheet .pl-iacts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}",
+  "#plsheet .pl-iacts>*{width:100%!important;min-height:44px!important;margin:0!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important}",
+  "#plsheet .pl-iacts>[data-plgo]{order:-2}#plsheet .pl-iacts>[data-shev],#plsheet .pl-iacts>[data-shfilm]{order:-1}",
+  "html body #plsheet .pl-sheet button.pl-opt{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;text-align:left!important;min-height:48px!important}",
+  "html body #plsheet .pl-sheet button.pl-opt>span{margin-left:auto!important}",
+  /* hikes: the route line and the map */
+  "#themepanel .pals+.lbl{margin-top:24px!important}",
+  ".ski-sum:focus-visible{outline:2px solid var(--sun);outline-offset:-3px}",
+  ".hk-legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:-4px 0 12px}.hk-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}",
+  ".hk-route{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}",
+  ".hk-map{position:relative;margin:4px 0 12px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--lake-soft)}",
+  ".hk-map svg{display:block;width:100%;height:auto}.hk-map .att{position:absolute;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);color:#333;padding:0 4px;border-radius:4px}",
+  ".hk-map .ld{padding:40px 12px;text-align:center;color:var(--muted);font-size:13px}",
+  /* skiing */
+  ".skis{margin:32px 0 16px}.skis h2{font:400 24px/1.2 var(--display);margin:0 0 4px}.skis .hk-sub{margin:0 0 12px}",
+  ".ski{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}",
+  ".ski-sum{display:block;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;padding:16px;cursor:pointer}",
+  ".ski-n{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:17px}.ski-n small{font-weight:500;color:var(--muted);font-size:13px;white-space:nowrap}",
+  ".ski-f{display:block;color:var(--muted);font-size:14px;margin-top:4px}",
+  ".ski-lv{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ski-lv span{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}",
+  ".ski-lv .b{background:#e5f3e8;color:#1f6b35;border-color:#bfe0c8}.ski-lv .i{background:#e3eefb;color:#1d4f91;border-color:#bcd4f2}.ski-lv .a{background:#2a2f36;color:#fff;border-color:#2a2f36}",
+  ":root[data-theme=dark] .ski-lv .b{background:#173322;color:#9be0b0;border-color:#2b5a3b}:root[data-theme=dark] .ski-lv .i{background:#152842;color:#a9c8f3;border-color:#2a4a75}:root[data-theme=dark] .ski-lv .a{background:#e8eaed;color:#111;border-color:#e8eaed}",
+  "@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .ski-lv .b{background:#173322;color:#9be0b0;border-color:#2b5a3b}:root:not([data-theme=light]) .ski-lv .i{background:#152842;color:#a9c8f3;border-color:#2a4a75}:root:not([data-theme=light]) .ski-lv .a{background:#e8eaed;color:#111;border-color:#e8eaed}}",
+  ".ski-body{padding:0 16px 16px;font-size:14.5px}.ski-body p{margin:0 0 8px}",
+  ".ski-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ski-acts a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--lake);font-weight:600;text-decoration:none;font-size:14px;text-align:center;padding:0 8px}"
+  ].join("\n");document.head.appendChild(st);
+
+  /* ---------- hikes: what the route is, in one line, and a map of it ---------- */
+  const ROUTE={
+    "hike-saleve-balcony":"Out and back along the ridge: Salève cable car top station → La Croisette → back the same way",
+    "hike-lavaux-lutry-cully":"One way: Lutry station → through the vineyard terraces → Cully station",
+    "hike-lavaux-chexbres":"One way, mostly downhill: Chexbres-Village station → terraces → Epesses station",
+    "hike-vevey-chillon":"One way along the lake: Vevey → Clarens → Montreux → Chillon Castle (train back from Veytaux-Chillon)",
+    "hike-la-dole":"Loop from La Givrine station: up to La Dôle summit, back across the Jura pastures",
+    "hike-allondon":"One way: Russin station → Allondon valley → Dardagny vineyards → La Plaine station",
+    "hike-rhone-jonction":"One way along the river: Pointe de la Jonction → Rhône banks → Le Lignon (bus back)",
+    "hike-lac-de-joux":"One way along the shore: Le Pont station → Les Bioux → Le Sentier-Orient station",
+    "hike-signal-de-bougy":"One way: Rolle station → up through the vineyards → Signal de Bougy → down to Aubonne (bus back)",
+    "hike-versoix-river":"Loop from Versoix station along the river and through the Versoix woods"};
+  const routeOf=t=>ROUTE[t.id]||ROUTE["hike-"+String(t.id).replace(/^hike-/,"")]||"";
+  window.OA_HIKEROUTE=routeOf;
+  const GPX={};
+  async function track(url){if(GPX[url])return GPX[url];const r=await fetch(url);const x=await r.text();
+    const p=[...x.matchAll(/<trkpt[^>]*lat="([-\d.]+)"[^>]*lon="([-\d.]+)"|<trkpt[^>]*lon="([-\d.]+)"[^>]*lat="([-\d.]+)"/g)].map(m=>m[1]?[+m[1],+m[2]]:[+m[4],+m[3]]);
+    const step=Math.max(1,Math.floor(p.length/180));GPX[url]=p.filter((_,i)=>i%step===0||i===p.length-1);return GPX[url]}
+  const X=(lon,z)=>(lon+180)/360*256*2**z, Y=(lat,z)=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*256*2**z};
+  function mapSVG(pts){const W=640,H=360,pad=28;let z=16;
+    const fit=z=>{const xs=pts.map(p=>X(p[1],z)),ys=pts.map(p=>Y(p[0],z));return {x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}};
+    let b=fit(z);while(z>9&&(b.x1-b.x0>W-2*pad||b.y1-b.y0>H-2*pad)){z--;b=fit(z)}
+    const ox=(b.x0+b.x1)/2-W/2,oy=(b.y0+b.y1)/2-H/2;
+    let tiles="";for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(let ty=Math.floor(oy/256);ty<=Math.floor((oy+H)/256);ty++)
+      tiles+='<image href="https://tile.openstreetmap.org/'+z+'/'+tx+'/'+ty+'.png" x="'+(tx*256-ox).toFixed(1)+'" y="'+(ty*256-oy).toFixed(1)+'" width="256" height="256"/>';
+    const P=pts.map(p=>(X(p[1],z)-ox).toFixed(1)+","+(Y(p[0],z)-oy).toFixed(1));
+    const a=P[0].split(","),e=P[P.length-1].split(","),loop=Math.hypot(a[0]-e[0],a[1]-e[1])<14;
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Map of the route">'+tiles+
+      '<polyline points="'+P.join(" ")+'" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>'+
+      '<polyline points="'+P.join(" ")+'" fill="none" stroke="#d9480f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'+
+      (loop?'':'<circle cx="'+e[0]+'" cy="'+e[1]+'" r="9" fill="#1d2433" stroke="#fff" stroke-width="3"/>')+
+      '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="9" fill="#2f9e44" stroke="#fff" stroke-width="3"/>'+
+      '</svg>'+'<!--loop:'+(loop?1:0)+'-->'}
+  async function drawMaps(){for(const box of document.querySelectorAll(".hk-map[data-gpx]:not([data-done])")){box.dataset.done=1;
+    try{if(!navigator.onLine)throw 0;const pts=await track(box.dataset.gpx);if(pts.length<2)throw 0;const svg=mapSVG(pts),loop=/loop:1/.test(svg);
+      box.innerHTML=svg+'<a class="att" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+      box.insertAdjacentHTML("afterend",'<p class="hk-legend"><span><i style="background:#2f9e44"></i>Start'+(loop?' and finish':'')+'</span>'+(loop?'':'<span><i style="background:#1d2433;box-shadow:0 0 0 2px #fff"></i>Finish</span>')+'<span><i style="background:#d9480f;border-radius:2px;height:4px;width:14px;vertical-align:2px"></i>Route</span></p>')}
+    catch(e){box.innerHTML='<div class="ld">The map needs a connection. Use the map links below.</div>'}}}
+  function decorateHikes(){const T=window.TRIPS||(typeof TRIPS!=="undefined"?TRIPS:[]);
+    document.querySelectorAll("#hikes article.hk").forEach(a=>{const id=a.id.replace(/^trip-/,"");const t=T.find(x=>x.id===id);if(!t)return;
+      const sum=a.querySelector(".hk-sum");const r=routeOf(t);
+      if(r&&sum&&!sum.querySelector(".hk-route")){const nm=sum.querySelector(".hk-name");(nm||sum).insertAdjacentHTML("afterend",'<span class="hk-route">'+esc(r)+'</span>')}
+      const body=a.querySelector(".hk-body");if(body&&!body.querySelector(".hk-map")&&t.hike&&t.hike.gpx){
+        const first=body.querySelector("p");const html='<div class="hk-map" data-gpx="'+esc(t.hike.gpx)+'"><div class="ld">Loading the map…</div></div>';
+        if(first)first.insertAdjacentHTML("afterend",html);else body.insertAdjacentHTML("afterbegin",html)}});
+    drawMaps()}
+
+  /* ---------- skiing within about 90 minutes by public transport ---------- */
+  const g=q=>"https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+encodeURIComponent(q);
+  const sbb=(from,to)=>"https://www.sbb.ch/en?von="+encodeURIComponent(from)+"&nach="+encodeURIComponent(to);
+  const SKI={ge:[
+    {id:"ski-dole",n:"La Dôle & Les Tuffes (Les Rousses)",fl:"🇨🇭🇫🇷",t:"about 1h10",p:"€40.50 day pass",lv:["b","i"],
+      how:"Train to Nyon (15 min), then the little Nyon–St-Cergue–Morez train up to La Cure (about 45 min). The Dôle and Tuffes lifts straddle the Swiss–French border here.",
+      what:"The Jura sur Léman area: 35 slopes, mostly green and blue, with lake and Mont Blanc views from La Dôle. Good for relaxed cruising and building confidence.",
+      when:"Planned 5 Dec 2026 – 21 Mar 2027, snow permitting. Magic Pass valid.",
+      links:[["Lifts & prices","https://www.lesrousses.com/en/sejourner/informations-pratique/infos-pistes-station-des-rousses/infos-pistes-ski-alpin/"],["Train times",sbb("Genève","La Cure")]]},
+    {id:"ski-stcergue",n:"Saint-Cergue",fl:"🇨🇭",t:"about 55 min",p:"CHF 24 day pass",lv:["b"],
+      how:"Train to Nyon, then the Nyon–St-Cergue–Morez train to St-Cergue; the slopes are a few minutes' walk from the station.",
+      what:"A tiny village area with a few drag lifts: ideal for a first time on skis, a lesson, or a couple of hours after work.",
+      when:"Roughly mid-December to mid-March when there's snow (low altitude, so check before going).",
+      links:[["Snow & lifts","https://search.ch/meteo/snow/st-cergue"],["Train times",sbb("Genève","St-Cergue")]]},
+    {id:"ski-montsjura",n:"Monts Jura: Lélex-Crozet",fl:"🇫🇷",t:"about 1h20",p:"€38 day pass",lv:["b","i","a"],
+      how:"Tram 18 to CERN, then bus 67 to Crozet (télécabine). The gondola takes you up from there; the same pass covers Mijoux-La Faucille.",
+      what:"The biggest vertical in the Jura (about 800 m), with real red and black runs at Lélex-Crozet and easy slopes for learning at La Faucille. Huge view over Geneva and the lake from Mont Rond.",
+      when:"19 Dec 2026 – 29 Mar 2027 on the main sectors. Magic Pass valid.",
+      links:[["Prices","https://skipass.paysdegex-montsjura.com/en/tous-les-tarifs"],["Directions",g("Télécabine du Fierney, Crozet")]]},
+    {id:"ski-chamonix",n:"Chamonix (Le Pass)",fl:"🇫🇷",t:"about 1h15–1h30",p:"€71 day pass (from €49 online)",lv:["i","a"],
+      how:"Direct coach from Geneva airport or Cornavin (AlpyBus, FlixBus, Swiss Tours and others), about 1h15–1h30. Book a seat ahead, then the free ski buses in the valley.",
+      what:"Big mountain skiing: Brévent-Flégère, Grands Montets, Balme. Best for confident intermediates and advanced skiers; beginners do better at Les Houches.",
+      when:"First areas open from 28 Nov 2026, the rest from mid-December, until spring.",
+      links:[["Ski passes","https://en.chamonix.com/activities/winter-ski-and-lift-passes"],["Directions",g("Chamonix-Mont-Blanc, gare routière")]]}],
+   zh:[
+    {id:"ski-flumserberg",n:"Flumserberg",fl:"🇨🇭",t:"about 1h15",p:"CHF 72 day pass (more at weekends)",lv:["b","i","a"],
+      how:"Train to Unterterzen (about 1 h), then the gondola straight up to the slopes.",
+      what:"The big one near Zurich: wide blue and red runs above the Walensee, a few blacks, and plenty of nursery areas. Night skiing on some evenings.",
+      when:"12 Dec 2026 – 29 Mar 2027, snow permitting.",
+      links:[["Prices","https://www.flumserberg.ch/en/information/Tickets-rates/Day-and-multi-day-ski-tickets"],["Train times",sbb("Zürich HB","Unterterzen")]]},
+    {id:"ski-ybrig",n:"Hoch-Ybrig",fl:"🇨🇭",t:"about 1h25",p:"CHF 62 day pass",lv:["b","i"],
+      how:"S-Bahn to Einsiedeln, then the bus to Weglosen; the cable car leaves from the stop.",
+      what:"The closest proper ski area to Zurich: easy-going blues and reds, a snow park, and a sunny plateau. Busy on sunny Saturdays.",
+      when:"From 28 Nov 2026, snow permitting, to mid-April.",
+      links:[["Ski area","https://www.hoch-ybrig.ch"],["Train times",sbb("Zürich HB","Weglosen")]]},
+    {id:"ski-stoos",n:"Stoos",fl:"🇨🇭",t:"about 1h30",p:"CHF 58 day pass (CHF 56 online)",lv:["i","a"],
+      how:"Train to Schwyz, bus to the valley station, then the world's steepest funicular up to the car-free village.",
+      what:"Steeper, more varied runs off the Fronalpstock and Klingenstock, with views over Lake Lucerne. Better once you're comfortable on reds.",
+      when:"12 Dec 2026 – 4 Apr 2027.",
+      links:[["Prices","https://www.stoos.ch/en/pages/winter-sports-ticket-prices"],["Train times",sbb("Zürich HB","Schwyz, Stoosbahn")]]},
+    {id:"ski-sattel",n:"Sattel-Hochstuckli",fl:"🇨🇭",t:"about 1h",p:"CHF 35 day pass (CHF 40 with the valley run)",lv:["b"],
+      how:"Train to Sattel-Aegeri; the revolving gondola starts by the station.",
+      what:"A small family hill: gentle runs, a ski school and a long toboggan run. Good for a first day or an easy half day.",
+      when:"Daily 19 Dec 2026 – 7 Mar 2027 when there's snow; weekends from 28 Nov.",
+      links:[["Ski & prices","https://www.sattel-hochstuckli.ch/en/adventures/skiing.html"],["Train times",sbb("Zürich HB","Sattel-Aegeri")]]}]};
+  const LV={b:"Beginner",i:"Intermediate",a:"Advanced"};
+  const TRAIN="<svg class='ic' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='3' width='14' height='14' rx='3'/><path d='M5 11h14M9 21l1.5-4M15 21l-1.5-4'/><circle cx='9' cy='14' r='.6' fill='currentColor'/><circle cx='15' cy='14' r='.6' fill='currentColor'/></svg>";
+  ui.skiOpen=ui.skiOpen||null;
+  function skiRow(s){const op=ui.skiOpen===s.id;
+    return '<article class="ski" id="'+s.id+'"><button class="ski-sum" data-ski="'+s.id+'" aria-expanded="'+op+'"><span class="ski-n"><span>'+esc(s.n)+'</span><small>'+s.fl+'</small></span>'+
+      '<span class="ski-f">'+TRAIN+' '+esc(s.t)+' · '+esc(s.p)+'</span><span class="ski-lv">'+s.lv.map(k=>'<span class="'+k+'">'+LV[k]+'</span>').join("")+'</span></button>'+
+      (op?'<div class="ski-body"><p>'+esc(s.what)+'</p><p><b>Getting there:</b> '+esc(s.how)+'</p><p><b>Season:</b> '+esc(s.when)+'</p><p style="color:var(--muted);font-size:13px">Prices are for an adult day pass and can change with dynamic pricing; check before you go.</p>'+
+        '<div class="ski-acts">'+s.links.map(([n,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+' ↗</a>').join("")+'</div></div>':'')+'</article>'}
+  function addSkiing(){const el=document.getElementById("trips");if(!el||el.querySelector(".skis"))return;const c=ui.city==="zh"?"zh":"ge";
+    const L=ui.city==="both"?SKI.ge.concat(SKI.zh):SKI[c];
+    el.insertAdjacentHTML("beforeend",'<section class="skis" id="skiing"><h2>Skiing near '+(ui.city==="zh"?"Zurich":ui.city==="both"?"you":"Geneva")+'</h2><p class="hk-sub">Up to about 90 minutes by public transport, France included. Adult day-pass price and the level each area suits.</p>'+L.map(skiRow).join("")+'</section>')}
+  document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ski]");if(!b)return;ui.skiOpen=ui.skiOpen===b.dataset.ski?null:b.dataset.ski;
+    const sec=document.getElementById("skiing");if(sec){sec.remove();addSkiing();const a=document.getElementById(b.dataset.ski);const nb=a&&a.querySelector("[data-ski]");if(nb)try{nb.focus({preventScroll:true})}catch(e){}}});
+  if(typeof renderTrips==="function"){const _rt=renderTrips;renderTrips=function(){_rt.apply(this,arguments);try{decorateHikes();addSkiing()}catch(e){console.error(e)}}}
+  window.OA_SKI=SKI;
+  try{if(document.getElementById("trips"))renderTrips()}catch(e){}
 })();
 </script>
 
