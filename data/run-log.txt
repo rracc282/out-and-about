@@ -1,1 +1,10 @@
 2026-12-10T05:47:33Z started
+step 0 ok (add_repo tool not available; repo already cloned)
+step 1 ok
+step 2 ok (14 searches/fetches; 4 adds)
+step 3 ok
+step 4 ok
+step 5 ok
+step 6 ok
+step 7 ok
+watch-list items added this week: Theater 11 (Mummenschanz Adieu), Silvesterzauber Zurich (New Year's Eve), Kanzlei flea market (recurring, 12 & 19 Dec)
