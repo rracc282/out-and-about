@@ -1,10 +1,1 @@
-2026-12-03T05:47:33Z started
-step 0 ok
-step 1 ok
-step 2 ok
-step 3 ok
-step 4 ok
-step 5 ok
-step 6 ok
-step 7 ok
-Watch-list items added this week: Christmas markets — Heiliger Bimbam (Zurich, Halle 550), Marché de Noël de la Fusterie (Geneva), Happy Market Îlot 13 (Geneva). Escalade, Carouge and other Christmas markets were already listed.
+2026-12-10T05:47:33Z started
