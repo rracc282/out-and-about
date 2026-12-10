@@ -4844,7 +4844,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   async function drawMaps(){for(const box of document.querySelectorAll(".hk-map[data-gpx]:not([data-done])")){box.dataset.done=1;
     try{if(!navigator.onLine)throw 0;const pts=await track(box.dataset.gpx);if(pts.length<2)throw 0;const svg=mapSVG(pts),loop=/loop:1/.test(svg);
       box.innerHTML=svg+'<a class="att" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
-      box.insertAdjacentHTML("afterend",'<p class="hk-legend"><span><i style="background:#2f9e44"></i>Start'+(loop?' and finish':'')+'</span>'+(loop?'':'<span><i style="background:#1d2433"></i>Finish</span>')+'<span><i style="background:#d9480f;border-radius:2px;height:4px;width:14px;vertical-align:2px"></i>Route</span></p>')}
+      box.insertAdjacentHTML("afterend",'<p class="hk-legend"><span><i style="background:#2f9e44"></i>Start'+(loop?' and finish':'')+'</span>'+(loop?'':'<span><i style="background:#1d2433;box-shadow:0 0 0 2px #fff"></i>Finish</span>')+'<span><i style="background:#d9480f;border-radius:2px;height:4px;width:14px;vertical-align:2px"></i>Route</span></p>')}
     catch(e){box.innerHTML='<div class="ld">The map needs a connection. Use the map links below.</div>'}}}
   function decorateHikes(){const T=window.TRIPS||(typeof TRIPS!=="undefined"?TRIPS:[]);
     document.querySelectorAll("#hikes article.hk").forEach(a=>{const id=a.id.replace(/^trip-/,"");const t=T.find(x=>x.id===id);if(!t)return;
