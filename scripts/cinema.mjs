@@ -142,7 +142,7 @@ async function grutli() {
     if (!meta[link]) {
       const p = await get(link) || ""; const pt = txt(p.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ""));
       const fld = k => ((pt.match(new RegExp(k + "\\s+(.{1,80}?)\\s+(?:Version|Sous-titres|Support|Pays|Année|Genre|Durée|Scénario|Langue du film)\\b")) || [])[1] || "").trim();
-      const syn = ((p.match(/Synopsis[\s\S]*?<p>([\s\S]*?)<\/p>\s*<p>([\s\S]*?)<\/p>/) || []).slice(1).map(txt).filter(x => !/séance spéciale/i.test(x)).join(" ")).slice(0, 400);
+      const syn = ((p.match(/Synopsis[\s\S]*?<p>([\s\S]*?)<\/p>\s*<p>([\s\S]*?)<\/p>/) || []).slice(1).map(txt).filter(x => !/séance spéciale/i.test(x) && x.length > 30 && !/^(t\s*)?\+?\d[\d\s.]{6,}$/i.test(x)).join(" ")).slice(0, 400);
       meta[link] = { lang: fld("Langue du film"), ver: fld("Version"), subs: fld("Sous-titres"), k: genreEn(fld("Genre")), m: +(fld("Durée").match(/\d+/) || [0])[0], d: syn };
     }
     const M = meta[link];
