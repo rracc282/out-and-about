@@ -294,7 +294,8 @@ async function findSynopsis(F) {
   const u = PAGE[norm(F.t)];
   if (u) { const p = await get(u); const og = p && ((p.match(/<meta[^>]+property="og:description"[^>]*content="([^"]*)"/) || [])[1] || (p.match(/<meta[^>]+name="description"[^>]*content="([^"]*)"/) || [])[1]);
     const t = txt(og || "").replace(/^[“”"'\s]+|[“”"'\s]+$/g, ""); if (t.length > 40 && !/^les scala|cinémas? |^(t\s*)?\+?\d[\d\s.]{6,}$/i.test(t)) return { fr: t.slice(0, 450) }; }
-  const yr = F.y || "", base = String(F.t).replace(/\s*[-–:]\s.*$/, "").trim();
+  /* without a year, only the full title: "Lydia - Récits d'asile" must not become the 1941 "Lydia" */
+  const yr = F.y || "", base = yr ? String(F.t).replace(/\s*[-–:]\s.*$/, "").trim() : String(F.t).trim();
   for (const q of [yr && `${base} (${yr} film)`, `${base} (film)`, base].filter(Boolean)) {
     const j = await get("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(q.replace(/ /g, "_")), true);
     const about = (j && (j.description || "") + " " + (j.extract || "").slice(0, 300)) || "";
