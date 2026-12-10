@@ -499,3 +499,9 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   Tuffes, Saint-Cergue, Monts Jura (Lélex-Crozet), Chamonix. Zurich: Flumserberg, Hoch-Ybrig, Stoos,
   Sattel-Hochstuckli. Prices researched 10 Dec 2026 (some are 2025/26 list prices; dynamic pricing) — refresh each
   autumn. Cache oa-v106.
+- Review fixes: the Explore actions row sizes buttons by content (the ⋯ is a fixed 44px square); a film already in
+  My plans still holds its Plan slot (`filmCands` keeps only `filmIn` showtimes); Plan card buttons wrap under 375px;
+  "Film in concert" / ciné-concerts stay in the Plan; "Your week" heading is visually hidden (screen readers keep it);
+  map legend and "© OpenStreetMap contributors" are HTML under the map; offline the map says it needs a connection.
+  Wikipedia fallback uses Wikipedia's short description only, a bot user agent, and the full title when no year.
+  Cache oa-v107.

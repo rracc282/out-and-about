@@ -290,15 +290,18 @@ async function imdbRatings(ids) {
 }
 /* a synopsis for a film no listing described: the cinema's page (og:description), then English Wikipedia's summary
    of "<title> (<year> film)" / "<title> (film)", kept only when Wikipedia says it is a film */
+/* Wikimedia asks bots for a descriptive user agent */
+async function wiki(u) { try { const r = await fetch(u, { headers: { "user-agent": "OutAndAboutBot/1.0 (cinema listings; https://github.com/rracc282/out-and-about)", accept: "application/json" } }); return r.ok ? await r.json() : null; } catch { return null; } }
 async function findSynopsis(F) {
   const u = PAGE[norm(F.t)];
   if (u) { const p = await get(u); const og = p && ((p.match(/<meta[^>]+property="og:description"[^>]*content="([^"]*)"/) || [])[1] || (p.match(/<meta[^>]+name="description"[^>]*content="([^"]*)"/) || [])[1]);
-    const t = txt(og || "").replace(/^[“”"'\s]+|[“”"'\s]+$/g, ""); if (t.length > 40 && !/^les scala|cinémas? |^(t\s*)?\+?\d[\d\s.]{6,}$/i.test(t)) return { fr: t.slice(0, 450) }; }
+    const t = txt(og || "").replace(/^[“”"'\s]+|[“”"'\s]+$/g, ""); if (t.length > 40 && !/^(les scala|cinémas? )|^(t\s*)?\+?\d[\d\s.]{6,}$/i.test(t)) return { fr: t.slice(0, 450) }; }
   /* without a year, only the full title: "Lydia - Récits d'asile" must not become the 1941 "Lydia" */
   const yr = F.y || "", base = yr ? String(F.t).replace(/\s*[-–:]\s.*$/, "").trim() : String(F.t).trim();
   for (const q of [yr && `${base} (${yr} film)`, `${base} (film)`, base].filter(Boolean)) {
-    const j = await get("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(q.replace(/ /g, "_")), true);
-    const about = (j && (j.description || "") + " " + (j.extract || "").slice(0, 300)) || "";
+    const j = await wiki("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(q.replace(/ /g, "_")));
+    /* Wikipedia's short description ("2025 film by …"), not the article text: a novel "adapted into a film" must not pass */
+    const about = (j && String(j.description || "")) || "";
     /* the right film: Wikipedia calls it a film, and when we know the year, it says that year */
     if (j && j.type === "standard" && /\bfilm\b|\bdocumentary\b|\bmovie\b/i.test(about) && (!yr || about.includes(String(yr)))) return { en: String(j.extract || "").slice(0, 450) };
   }

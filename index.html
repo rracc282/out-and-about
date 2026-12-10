@@ -3531,13 +3531,13 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
      showtime of a film she has already booked, and "＋ My plans" would add it a second time. */
   const fRank=e=>(filmIn(e)?0:1)*100000+(e._lang==="en"?0:1)*10000+((interval(e)||{}).s||0);
   /* owner, 10 Dec: "don't add movies to the plans just to explore, they create a lot of noise" — films stay in
-     Culture → Cinema; the Plan no longer offers them (one already chosen stays in My plans). */
-  function filmCands(s,c){return [];const C=window.CINE;if(!C||!C.films)return [];const best=new Map();
+     Culture → Cinema; the Plan no longer offers them; a film she already added still holds its slot. */
+  function filmCands(s,c){const C=window.CINE;if(!C||!C.films)return [];const best=new Map();
     C.films.forEach(f=>{
       if(hidden.has("filmid~"+f.id))return;
       (f.shows||[]).forEach(sh=>{
         if(sh[1]!==s.d)return;const cin=CINEMAS()[sh[0]];if(!cin||cin.c!==c)return;
-        const e=filmEv(f,sh);if(!e||isPast(e)||never(e))return;
+        const e=filmEv(f,sh);if(!e||isPast(e)||never(e)||!filmIn(e))return; /* only films she already chose */
         const i=interval(e);if(!i)return;
         if(s.d===TODAY&&i.s<nowMin()+45)return;
         if(!fits(e,s))return;
@@ -3559,7 +3559,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
    write "CHF 27–137", "ab 80.-" and plenty else, and only the top of the range tells us anything */
     const pricey=e=>{const n=(String(e.price||"").match(/\d{2,4}/g)||[]).map(Number);return n.length&&Math.max(...n)>150&&!goingSet.has(e.id)};let L=EVENTS.filter(e=>cityOf(e)===c&&!e.folded&&!pricey(e)&&!isPast(e)&&!isDel(e)&&!hidden.has(e.id)&&(wantsDating()||!isDating(e))&&fits(e,s)&&!never(e)&&(goingSet.has(e.id)||(isLocal(e)&&!e.fr&&!far(e))));
     /* owner, 10 Dec: no film screenings in the Plan (festivals still count); they are all in Culture */
-    L=L.filter(e=>goingSet.has(e.id)||/festival/i.test(e.title)||!/\b(film|cinema|cinéma|kino|screening|projection|movie)\b/i.test((e.kind||"")+" "+(e._pk||"")+" "+e.title));
+    L=L.filter(e=>goingSet.has(e.id)||/festival|in concert|ciné-?concert/i.test(e.title)||!/\b(film|cinema|cinéma|kino|screening|projection|movie)\b/i.test((e.kind||"")+" "+(e._pk||"")+" "+e.title));
     if(ctx==="we"&&s.k==="m")L=L.concat(hikes());
     L=L.concat(filmCands(s,c));
     return L.map(e=>({e,v:score(e,s,ctx,moods,who)})).sort((a,b)=>b.v-a.v)}
@@ -4760,16 +4760,20 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   "#planview .pl-acts{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;align-items:center!important}",
   "#planview .pl-acts>[data-plkeep]{background:var(--lake-soft)!important;color:var(--lake)!important;border:1px solid color-mix(in srgb,var(--lake) 35%,transparent)!important}",
   "#planview .pl-acts>.x{margin-left:auto!important}",
-  "@media (max-width:374px){#planview .pl-acts>button{font-size:14px!important;padding:0 12px!important;min-height:44px!important}}",
+  "@media (max-width:374px){#planview .pl-acts{flex-wrap:wrap!important;row-gap:8px!important}#planview .pl-acts>button{font-size:14px!important;padding:0 12px!important;min-height:44px!important}}",
+  "#planview .pl-acts>button{white-space:nowrap!important;flex:0 0 auto}",
   "#plsheet .pl-iacts>[data-plgo]{background:var(--lake)!important;color:var(--on-lake,#fff)!important;border-color:var(--lake)!important}",
   /* Plan: no 'Your week' heading or date line; tighter day header */
   "#planview .pl-top{margin:0 0 12px!important}",
-  "#planview .pl-top+.pl-h,#planview .pl-top+.pl-h+.pl-sub{display:none!important}",
+  "#planview .pl-top+.pl-h+.pl-sub{display:none!important}",
+  "#planview .pl-top+.pl-h{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important}",
   "#planview .pl-day>h3,#planview .pl-day h3:first-child{margin-top:4px!important}",
   /* the ⋯ actions row: three equal-height buttons with the same border, ⋯ a square */
   "article.ev .acts{display:flex!important;gap:8px!important;align-items:stretch!important;flex-wrap:nowrap!important}",
   "article.ev .acts>*{min-height:44px!important;border-radius:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important}",
-  "article.ev .acts>.gocta,article.ev .acts>.goundo,article.ev .acts>.lnk{flex:1 1 0!important;min-width:0!important}",
+  "article.ev .acts>*{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;line-height:1.15!important;text-align:center!important;padding-inline:12px!important}",
+  "article.ev .acts>.lnk.cal{flex:0 0 44px!important;width:44px!important;padding:0!important}",
+  "@media (max-width:359px){article.ev .acts{flex-wrap:wrap!important}}",
   "article.ev .acts>.morebtn{flex:0 0 44px!important;width:44px!important;padding:0!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important}",
   "article.ev .acts>.morebtn[aria-expanded=\"true\"]{background:var(--lake-soft)!important;border-color:var(--lake)!important}",
   /* the ⋯ panel: an even two-column grid */
@@ -4783,6 +4787,9 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   "html body #plsheet .pl-sheet button.pl-opt{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;text-align:left!important;min-height:48px!important}",
   "html body #plsheet .pl-sheet button.pl-opt>span{margin-left:auto!important}",
   /* hikes: the route line and the map */
+  "#themepanel .pals+.lbl{margin-top:24px!important}",
+  ".ski-sum:focus-visible{outline:2px solid var(--sun);outline-offset:-3px}",
+  ".hk-legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:-4px 0 12px}.hk-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}",
   ".hk-route{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}",
   ".hk-map{position:relative;margin:4px 0 12px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--lake-soft)}",
   ".hk-map svg{display:block;width:100%;height:auto}.hk-map .att{position:absolute;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);color:#333;padding:0 4px;border-radius:4px}",
@@ -4803,14 +4810,14 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
 
   /* ---------- hikes: what the route is, in one line, and a map of it ---------- */
   const ROUTE={
-    "hike-saleve-balcony":"Loop on the ridge from the Salève cable car top station, out to La Croisette and back",
+    "hike-saleve-balcony":"Out and back along the ridge: Salève cable car top station → La Croisette → back the same way",
     "hike-lavaux-lutry-cully":"One way: Lutry station → through the vineyard terraces → Cully station",
     "hike-lavaux-chexbres":"One way, mostly downhill: Chexbres-Village station → terraces → Epesses station",
     "hike-vevey-chillon":"One way along the lake: Vevey → Clarens → Montreux → Chillon Castle (train back from Veytaux-Chillon)",
     "hike-la-dole":"Loop from La Givrine station: up to La Dôle summit, back across the Jura pastures",
     "hike-allondon":"One way: Russin station → Allondon valley → Dardagny vineyards → La Plaine station",
     "hike-rhone-jonction":"One way along the river: Pointe de la Jonction → Rhône banks → Le Lignon (bus back)",
-    "hike-lac-de-joux":"One way along the shore: Le Pont station → Les Bioux → Le Sentier station",
+    "hike-lac-de-joux":"One way along the shore: Le Pont station → Les Bioux → Le Sentier-Orient station",
     "hike-signal-de-bougy":"One way: Rolle station → up through the vineyards → Signal de Bougy → down to Aubonne (bus back)",
     "hike-versoix-river":"Loop from Versoix station along the river and through the Versoix woods"};
   const routeOf=t=>ROUTE[t.id]||ROUTE["hike-"+String(t.id).replace(/^hike-/,"")]||"";
@@ -4833,10 +4840,12 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       '<polyline points="'+P.join(" ")+'" fill="none" stroke="#d9480f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'+
       (loop?'':'<circle cx="'+e[0]+'" cy="'+e[1]+'" r="9" fill="#1d2433" stroke="#fff" stroke-width="3"/>')+
       '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="9" fill="#2f9e44" stroke="#fff" stroke-width="3"/>'+
-      '<g font-family="system-ui,sans-serif" font-size="15" font-weight="700"><rect x="10" y="10" width="'+(loop?118:178)+'" height="28" rx="8" fill="#fff" opacity=".92"/>'+
-      '<circle cx="24" cy="24" r="6" fill="#2f9e44"/><text x="34" y="29" fill="#1d2433">Start'+(loop?' & end':'')+'</text>'+(loop?'':'<circle cx="104" cy="24" r="6" fill="#1d2433"/><text x="114" y="29" fill="#1d2433">Finish</text>')+'</g></svg>'}
+      '</svg>'+'<!--loop:'+(loop?1:0)+'-->'}
   async function drawMaps(){for(const box of document.querySelectorAll(".hk-map[data-gpx]:not([data-done])")){box.dataset.done=1;
-    try{const pts=await track(box.dataset.gpx);if(pts.length<2)throw 0;box.innerHTML=mapSVG(pts)+'<span class="att">© OpenStreetMap</span>'}catch(e){box.innerHTML='<div class="ld">Map unavailable offline. Use the map links below.</div>'}}}
+    try{if(!navigator.onLine)throw 0;const pts=await track(box.dataset.gpx);if(pts.length<2)throw 0;const svg=mapSVG(pts),loop=/loop:1/.test(svg);
+      box.innerHTML=svg+'<a class="att" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+      box.insertAdjacentHTML("afterend",'<p class="hk-legend"><span><i style="background:#2f9e44"></i>Start'+(loop?' and finish':'')+'</span>'+(loop?'':'<span><i style="background:#1d2433"></i>Finish</span>')+'<span><i style="background:#d9480f;border-radius:2px;height:4px;width:14px;vertical-align:2px"></i>Route</span></p>')}
+    catch(e){box.innerHTML='<div class="ld">The map needs a connection. Use the map links below.</div>'}}}
   function decorateHikes(){const T=window.TRIPS||(typeof TRIPS!=="undefined"?TRIPS:[]);
     document.querySelectorAll("#hikes article.hk").forEach(a=>{const id=a.id.replace(/^trip-/,"");const t=T.find(x=>x.id===id);if(!t)return;
       const sum=a.querySelector(".hk-sum");const r=routeOf(t);
@@ -4876,12 +4885,12 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       what:"The big one near Zurich: wide blue and red runs above the Walensee, a few blacks, and plenty of nursery areas. Night skiing on some evenings.",
       when:"12 Dec 2026 – 29 Mar 2027, snow permitting.",
       links:[["Prices","https://www.flumserberg.ch/en/information/Tickets-rates/Day-and-multi-day-ski-tickets"],["Train times",sbb("Zürich HB","Unterterzen")]]},
-    {id:"ski-ybrig",n:"Hoch-Ybrig",fl:"🇨🇭",t:"about 1h15",p:"CHF 62 day pass",lv:["b","i"],
+    {id:"ski-ybrig",n:"Hoch-Ybrig",fl:"🇨🇭",t:"about 1h25",p:"CHF 62 day pass",lv:["b","i"],
       how:"S-Bahn to Einsiedeln, then the bus to Weglosen; the cable car leaves from the stop.",
       what:"The closest proper ski area to Zurich: easy-going blues and reds, a snow park, and a sunny plateau. Busy on sunny Saturdays.",
       when:"From 28 Nov 2026, snow permitting, to mid-April.",
       links:[["Ski area","https://www.hoch-ybrig.ch"],["Train times",sbb("Zürich HB","Weglosen")]]},
-    {id:"ski-stoos",n:"Stoos",fl:"🇨🇭",t:"about 1h15",p:"CHF 58 day pass (CHF 56 online)",lv:["i","a"],
+    {id:"ski-stoos",n:"Stoos",fl:"🇨🇭",t:"about 1h30",p:"CHF 58 day pass (CHF 56 online)",lv:["i","a"],
       how:"Train to Schwyz, bus to the valley station, then the world's steepest funicular up to the car-free village.",
       what:"Steeper, more varied runs off the Fronalpstock and Klingenstock, with views over Lake Lucerne. Better once you're comfortable on reds.",
       when:"12 Dec 2026 – 4 Apr 2027.",
