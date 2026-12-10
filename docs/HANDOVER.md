@@ -478,3 +478,24 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   the plan already in the card (`rest = it.slice(1)`); with nothing else, one line "Nothing else planned yet" + a link
   to Explore (`data-mpexplore`). The card got a quiet "Remove from my plans" link (`.mp-unplan`, events and films;
   trips already had Remove in their body) and films got "Invite a friend" there too. Cache oa-v105.
+
+## Batch 18 (branch `batch-19`, owner 10 Dec)
+- **No films in the Plan**: `filmCands` returns nothing, and film screenings from the events feed are filtered out of
+  Plan candidates (festivals stay; anything already in My plans stays). Films live in Culture → Cinema.
+- **Film synopses**: `cinema.mjs` keeps each Scala film's page (`PAGE`) and, for films no listing described, reads its
+  og:description, then English Wikipedia's summary of "<title> (<year> film)" / "(film)", kept only if it's a film.
+- **Custom colours removed** ("Your own" palette, `applyCustom`, `--c1/--c2`). A saved custom look falls back to
+  Classic at load. Presets (Classic, Atelier, Red, Forest) and Auto/Light/Dark stay.
+  Careful: the palette CSS has multi-line selectors; an earlier regex removal swallowed `html:root{--p…}` and broke
+  every dark-mode accent. Restored; check `--p`/`--lake` in dark after any CSS clean-up.
+- **Batch 18 block** (end of index.html): slim header (26px title on one line, no "Updated…" line, 22px under
+  375px); Plan hides "Your week" + date line; ⋯ actions row and the ⋯ panel are an even grid; Plan detail sheet:
+  2×2 buttons (I'm going, Invite, More info, Map) and left-aligned option rows; Plan card buttons stay on one row and
+  "I'm going" is visible in dark mode.
+- **Hikes**: one-line route under each hike (`ROUTE`, e.g. "One way: Lutry station → … → Cully station") and, when
+  opened, an SVG map: OpenStreetMap tiles + the GPX track, start (green) and finish (dark) dots.
+- **Skiing** (`SKI`, Trips & hikes, both cities): resorts within ~90 min by public transport, France included, with
+  adult day-pass price, Beginner/Intermediate/Advanced, how to get there, season and links. Geneva: La Dôle & Les
+  Tuffes, Saint-Cergue, Monts Jura (Lélex-Crozet), Chamonix. Zurich: Flumserberg, Hoch-Ybrig, Stoos,
+  Sattel-Hochstuckli. Prices researched 10 Dec 2026 (some are 2025/26 list prices; dynamic pricing) — refresh each
+  autumn. Cache oa-v106.

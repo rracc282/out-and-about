@@ -65,6 +65,7 @@ const links = [
 
 /* add one screening. lang: the spoken language code, "ov" = original version of unknown language,
    "vo?" = original version without subtitles (kept only if it turns out to be English); subs: "fr,de" */
+const PAGE = {}; /* norm title -> a cinema's own page for the film, read for a synopsis when no listing gave one */
 const LANG = {}; /* norm title -> spoken language code (or "other"): what a source says about the original language */
 const know = (t, l) => { const k = norm(t); if (k && l && !LANG[k]) LANG[k] = l; };
 function add(f, cin, day, time, lang, book, country, subs) {
@@ -107,6 +108,7 @@ async function scala() {
     const h = await get(`https://les-scala.ch/fr/a-l-affiche?dDate=${d}`); if (!h) continue;
     for (const blk of h.split('<div class="container_liste"').slice(1)) {
       const t = txt((blk.match(/<h2><a[^>]*>([\s\S]*?)<\/a><\/h2>/) || [])[1]); if (!t) continue;
+      const fl = (blk.match(/<h2><a[^>]*href="([^"]+)"/) || [])[1]; if (fl && !PAGE[norm(t)]) PAGE[norm(t)] = new URL(ent(fl), "https://les-scala.ch/").href;
       const du = txt((blk.match(/film_duree">([^<]*)/) || [])[1]).split("/").map(x => x.trim());
       const country = (du[2] || "").split(",")[0].trim();
       const hm = (du[1] || "").match(/(\d)h(\d\d)/); const f = { t, k: genreEn(du[0]), m: hm ? +hm[1] * 60 + +hm[2] : 0 };
@@ -284,6 +286,19 @@ async function imdbRatings(ids) {
   } catch (e) { report["imdb!"] = String(e).slice(0, 80); }
   return out;
 }
+/* a synopsis for a film no listing described: the cinema's page (og:description), then English Wikipedia's summary
+   of "<title> (<year> film)" / "<title> (film)", kept only when Wikipedia says it is a film */
+async function findSynopsis(F) {
+  const u = PAGE[norm(F.t)];
+  if (u) { const p = await get(u); const og = p && ((p.match(/<meta[^>]+property="og:description"[^>]*content="([^"]*)"/) || [])[1] || (p.match(/<meta[^>]+name="description"[^>]*content="([^"]*)"/) || [])[1]);
+    const t = txt(og || "").replace(/^[“”"'\s]+|[“”"'\s]+$/g, ""); if (t.length > 40 && !/^les scala|cinémas? /i.test(t)) return { fr: t.slice(0, 450) }; }
+  const yr = F.y || "", base = String(F.t).replace(/\s*[-–:]\s.*$/, "").trim();
+  for (const q of [yr && `${base} (${yr} film)`, `${base} (film)`, base].filter(Boolean)) {
+    const j = await get("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(q.replace(/ /g, "_")), true);
+    if (j && j.type === "standard" && /\bfilm\b|\bdocumentary\b|\bmovie\b/i.test((j.description || "") + " " + (j.extract || "").slice(0, 200))) return { en: String(j.extract || "").slice(0, 450) };
+  }
+  return {};
+}
 export async function run(write = true) {
   for (const [n, fn] of Object.entries({ pathe, scala, grutli, arena, riffraff, filmpodium })) { try { await fn(); } catch (e) { report[n + "!"] = String(e).slice(0, 120); } }
   const out = [];
@@ -304,6 +319,8 @@ export async function run(write = true) {
       return [cin, day, tm, lang, book, lang === "en" ? "" : sb]; }).filter(Boolean);
     if (!F.shows.length) continue;
     F.shows.sort((a, b) => (a[1] + a[2]).localeCompare(b[1] + b[2]));
+    /* owner, 10 Dec: "some movies are missing description" — read the cinema's own film page, then Wikipedia */
+    if (!F.d && !F.de) { try { const x = await findSynopsis(F); if (x.en) F.d = x.en; else if (x.fr) F.de = x.fr; } catch {} }
     let d = F.d; if (!d && F.de) d = await toEn(F.de, /[äöüß]|\b(der|die|und|das|ein)\b/i.test(F.de) ? "de" : "fr");
     out.push({ id: norm(F.t).replace(/ /g, "-").slice(0, 40), t: F.t, k: F.k, m: F.m, d: (d || "").slice(0, 400), shows: F.shows });
   }
