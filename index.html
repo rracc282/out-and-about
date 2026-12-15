@@ -4955,7 +4955,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   if(typeof renderTrips!=="function"||typeof ui==="undefined")return;
   const st=document.createElement("style");st.id="b20css";
   /* visibility is driven by #trips[data-tsub], so anything another layer inserts later lands in the right group */
-  st.textContent="#trips>.tseg{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:5;margin:0 0 14px;background:var(--line)!important;box-shadow:0 -10px 0 6px var(--bg),0 2px 8px rgba(0,0,0,.06)}"+
+  st.textContent="#trips>.tseg{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:10px 0 14px;background:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)}"+
     "#trips[data-tsub=trips]>:is(#hikes,#skiing),#trips[data-tsub=hikes]>:not(.tseg):not(#hikes),#trips[data-tsub=ski]>:not(.tseg):not(#skiing){display:none!important}"+
     "#trips>.hikes,#trips>.skis{margin-top:0}#trips article,#trips .ski{scroll-margin-top:72px}"+
     "html:has(#trips:not([hidden])),html:has(#trips:not([hidden]))>body{overflow-x:clip}";
