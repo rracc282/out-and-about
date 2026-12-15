@@ -5207,6 +5207,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     ".b25s li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}.b25s li b{display:block;font-size:16px}.b25s .m{font-size:13.5px;color:var(--muted);margin-top:2px}.b25s .d{font-size:14px;margin-top:6px}"+
     ".b25s .b25ac{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}.b25s .b25ac a,.b25s .b25ac button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:0;max-height:44px;margin:0;line-height:1;width:auto;padding:0 14px;-webkit-appearance:none;appearance:none;vertical-align:top;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}"+
     ".b25s.xm li{border-left:3px solid #1f6b45}.b25s.wn li{border-left:3px solid #7b2d43}"+
+    ".b25s .xm-full article.ev{border:0;margin:0;padding:0}.b25s li[data-full]{padding-top:6px}"+
     ".b25s .chips{display:flex;flex-wrap:wrap;gap:8px}.b25s .chips button{min-height:40px}"+
     ".wn-line{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 14px;padding:10px 14px;border:1px solid color-mix(in srgb,#7b2d43 35%,var(--line));border-radius:14px;background:color-mix(in srgb,#7b2d43 7%,var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
     ".wn-line .xi{flex:none;width:26px;height:26px;color:#7b2d43}.wn-line b{font-size:15px}.wn-line .xs{color:var(--muted);font-size:13px}.wn-line .xa{margin-left:auto;color:var(--muted);font-weight:700}"+
@@ -5222,7 +5223,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     d.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="b25h"><div class="hd"><h2 id="b25h">'+title+'</h2><button class="tx" data-b25close aria-label="Close">×</button></div>'+(note?'<p class="nt">'+note+'</p>':'')+body+'</div>';
     document.body.appendChild(d);d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-b25close]"))close()});
     const x=d.querySelector(".tx");if(x)x.focus();return d}
-  function close(){const d=document.getElementById("b25sheet");if(d){d.remove();if(lastFocus&&lastFocus.isConnected)try{lastFocus.focus({preventScroll:true})}catch(e){}}}
+  function close(){try{SHEETOPEN.clear()}catch(e){}const d=document.getElementById("b25sheet");if(d){d.remove();if(lastFocus&&lastFocus.isConnected)try{lastFocus.focus({preventScroll:true})}catch(e){}}}
   document.addEventListener("keydown",ev=>{const d=document.getElementById("b25sheet");if(!d)return;if(ev.key==="Escape"){close();return}
     if(ev.key==="Tab"){const f=[...d.querySelectorAll("a[href],button")];if(!f.length)return;const i=f.indexOf(document.activeElement);
       if(ev.shiftKey&&(i<=0)){ev.preventDefault();f[f.length-1].focus()}else if(!ev.shiftKey&&(i===f.length-1||i<0)){ev.preventDefault();f[0].focus()}}});
@@ -5255,6 +5256,10 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       if(h)h.after(btn);else blk.prepend(btn)});
     /* the same thing listed again on single days ("Noël au quai" under Wed, Fri, Sun) goes, but only when it is
        the same place and the day falls inside the multi-day run (review: same title elsewhere is another event) */
+    /* owner, 15 Dec: what is in the line is not repeated under every single day */
+    const inLine=new Set(XM.map(e=>e.id)),lineT=new Set(XM.map(e=>fold(String(e.title).split(/ [—–-] /)[0])));
+    document.querySelectorAll("#agenda .day:not(.allwe) article.ev").forEach(a=>{const e=ev(a.id.slice(3));if(!e||ui.open.has(e.id))return;
+      if(inLine.has(e.id)||(e.rep&&inLine.has(e.rep))||((isX(e)||isS(e))&&lineT.has(fold(String(e.title).split(/ [—–-] /)[0]))))a.remove()});
     const multi=[...document.querySelectorAll("#agenda .day.allwe > article.ev")].map(a=>ev(a.id.slice(3))).filter(Boolean).concat(XM);
     if(!multi.length)return;
     const pl=e=>fold(String(e.place||"").split(",")[0]);
@@ -5270,10 +5275,24 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     sheet("xm",xm?(XM.some(isS)?"Christmas markets &amp; the season":"Christmas markets"):"This season",XM.some(isS)?"The season's big moments, then the markets you can visit any day.":"Open on several days: go whenever suits you.",'<ul>'+L.map(e=>{const end=e.dayEnd||e.end||"";
       const q=encodeURIComponent((e.mapq||e.place||e.title));
       return '<li><b>'+esc2(e.titleEn||e.title)+'</b><div class="m">'+(isS(e)?(e.dayEnd&&e.dayEnd!==e.day?dl(e.day)+' – '+dl(e.dayEnd):dl(e.day))+(typeof startTime==='function'&&startTime(e)&&startTime(e)!=='00:00'?' · '+esc2(startTime(e)):''):end?'Until '+dl(end.slice(0,10)):esc2(e.when||""))+(e.place?' · '+esc2(String(e.place).split(",")[0]):'')+'</div>'+(e.desc?'<div class="d">'+esc2(e.desc)+'</div>':'')+
-        '<div class="b25ac">'+(e.url?'<a href="'+esc2(e.url)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Map ↗</a><button data-xmgo="'+esc2(e.id)+'">Show in Explore</button></div></li>'}).join("")+'</ul>')}
+        '<div class="b25ac">'+(e.url?'<a href="'+esc2(e.url)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Map ↗</a><button data-xmmore="'+esc2(e.id)+'" aria-expanded="false">Show more</button></div></li>'}).join("")+'</ul>')}
+  /* "Show more" (owner, 15 Dec): the event opens right here, as it would in Explore, with I'm going, calendar,
+     share; it does not jump into Explore. The window keeps its own open set, so the line itself is untouched. */
+  const SHEETOPEN=new Set();
+  if(typeof isOpen==="function"){const _io=isOpen;isOpen=function(e){return !!(e&&SHEETOPEN.has(e.id))||_io(e)}}
+  function full(li,id){const e=ev(id);if(!e)return;SHEETOPEN.add(id);
+    const P=(typeof PERIODS!=="undefined"&&PERIODS.find(x=>x.id===e.p))||{id:e.p};
+    li.innerHTML='<div class="xm-full">'+evHTML(e,P)+'</div><div class="b25ac"><button data-xmless="'+esc2(id)+'" aria-expanded="true">Show less</button></div>';
+    li.dataset.full=id;const b=li.querySelector("[data-xmless]");if(b)b.focus()}
+  document.addEventListener("click",e=>{const sh=document.getElementById("b25sheet");if(!sh||!sh.contains(e.target))return;
+    const m=e.target.closest("[data-xmmore]");if(m){full(m.closest("li"),m.dataset.xmmore);return}
+    const l=e.target.closest("[data-xmless]");if(l){SHEETOPEN.delete(l.dataset.xmless);openXm();return}
+    const li=e.target.closest("li[data-full]");if(!li||e.target.closest("a[href]"))return;
+    if(e.target.closest("[data-toggle]")){e.preventDefault();SHEETOPEN.delete(li.dataset.full);openXm();return}
+    /* I'm going, hide, notes…: the app's own handler, then this card is redrawn */
+    try{onAgendaClick(e)}catch(x){console.error(x)}const id=li.dataset.full;setTimeout(()=>{if(li.isConnected)full(li,id)},60)});
   document.addEventListener("click",e=>{
     if(e.target.closest("[data-xmopen]")){openXm();return}
-    const g=e.target.closest("[data-xmgo]");if(g){const id=g.dataset.xmgo;close();ui.open.add(id);render();const el=document.getElementById("ev-"+id);if(el){el.scrollIntoView({block:"center"});try{el.focus({preventScroll:true})}catch(x){}}}
   });
   const _r=render;render=function(){const r=_r.apply(this,arguments);try{xmas()}catch(e){console.error(e)}return r};
 
