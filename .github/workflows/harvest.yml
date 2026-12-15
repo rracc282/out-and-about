@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: "30 2 * * *"   # every night ~04:30 Zurich
   push:
-    paths: ["data/curated.json", "scripts/harvest.mjs", "scripts/sources.json"]
+    paths: ["data/curated.json", "scripts/harvest.mjs", "scripts/sources.json", "scripts/fame.mjs", "scripts/festivals.json", "scripts/venues.mjs"]
   workflow_dispatch:
 permissions:
   contents: write

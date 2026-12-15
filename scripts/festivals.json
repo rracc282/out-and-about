@@ -1,0 +1,13 @@
+{
+ "_help": "Ticketed festivals for Culture > Concerts & theatre (owner, 15 Dec). Facts from the festivals' own sites and tourist boards; checked 15 Dec 2026. near = which city's list (ge, zh or both). keys = dates worth an alert: tickets on sale, programme announced. acts = confirmed headliners. The nightly collector reads each site and marks a festival sold out only when the page says this year's edition is.",
+ "year": 2027,
+ "list": [
+  { "id": "antigel", "name": "Antigel", "town": "Geneva", "near": ["ge"], "from": "2027-01-28", "to": "2027-02-21", "url": "https://antigel.ch", "what": "Concerts, dance and odd venues all over Geneva", "note": "Programme out; tickets per show" },
+  { "id": "greenfield", "name": "Greenfield Festival", "town": "Interlaken", "near": ["ge", "zh"], "from": "2027-06-10", "to": "2027-06-12", "url": "https://www.greenfieldfestival.ch", "what": "Rock and metal", "acts": ["Evanescence", "Feine Sahne Fischfilet", "Beartooth"], "note": "Tickets on sale" },
+  { "id": "montreux", "name": "Montreux Jazz Festival", "town": "Montreux", "near": ["ge"], "from": "2027-07-02", "to": "2027-07-17", "url": "https://www.montreuxjazzfestival.com", "what": "Big names in small halls, plus free stages", "note": "Line-up usually announced in spring; tickets per concert sell out fast" },
+  { "id": "frauenfeld", "name": "Openair Frauenfeld", "town": "Frauenfeld", "near": ["zh"], "from": "2027-07-08", "to": "2027-07-10", "url": "https://openair-frauenfeld.ch/en/tickets", "what": "Hip-hop", "acts": ["Bonez MC & RAF Camora"], "note": "Early-bird tickets on sale: the price goes up in steps" },
+  { "id": "gurten", "name": "Gurtenfestival", "town": "Bern", "near": ["zh", "ge"], "from": "2027-07-14", "to": "2027-07-18", "url": "https://gurtenfestival.ch/en/info", "what": "50th birthday edition: pop, rock, hip-hop", "note": "Tickets on sale since 4 Nov; some categories go early" },
+  { "id": "paleo", "name": "Paléo Festival", "town": "Nyon", "near": ["ge"], "from": "2027-07-19", "to": "2027-07-25", "url": "https://yeah.paleo.ch/en/tickets", "what": "50th edition, seven days", "note": "2026 sold out in 19 minutes. Programme out 17 March; tickets follow soon after", "keys": [{ "d": "2027-03-17", "what": "Programme announced" }] },
+  { "id": "zurich-openair", "name": "Zürich Openair", "town": "Zurich (Glattbrugg)", "near": ["zh"], "from": "2027-08-20", "to": "2027-08-24", "url": "https://www.zuerichopenair.ch", "what": "Pop, indie and electronic; back after a year off", "note": "Dates not yet confirmed by the festival", "tentative": true }
+ ]
+}
