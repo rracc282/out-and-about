@@ -533,7 +533,7 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
 - cinema.mjs collects 14 days (was 8). Days in range with no screenings at all show "Times for this day aren't out yet. Cinemas publish the new week (Wednesday to Tuesday) on Monday or Tuesday." Branch test 15 Dec: next week covered to Tue 22 everywhere, Arena to Wed 23.
 - Scheduled task "Out & About: notifications + morning data update" (08:23 / 12:23 / 19:23 Zurich): every run dispatches notify.yml kind=auto; the 08:23 run also dispatches cinema.yml and harvest.yml, because GitHub starts their crons ~15 h late.
 
-## Batch 25 (branch `batch-25`, owner 15 Dec) · IN PROGRESS, not yet a PR
+## Batch 25 (branch `batch-25`, owner 15 Dec) · PR opened
 Done on the branch (pushed; nightly collector runs on it):
 - **Concert tiers** (`scripts/fame.mjs`, called from harvest.mjs after the day cap): headliner from the title → Deezer
   public search (`nb_fan`, exact name only; two same-name artists = ambiguous, needs Wikipedia backing) and Wikipedia
@@ -558,16 +558,24 @@ Done on the branch (pushed; nightly collector runs on it):
 - Search: query words are folded in qOk too (they already were on input; harmless).
 - sw.js oa-v117.
 
-Still to do in this batch (owner asked for all of these):
-1. Check the branch's harvest report: `report.fame` (sample + counts), the new sources' `found`, `festivals`,
-   `smallGigsLater`; tune thresholds if big names land in tier 2/3 or obvious small acts in tier 1.
-2. Hash handler for `#culture`; test badges/known button/festivals at 393 & 320, light & dark (fake-tier script idea:
-   set tiers in /tmp/sa/auto.js).
-3. Explore: seasonal "Christmas markets" line (multi-day markets folded behind one line, festive but minimal).
-   Owner (19:16): Geneva's own markets are not a day trip, so keep in-town seasonal things in Explore; out-of-town
-   markets can also appear in Day trips.
-4. Trips › Day trips: "🍷 Wine season" line from spring (owner wants it in Day trips): open cellar days (Geneva Caves
-   Ouvertes Sat 22 May 2027, 40th; Vaud; Zurich lake), Lavaux / Mandement / Zürichsee trips, autumn harvest fêtes.
-5. Plan: interest chips → Topics ▾ sheet like Explore. Move ☂ and 🎲 into More filters. Remove duplicate listings.
-6. Map view (Explore + Trips): mockup sent 15 Dec, waiting for her OK.
-7. Before the PR: challenger review, reset auto.js/cine.js/data/ to origin/main, screenshots, merge steps.
+Also in this batch (after the first notes above):
+- Review fixes: an act not rated tonight (cap of 450 lookups, or both services down) is kept as `tier:null`
+  (shown with the known acts) instead of dropped; every headliner name is tried and the best tier wins; festival
+  "sold out" needs real sold-out wording ("programme complet" is not); alerts: festival morning push 08–11 only,
+  home city falls back to `data.city`; weekly big-names push ignores acts first seen before 2026-12-18 (the new
+  sources made everything "new" that week). Nostalgia tours ("Forever 90's", "Les Années 80") count as club nights.
+- Explore: multi-day Christmas markets fold into one "Christmas markets" line per period block (deep green, tree
+  icon, red ›) that opens a sheet built from the data (not only the visible rows); "Show in Explore" opens the row.
+  Single-day rows repeating a multi-day item (same title start, same place, day inside its run) are removed.
+- ☂ removed from the search row ("Rainy-day picks" under More filters › Show does the same); 🎲 is now
+  "Pick one for me" in a "Quick" row at the top of More filters and closes the sheet.
+- Plan: the mood-chip row is already hidden since an earlier batch (interests live in My preferences), so no
+  Topics sheet was added there.
+- Trips › Day trips: "Wine season" line (wine red, glass icon) Apr–Oct or 45 days before a dated item, opening a
+  sheet: Caves Ouvertes Genève Sat 22 May 2027, Caves Ouvertes Vaudoises (2027 dates not out; 2026 was 23–24 May),
+  Lavaux, Mandement, Neuchâtel Fête des Vendanges, Goldküste vineyard walk, Zürichsee-Rundweg Stäfa–Meilen.
+  Data: WINE array in the Batch 25 block (update yearly).
+- `#culture` hash (used by the ticket alerts) opens Culture › Concerts & theatre.
+- Map view: mockup rejected (drawn map); owner wants a real map (OpenStreetMap preferred) or none. Next session.
+- First branch run: Social Circle 35, Comedy Kiss 24, Volkshaus 79, Tonhalle 103 (12 pages), Eventfrog Winterthur 536,
+  new Meetup groups 8–20 each (zuri-expats 0). zurich-openair site fetch fails (network) — harmless.

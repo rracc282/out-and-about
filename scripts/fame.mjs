@@ -29,10 +29,10 @@ export const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(
 const TRIBUTE = /\btribute\b|\bhommage\b|\ba night of\b|\bthe music of\b|\bplays? (?:the )?(?:music|songs|hits)\b|\bsongs? of\b|mania\b|artig\b|\bfactory\b|\bbest of\b|\bvoix pour\b|\bexperience\b|\bcelebrat|\bthe (?:story|legend) of\b|\bforever\b.*\b(?:queen|abba|beatles|elvis|michael)|\bcover ?band\b|\brevival\b|\bdays in a life\b|\bcrazy diamond\b|\bdark side of the moon\b|\btrue collins\b/i;
 /* acts that no longer tour: a show under their name is a tribute */
 const GONE = /^(?:the )?(?:abba gold|g[ée]n[ée]ration c[ée]line|pink floyd|queen|abba|beatles|johnny hallyday|michael jackson|elvis(?: presley)?|nirvana|led zeppelin|dire straits|the doors|doors|whitney houston|prince|david bowie|amy winehouse|tina turner|freddie mercury|bob marley|frank sinatra|ennio morricone|daft punk|c[ée]line dion|zzz)\b/i;
-const FRANCHISE = /\b(?:star wars|game of thrones|house of the dragon|harry potter|lord of the rings|hobbit|pirates of the caribbean|marvel|pixar|disney|jurassic|james bond|007|studio ghibli|ghibli|outlander|zelda|final fantasy)\b/i;
+const FRANCHISE = /\b(?:star wars|game of thrones|house of the dragon|harry potter|lord of the rings|hobbit|pirates of the caribbean|marvel|pixar|disney|jurassic|james bond|007|studio ghibli|ghibli|outlander|zelda|final fantasy|demon hunters)\b/i;
 const FILMCONCERT = /\b(?:in|en|im) (?:concert|konzert)\b|\bfilm in concert\b|\blive in concert\b|\bsymphon(?:ic|y) (?:experience|tribute)\b/i;
 const FAMILY = /\bdisney\b|\bon ice\b|\bsur glace\b|\bauf eis\b|\bpaw patrol\b|\bpeppa\b|\bkinder\b|\benfants\b|\bkids?\b|\bfamil(?:y|le|ie)\b|\bplanet(?:e)?\b|\bplanète\b|\bbbc\b|\bholiday on ice\b|\bart on ice\b|\bcirque\b|\bzirkus\b|\bmagic\b|\bmagie\b|\bmagier\b/i;
-const CLUB = /\bnye\b|\bnew years?\b|\bsilvester\b|\bnouvel[- ]an\b|\bparty\b|\bparties\b|\bklub\b|\bclubbing\b|\brave\b|\bdj\b|\bdisco\b|\b(?:80|90|00)s\b|\bü ?30\b|\bkaraoke\b|\btanz\b|\bsoir[ée]e\b/i;
+const CLUB = /\bnye\b|\bnew years?\b|\bsilvester\b|\bnouvel[- ]an\b|\bparty\b|\bparties\b|\bklub\b|\bclubbing\b|\brave\b|\bdj\b|\bdisco\b|\b(?:19)?[6-9]0'?s\b|\b(?:2000|00)'?s\b|\bann[ée]es (?:19)?[6-9]0\b|\bsensations\b|\bü ?30\b|\bkaraoke\b|\btanz\b|\bsoir[ée]e\b/i;
 const TALK = /\bquiz\b|\bim gespräch\b|\blesung\b|\bconf[ée]rence\b|\btalk\b|\blecture\b|\bpodium\b|\bvortrag\b|\bworkshop\b|\bmasterclass\b/i;
 const GALA = /\bgala\b|\bvolksmusik|\bschlager(?:nacht|parade)\b|\brevue\b|\bmusikantenstadl\b/i;
 
