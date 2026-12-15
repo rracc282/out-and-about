@@ -4955,7 +4955,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   if(typeof renderTrips!=="function"||typeof ui==="undefined")return;
   const st=document.createElement("style");st.id="b20css";
   /* visibility is driven by #trips[data-tsub], so anything another layer inserts later lands in the right group */
-  st.textContent="#trips>.tseg{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:10px 0 14px;background:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)}"+
+  st.textContent="#zhbeta.zhnote{margin-bottom:12px}#trips>.tseg{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:0 0 14px;background:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)}"+
     "#trips[data-tsub=trips]>:is(#hikes,#skiing),#trips[data-tsub=hikes]>:not(.tseg):not(#hikes),#trips[data-tsub=ski]>:not(.tseg):not(#skiing){display:none!important}"+
     "#trips>.hikes,#trips>.skis{margin-top:0}#trips article,#trips .ski{scroll-margin-top:72px}"+
     "html:has(#trips:not([hidden])),html:has(#trips:not([hidden]))>body{overflow-x:clip}";
@@ -4993,11 +4993,12 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
 (function(){
   const TOUR_V="1",KEY="oa-tour-v";
   const seen=()=>{try{return localStorage.getItem(KEY)===TOUR_V}catch(e){return true}};
+  const L=a=>'<ul class="tlist">'+a.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
   const STEPS=[
-    {tabs:["plan"],t:"Plan",b:"Your evenings and weekend, ready-made from your interests. Tap <b>I'm going</b> to keep one, <b>Next</b> for another option, or <b>Not for me</b> to hide it."},
-    {tabs:["this","big"],t:"Explore & Culture",b:"<b>Explore</b> lists everything on, day by day, and search finds anything. <b>Culture</b> has concerts and theatre to book ahead, cinema times with a language filter, and exhibitions."},
-    {tabs:["trips"],t:"Trips & hikes",b:"Day trips with the best weekend to go, easy hikes with a route map and GPX, and skiing within 90 minutes with prices, levels and rental."},
-    {tabs:["plans"],extra:"#acctbtn",t:"My plans & settings",b:"Everything you add lands in <b>My plans</b>: add it to your calendar or invite friends with one link. Tap <b>⚙</b> to change your preferences, colours or city."}];
+    {tabs:["plan"],t:"Plan",b:"<p>Ready-made plans, already matched to your preferences.</p>"+L(["Switch between <b>Weekend</b> and <b>Weekday evenings</b> at the top.","Swipe sideways to see other options for each time slot.","Tap <b>I'm going</b> to keep one, <b>Not for me</b> to hide it. <b>My preferences</b> changes who you go with and what you like."])},
+    {tabs:["this","big"],t:"Explore & Culture",b:"<p><b>Explore</b> shows everything on this week and next, not only your picks.</p>"+L(["Filter by topic, e.g. <b>Board games &amp; quizzes</b> or <b>Meeting people</b>, or switch to <b>Everything</b>.","<b>More filters</b>: free only, dog friendly, nearby. Or search for anything.","<b>Culture</b>: concerts and theatre to book ahead, cinema times by language, exhibitions."])},
+    {tabs:["trips"],t:"Trips & hikes",b:"<p>Ideas for a whole day out, by train.</p>"+L(["<b>Day trips</b>, ranked for this or next weekend: travel time, cost, what's on and a plan for the day.","<b>Hikes</b>: easy routes with a map and a GPX file.","<b>Skiing</b>: areas within 90 minutes, with day pass, level, season and rental."])},
+    {tabs:["plans"],extra:"#acctbtn",t:"My plans & settings",b:"<p>Everything you're going to, in date order, with the next one at the top.</p>"+L(["<b>Add to calendar</b>, <b>Share</b> with friends, or <b>Remove</b> a plan.","Got an invite? Tap <b>Paste a friend's invite</b> to add it.","<b>⚙</b> Settings: preferences, city, colours and reminders."])}];
   const st=document.createElement("style");st.id="b22css";
   st.textContent="#oatour{position:fixed;inset:0;z-index:990;background:rgba(10,20,30,.5)}"+
    "body.touring nav.tabs{z-index:995!important;pointer-events:none}body.touring nav.tabs>*{opacity:.4;transition:opacity .2s}"+
@@ -5005,7 +5006,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
    ".tour-hl{position:relative;z-index:996}.tour-ring{box-shadow:0 0 0 3px var(--p),0 0 0 7px rgba(255,255,255,.85)!important;border-radius:50%}"+"nav.tabs>.tour-ring{box-shadow:inset 0 0 0 2.5px var(--p)!important;border-radius:14px;background:color-mix(in srgb,var(--p) 12%,transparent)!important}"+
    "#oatour .tcard{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--surface,#fff);color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}"+
    "#oatour .tcard h2{margin:0 0 6px;font-size:20px}#oatour .tcard p{margin:0 0 14px;line-height:1.45;font-size:15px}"+
-   "#oatour .tnav{display:flex;align-items:center;gap:8px}#oatour .tdots{flex:1;display:flex;gap:6px;align-items:center}"+
+   "#oatour .tbody p{margin:0 0 8px}#oatour .tlist{margin:0 0 14px;padding:0 0 0 18px;font-size:14.5px;line-height:1.42}#oatour .tlist li{margin:0 0 5px}#oatour .tlist li::marker{color:var(--p)}"+"#oatour .tcard{max-height:calc(100vh - 120px);overflow:auto}"+"#oatour .tnav{display:flex;align-items:center;gap:8px}#oatour .tdots{flex:1;display:flex;gap:6px;align-items:center}"+
    "#oatour .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#oatour .tdots i.on{width:18px;border-radius:4px;background:var(--p)}"+
    "#oatour button{font:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}"+
    "#oatour button.tnext{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}#oatour button.tskip{border:0;background:none;color:var(--muted);padding:0 6px}"+
@@ -5020,7 +5021,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     if(S_.extra){const e=document.querySelector(S_.extra);if(e)e.classList.add("tour-hl","tour-ring")}
     const nav=document.querySelector("nav.tabs"),nh=nav?nav.getBoundingClientRect().height:70;
     box.innerHTML='<div class="tcard" role="dialog" aria-modal="true" aria-labelledby="ttl" style="bottom:'+Math.round(nh+14)+'px">'+
-      '<h2 id="ttl">'+S_.t+'</h2><p>'+S_.b+'</p><div class="tnav"><div class="tdots" aria-label="Step '+(i+1)+' of '+STEPS.length+'">'+STEPS.map((_,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join("")+'</div>'+
+      '<h2 id="ttl">'+S_.t+'</h2><div class="tbody">'+S_.b+'</div><div class="tnav"><div class="tdots" aria-label="Step '+(i+1)+' of '+STEPS.length+'">'+STEPS.map((_,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join("")+'</div>'+
       (i===0?'<button class="tskip" data-tskip>Skip</button>':'<button data-tback>Back</button>')+
       '<button class="tnext" data-tnext>'+(i===STEPS.length-1?'Done':'Next')+'</button></div></div>';
     const n=box.querySelector("[data-tnext]");if(n)try{n.focus({preventScroll:true})}catch(e){}}
