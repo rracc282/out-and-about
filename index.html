@@ -2829,7 +2829,7 @@ render();
 
 /* ---------- first-open setup: home city + interests (any user) ---------- */
 /* Batch 11 · a one-time preferences check for every user (new and existing). Bump PREFS_V to ask again. */
-const PREFS_V=3;
+const PREFS_V=4; /* 15 Dec: owner asked for a fresh start for everyone */
 function prefsDue(){if((S.prefsV||0)>=PREFS_V)return false;try{if(+(localStorage.getItem("oa-prefs-v")||0)>=PREFS_V)return false}catch(e){}return true}
 function markPrefs(){S.prefsV=Math.max(S.prefsV||0,PREFS_V);try{localStorage.setItem("oa-prefs-v",String(PREFS_V))}catch(e){}}
 function openSetup(){if(document.getElementById("onb"))return;
@@ -2869,7 +2869,7 @@ function openSetup(){if(document.getElementById("onb"))return;
     if(step===3)body=
       '<p>Talks, shows, tours and meetups in which languages?</p><div class="opts g3">'+[["en","English"],["fr","French"],["de","German"]].map(([k,n])=>btn('data-lang="'+k+'"',LG.has(k),n)).join("")+'</div><p class="onb-note">Music, markets and exhibitions show whatever you pick. Language exchanges count as English.</p>'+
       '<p>Budget per event</p><div class="opts g2">'+[["free","Free only"],["b50","Up to CHF 50"],["b100","Up to CHF 100"],["any","Any price"]].map(([k,n])=>btn('data-budget="'+k+'"',budget===k,n)).join("")+'</div><p class="onb-note">Pricier events are hidden; anything already in your plans stays.</p>'+
-      '<p>Do you have a dog?</p><div class="opts g2">'+btn('data-dogown="1"',dogOwn===true,"Yes")+btn('data-dogown="0"',dogOwn===false,"No")+'</div>'+
+      '<p>Are you interested in dog-friendly events?</p><p class="onb-note">Yes shows dog rules and dog-friendly tips on events, trips and hikes. You can have a dog and still say no.</p><div class="opts g2">'+btn('data-dogown="1"',dogOwn===true,"Yes")+btn('data-dogown="0"',dogOwn===false,"No")+'</div>'+
       '<p>Home address (optional), so travel times start from your door</p>'+(()=>{const hc=home||"ge",oc=hc==="ge"?"zh":"ge",nm={ge:"Geneva",zh:"Zurich"},val={ge:ag,zh:az};
         const f=c=>'<input id="addr-'+c+'" autocomplete="off" data-city="'+c+'" placeholder="'+nm[c]+': street and number" value="'+esc(val[c])+'"><div class="addrsug" id="sug-'+c+'"></div><div class="addrok" id="ok-'+c+'">'+addrState(c)+'</div>';
         return f(hc)+(showOther||val[oc]?f(oc):'<input type="hidden" id="addr-'+oc+'" value=""><button class="onb-link" data-addother>+ Add an address in '+nm[oc]+'</button>')})()+'<p class="onb-note">Your address stays private to your account.</p>';
@@ -2877,7 +2877,7 @@ function openSetup(){if(document.getElementById("onb"))return;
     const hidden=step===3?'':'<input type="hidden" id="addr-ge" value="'+esc(ag)+'"><input type="hidden" id="addr-zh" value="'+esc(az)+'">';
     d.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="Set up Out & About">'+(first||must?'':'<button class="onb-x" data-close aria-label="Close">×</button>')+
       '<h2>'+(first?'Welcome to Out & About':must?'Check your preferences':'Your preferences')+'</h2>'+
-      (must&&step===1?'<p class="onb-must">'+((S.prefsV||0)>=1?'New: clearer interests, languages, budget and dogs. Check the three steps, then tap <b>Confirm</b>.':'The app now picks events from what you enjoy. Check the three steps, then tap <b>Confirm</b>.')+' Your saved plans stay as they are.</p>':'')+
+      (must&&step===1?'<p class="onb-must">'+((S.prefsV||0)>=3?'Fresh start: please go through your preferences again so your plans match what you enjoy now. Change anything, then tap <b>Confirm</b>.':(S.prefsV||0)>=1?'New: clearer interests, languages, budget and dogs. Check the three steps, then tap <b>Confirm</b>.':'The app now picks events from what you enjoy. Check the three steps, then tap <b>Confirm</b>.')+' Your saved plans stay as they are.</p>':'')+
       prog+body+hidden+
       '<div class="onb-nav">'+(step>1?'<button class="back" data-back>Back</button>':'')+
       (last?'<button class="go" '+(ok()?'':'disabled')+'>'+(first?'Show me my plan':must?'Confirm':'Save')+'</button>':'<button class="next" data-next '+(okNow?'':'disabled')+'>Next</button>')+'</div>'+
@@ -4867,7 +4867,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     {id:"ski-stcergue",rent:"No rental shop is listed at the slopes. Rent in town the day before instead: Decathlon rents ski sets you collect from 16:00 the day before and return by 11:00 the day after (find a store that rents on rent.decathlon.ch).",n:"Saint-Cergue",fl:"🇨🇭",t:"about 55 min",p:"CHF 24 day pass",lv:["b"],
       how:"Train to Nyon, then the Nyon–St-Cergue–Morez train to St-Cergue; the slopes are a few minutes' walk from the station.",
       what:"A tiny village area with a few drag lifts: ideal for a first time on skis, a lesson, or a couple of hours after work.",
-      when:"Roughly mid-December to mid-March when there's snow (low altitude, so check before going).",
+      when:"18 Dec 2026 – 14 Mar 2027 (planned, snow permitting).",
       links:[["Snow & lifts","https://search.ch/meteo/snow/st-cergue"],["Train times",sbb("Genève","St-Cergue")]]},
     {id:"ski-montsjura",rent:"Ski Shop – Skimium in Lélex, near the gondola. Day price not published; booking online is usually cheaper.",n:"Monts Jura: Lélex-Crozet",fl:"🇫🇷",t:"about 1h20",p:"€38 day pass",lv:["b","i","a"],
       how:"Tram 18 to CERN, then bus 67 to Crozet (télécabine). The gondola takes you up from there; the same pass covers Mijoux-La Faucille.",
@@ -4877,7 +4877,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     {id:"ski-chamonix",rent:"Skiset Aiguille du Midi, Chamonix Sud (451 av. du Lyret). Day price not published; booking online is usually cheaper.",n:"Chamonix (Le Pass)",fl:"🇫🇷",t:"about 1h15–1h30",p:"€71 day pass (from €49 online)",lv:["i","a"],
       how:"Direct coach from Geneva airport or Cornavin (AlpyBus, FlixBus, Swiss Tours and others), about 1h15–1h30. Book a seat ahead, then the free ski buses in the valley.",
       what:"Big mountain skiing: Brévent-Flégère, Grands Montets, Balme. Best for confident intermediates and advanced skiers; beginners do better at Les Houches.",
-      when:"First areas open from 28 Nov 2026, the rest from mid-December, until spring.",
+      when:"La Flégère from 28 Nov 2026, Grands Montets from 5 Dec, Brévent and Balme from 12 Dec; the season runs to about 2 May 2027.",
       links:[["Ski passes","https://en.chamonix.com/activities/winter-ski-and-lift-passes"],["Directions",g("Chamonix-Mont-Blanc, gare routière")]]},
     {id:"ski-lesgets",rent:"Intersport Les Chavannes, at the foot of the slopes (268 route du Front de Neige). Day price not published; booking online is usually cheaper.",n:"Les Gets–Morzine",fl:"🇫🇷",t:"about 1h15–1h30",p:"€50 day pass",lv:["b","i","a"],
       how:"Direct coach from Geneva airport to Les Gets bus station (Swiss Tours, AlpyBus, FlixBus and others), several a day, about 1h15–1h30. Book a seat ahead; the lifts are a short walk from the stop.",
@@ -4892,7 +4892,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     {id:"ski-paccots",rent:"No rental shop is listed at the slopes. Rent in town the day before instead: Decathlon rents ski sets you collect from 16:00 the day before and return by 11:00 the day after (find a store that rents on rent.decathlon.ch).",n:"Les Paccots",fl:"🇨🇭",t:"about 1h30",p:"CHF 45 day pass",lv:["b","i"],
       how:"Train via Lausanne and Palézieux to Châtel-St-Denis (about 1h15), then the short bus up to Les Paccots.",
       what:"A small, relaxed Fribourg area above Lake Geneva: gentle blues for learning and a few reds, plus snowshoe and toboggan trails. Quiet compared with the French resorts.",
-      when:"Roughly mid-December to March, snow permitting (low altitude, so check before going).",
+      when:"1 Dec 2026 – 7 Mar 2027 (planned, snow permitting).",
       links:[["Snow & prices","https://www.skiinfo.fr/fribourg/les-paccots/forfaits-de-ski"],["Train times",sbb("Genève","Les Paccots")]]}],
    zh:[
     {id:"ski-flumserberg",rent:"Intersport Flumserberg at the Tannenboden or Tannenheim valley station: about CHF 77 a day for economy skis, boots and poles (last season's list), with 15% off with an SBB Snow'n'Rail ticket.",n:"Flumserberg",fl:"🇨🇭",t:"about 1h15",p:"CHF 72 day pass (more at weekends)",lv:["b","i","a"],
@@ -4903,7 +4903,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     {id:"ski-ybrig",rent:"Stöckli Rental at Seebli, the top station of the Weglosen gondola. Day price not published.",n:"Hoch-Ybrig",fl:"🇨🇭",t:"about 1h25",p:"CHF 62 day pass",lv:["b","i"],
       how:"S-Bahn to Einsiedeln, then the bus to Weglosen; the cable car leaves from the stop.",
       what:"The closest proper ski area to Zurich: easy-going blues and reds, a snow park, and a sunny plateau. Busy on sunny Saturdays.",
-      when:"From 28 Nov 2026, snow permitting, to mid-April.",
+      when:"28 Nov 2026 – 19 Apr 2027 (planned, snow permitting).",
       links:[["Ski area","https://www.hoch-ybrig.ch"],["Train times",sbb("Zürich HB","Weglosen")]]},
     {id:"ski-stoos",rent:"Stoos Shop & Rental at the top of the funicular. Day price not published.",n:"Stoos",fl:"🇨🇭",t:"about 1h30",p:"CHF 58 day pass (CHF 56 online)",lv:["i","a"],
       how:"Train to Schwyz, bus to the valley station, then the world's steepest funicular up to the car-free village.",
@@ -4918,17 +4918,17 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     {id:"ski-amden",rent:"Gmür Sport, right at the Arvenbüel bus stop. Day price not published.",n:"Amden (Arvenbüel & Mattstock)",fl:"🇨🇭",t:"about 1h15",p:"CHF 41 day pass",lv:["b","i"],
       how:"Train to Ziegelbrücke (about 40 min), then the bus up to Arvenbüel, free with your ski pass.",
       what:"A sunny family area high above the Walensee: wide, gentle slopes at Arvenbüel and steeper runs on the Mattstock. Night skiing on Fridays in February.",
-      when:"Roughly mid-December to March, snow permitting.",
+      when:"Planned opening 5 Dec 2026, snow permitting; closing date not announced yet.",
       links:[["Prices","https://www.amden-weesen.ch/en/winter/tariff-sportbahnen-amden"],["Train times",sbb("Zürich HB","Amden, Arvenbüel")]]},
     {id:"ski-pizol",rent:"Pardiel Rent at the top of the Bad Ragaz gondola, or Sportshop Wachter at Furt (Wangs side). Day price not published.",n:"Pizol",fl:"🇨🇭",t:"about 1h20",p:"CHF 68 day pass",lv:["b","i"],
       how:"Train to Bad Ragaz (about 1 h, change at Sargans), then the bus to the Pizolbahn and the gondola up to Pardiel.",
       what:"Mostly blue and red runs with big views over the Rhine valley; easy to combine with the thermal baths in Bad Ragaz afterwards (ski & spa ticket CHF 99).",
-      when:"Winter season, snow permitting; check opening dates on the Pizol site.",
+      when:"2026/27 dates not announced yet. Last season ran 6 Dec 2025 – 6 Apr 2026 (Easter Monday).",
       links:[["Prices","https://pizol.com/en/book-plan/prices-tariffs/winter-season/"],["Train times",sbb("Zürich HB","Bad Ragaz, Pizolbahn")]]},
     {id:"ski-atzmaennig",rent:"No rental shop is listed at the slopes. Rent in town the day before instead: Decathlon rents ski sets you collect from 16:00 the day before and return by 11:00 the day after (find a store that rents on rent.decathlon.ch).",n:"Atzmännig",fl:"🇨🇭",t:"about 1h25",p:"CHF 35 day pass (last season's price)",lv:["b"],
       how:"Train to Uznach (via Rapperswil), then bus 630 to Atzmännig, Schutt; the chairlift starts there.",
       what:"A small family hill in the Goldingertal: easy slopes, a night-ski piste and snowshoe trails. Good for a first day or a cheap half day.",
-      when:"When there's snow, roughly late December to February (low altitude).",
+      when:"2026/27 dates not announced yet. Last season ran 7 Dec 2025 – 8 Mar 2026; lifts only run when there's enough snow, until end of March at the latest.",
       links:[["Snow & prices","https://www.schneehoehen.de/skigebiete/preise/atzmaennig"],["Train times",sbb("Zürich HB","Atzmännig, Schutt")]]}]};
   const LV={b:"Beginner",i:"Intermediate",a:"Advanced"};
   const TRAIN="<svg class='ic' viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='3' width='14' height='14' rx='3'/><path d='M5 11h14M9 21l1.5-4M15 21l-1.5-4'/><circle cx='9' cy='14' r='.6' fill='currentColor'/><circle cx='15' cy='14' r='.6' fill='currentColor'/></svg>";
@@ -4936,11 +4936,11 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   function skiRow(s){const op=ui.skiOpen===s.id;
     return '<article class="ski" id="'+s.id+'"><button class="ski-sum" data-ski="'+s.id+'" aria-expanded="'+op+'"><span class="ski-n"><span>'+esc(s.n)+'</span><small>'+s.fl+'</small></span>'+
       '<span class="ski-f">'+TRAIN+' '+esc(s.t)+' · '+esc(s.p)+'</span><span class="ski-lv">'+s.lv.map(k=>'<span class="'+k+'">'+LV[k]+'</span>').join("")+'</span></button>'+
-      (op?'<div class="ski-body"><p>'+esc(s.what)+'</p><p><b>Getting there:</b> '+esc(s.how)+'</p><p><b>Season:</b> '+esc(s.when)+'</p>'+(s.rent?'<p><b>Equipment rental:</b> '+esc(s.rent)+'</p>':'')+'<p style="color:var(--muted);font-size:13px">Prices are for an adult day pass and can change with dynamic pricing; check before you go.</p>'+
+      (op?'<div class="ski-body"><p>'+esc(s.what)+'</p><p><b>Getting there:</b> '+esc(s.how)+'</p><p><b>Season:</b> '+esc(s.when)+'</p>'+(s.rent?'<p><b>Equipment rental:</b> '+esc(s.rent)+'</p>':'')+''+
         '<div class="ski-acts">'+s.links.map(([n,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+' ↗</a>').join("")+'</div></div>':'')+'</article>'}
   function addSkiing(){const el=document.getElementById("trips");if(!el||el.querySelector(".skis"))return;const c=ui.city==="zh"?"zh":"ge";
     const L=ui.city==="both"?SKI.ge.concat(SKI.zh):SKI[c];
-    el.insertAdjacentHTML("beforeend",'<section class="skis" id="skiing"><h2>Skiing near '+(ui.city==="zh"?"Zurich":ui.city==="both"?"you":"Geneva")+'</h2><p class="hk-sub">Up to about 90 minutes by public transport'+(ui.city==="zh"?"":", France included")+'. Adult day-pass price and the level each area suits.</p>'+L.map(skiRow).join("")+'</section>')}
+    el.insertAdjacentHTML("beforeend",'<section class="skis" id="skiing"><h2>Skiing near '+(ui.city==="zh"?"Zurich":ui.city==="both"?"you":"Geneva")+'</h2><p class="hk-sub">Up to about 90 minutes by public transport'+(ui.city==="zh"?"":", France included")+'. Adult day-pass price (some resorts change it by date) and the level each area suits.</p>'+L.map(skiRow).join("")+'</section>')}
   document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ski]");if(!b)return;ui.skiOpen=ui.skiOpen===b.dataset.ski?null:b.dataset.ski;
     const sec=document.getElementById("skiing");if(sec){sec.remove();addSkiing();const a=document.getElementById(b.dataset.ski);const nb=a&&a.querySelector("[data-ski]");if(nb)try{nb.focus({preventScroll:true})}catch(e){}}});
   if(typeof renderTrips==="function"){const _rt=renderTrips;renderTrips=function(){_rt.apply(this,arguments);try{decorateHikes();addSkiing()}catch(e){console.error(e)}}}
@@ -4955,7 +4955,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   if(typeof renderTrips!=="function"||typeof ui==="undefined")return;
   const st=document.createElement("style");st.id="b20css";
   /* visibility is driven by #trips[data-tsub], so anything another layer inserts later lands in the right group */
-  st.textContent="#trips>.tseg{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:5;margin:0 0 14px;background:var(--line)!important;box-shadow:0 -10px 0 6px var(--bg),0 2px 8px rgba(0,0,0,.06)}"+
+  st.textContent="#zhbeta.zhnote{margin-bottom:12px}#trips>.tseg{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:0 0 14px;background:var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)}"+
     "#trips[data-tsub=trips]>:is(#hikes,#skiing),#trips[data-tsub=hikes]>:not(.tseg):not(#hikes),#trips[data-tsub=ski]>:not(.tseg):not(#skiing){display:none!important}"+
     "#trips>.hikes,#trips>.skis{margin-top:0}#trips article,#trips .ski{scroll-margin-top:72px}"+
     "html:has(#trips:not([hidden])),html:has(#trips:not([hidden]))>body{overflow-x:clip}";
@@ -4986,6 +4986,56 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     else apply();
     const el=document.getElementById("trips");if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:"start"})});
   try{if(document.getElementById("trips"))renderTrips()}catch(e){}
+})();
+</script>
+<script>
+/* ---------- Batch 22 (15 Dec): 4-screen tour of the tabs, once, right after the setup is confirmed ---------- */
+(function(){
+  const TOUR_V="1",KEY="oa-tour-v";
+  const seen=()=>{try{return localStorage.getItem(KEY)===TOUR_V}catch(e){return true}};
+  const L=a=>'<ul class="tlist">'+a.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+  const STEPS=[
+    {tabs:["plan"],t:"Plan",b:"<p>Ready-made plans, already matched to your preferences.</p>"+L(["Switch between <b>Weekend</b> and <b>Weekday evenings</b> at the top.","Swipe sideways to see other options for each time slot.","Tap <b>I'm going</b> to keep one, <b>Not for me</b> to hide it. <b>My preferences</b> changes who you go with and what you like."])},
+    {tabs:["this","big"],t:"Explore & Culture",b:"<p><b>Explore</b> shows everything on this week and next, not only your picks.</p>"+L(["Filter by topic, e.g. <b>Board games &amp; quizzes</b> or <b>Meeting people</b>, or switch to <b>Everything</b>.","<b>More filters</b>: free only, dog friendly, nearby. Or search for anything.","<b>Culture</b>: concerts and theatre to book ahead, cinema times by language, exhibitions."])},
+    {tabs:["trips"],t:"Trips & hikes",b:"<p>Ideas for a whole day out, by train.</p>"+L(["<b>Day trips</b>, ranked for this or next weekend: travel time, cost, what's on and a plan for the day.","<b>Hikes</b>: easy routes with a map and a GPX file.","<b>Skiing</b>: areas within 90 minutes, with day pass, level, season and rental."])},
+    {tabs:["plans"],extra:"#acctbtn",t:"My plans & settings",b:"<p>Everything you're going to, in date order, with the next one at the top.</p>"+L(["<b>Add to calendar</b>, <b>Share</b> with friends, or <b>Remove</b> a plan.","Got an invite? Tap <b>Paste a friend's invite</b> to add it.","<b>⚙</b> Settings: preferences, city, colours and reminders."])}];
+  const st=document.createElement("style");st.id="b22css";
+  st.textContent="#oatour{position:fixed;inset:0;z-index:990;background:rgba(10,20,30,.5)}"+
+   "body.touring nav.tabs{z-index:995!important;pointer-events:none}body.touring nav.tabs>*{opacity:.4;transition:opacity .2s}"+
+   "body.touring nav.tabs>.tour-hl{opacity:1}"+
+   ".tour-hl{position:relative;z-index:996}.tour-ring{box-shadow:0 0 0 3px var(--p),0 0 0 7px rgba(255,255,255,.85)!important;border-radius:50%}"+"nav.tabs>.tour-ring{box-shadow:inset 0 0 0 2.5px var(--p)!important;border-radius:14px;background:color-mix(in srgb,var(--p) 12%,transparent)!important}"+
+   "#oatour .tcard{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--surface,#fff);color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}"+
+   "#oatour .tcard h2{margin:0 0 6px;font-size:20px}#oatour .tcard p{margin:0 0 14px;line-height:1.45;font-size:15px}"+
+   "#oatour .tbody p{margin:0 0 8px}#oatour .tlist{margin:0 0 14px;padding:0 0 0 18px;font-size:14.5px;line-height:1.42}#oatour .tlist li{margin:0 0 5px}#oatour .tlist li::marker{color:var(--p)}"+"#oatour .tcard{max-height:calc(100vh - 120px);overflow:auto}"+"#oatour .tnav{display:flex;align-items:center;gap:8px}#oatour .tdots{flex:1;display:flex;gap:6px;align-items:center}"+
+   "#oatour .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#oatour .tdots i.on{width:18px;border-radius:4px;background:var(--p)}"+
+   "#oatour button{font:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}"+
+   "#oatour button.tnext{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}#oatour button.tskip{border:0;background:none;color:var(--muted);padding:0 6px}"+
+   "@media (prefers-reduced-motion:no-preference){#oatour .tcard{animation:tUp .25s ease-out}}@keyframes tUp{from{transform:translateY(12px);opacity:0}}";
+  document.head.appendChild(st);
+  let i=0,box=null;
+  const navEl=k=>k==="plans"?document.getElementById("tabplans"):document.querySelector('nav.tabs [data-tab="'+k+'"]');
+  function clear(){document.querySelectorAll(".tour-hl,.tour-ring").forEach(e=>e.classList.remove("tour-hl","tour-ring"))}
+  function show(){clear();const S_=STEPS[i];
+    const first=S_.tabs[0]==="plans"?"plan":S_.tabs[0];{const b=navEl(first);if(b&&b.getAttribute("aria-selected")!=="true")try{b.click()}catch(e){}}
+    S_.tabs.forEach(k=>{const e=navEl(k);if(e)e.classList.add("tour-hl","tour-ring")});
+    if(S_.extra){const e=document.querySelector(S_.extra);if(e)e.classList.add("tour-hl","tour-ring")}
+    const nav=document.querySelector("nav.tabs"),nh=nav?nav.getBoundingClientRect().height:70;
+    box.innerHTML='<div class="tcard" role="dialog" aria-modal="true" aria-labelledby="ttl" style="bottom:'+Math.round(nh+14)+'px">'+
+      '<h2 id="ttl">'+S_.t+'</h2><div class="tbody">'+S_.b+'</div><div class="tnav"><div class="tdots" aria-label="Step '+(i+1)+' of '+STEPS.length+'">'+STEPS.map((_,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join("")+'</div>'+
+      (i===0?'<button class="tskip" data-tskip>Skip</button>':'<button data-tback>Back</button>')+
+      '<button class="tnext" data-tnext>'+(i===STEPS.length-1?'Done':'Next')+'</button></div></div>';
+    const n=box.querySelector("[data-tnext]");if(n)try{n.focus({preventScroll:true})}catch(e){}}
+  function end(){clear();if(box)box.remove();box=null;document.body.classList.remove("touring");try{localStorage.setItem(KEY,TOUR_V)}catch(e){}
+    const p=navEl("plan");if(p&&p.getAttribute("aria-selected")!=="true")try{p.click()}catch(e){}}
+  function start(){if(box||seen()||document.getElementById("onb"))return;i=0;box=document.createElement("div");box.id="oatour";document.body.appendChild(box);document.body.classList.add("touring");
+    box.addEventListener("click",ev=>{if(ev.target.closest("[data-tnext]")){if(i<STEPS.length-1){i++;show()}else end()}
+      else if(ev.target.closest("[data-tback]")){if(i>0){i--;show()}}else if(ev.target.closest("[data-tskip]"))end()});
+    show()}
+  document.addEventListener("keydown",ev=>{if(box&&ev.key==="Escape")end()});
+  window.OA_TOUR={start:()=>{try{localStorage.removeItem(KEY)}catch(e){}start()}};
+  /* start once the setup window closes after it was confirmed */
+  if(typeof markPrefs==="function"){const _m=markPrefs;markPrefs=function(){_m.apply(this,arguments);window.__tourNext=true}}
+  new MutationObserver(()=>{if(window.__tourNext&&!document.getElementById("onb")){window.__tourNext=false;setTimeout(start,350)}}).observe(document.body,{childList:true});
 })();
 </script>
 </body></html>
