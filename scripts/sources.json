@@ -18,7 +18,15 @@
   "Geneva-FinTech-Community",
   "zurich-growth-network",
   "marketers-in-zurich",
-  "in-around-zurich-professionals-meetup-group"
+  "in-around-zurich-professionals-meetup-group",
+  "zurich-expat-and-international-singles-meetup",
+  "language-exchange-zurich",
+  "zurich-social-networking-group",
+  "puzzled-pint-zurich",
+  "sprachtandem-ch-meetup-and-language-exchange",
+  "zurich-new-in-town-social",
+  "zurich-expat-connect-grow",
+  "zuri-expats"
  ],
  "pages": [
   {
@@ -30,24 +38,12 @@
    "city": "ge"
   },
   {
-   "url": "https://zuri.net/de/zurich/agenda/",
-   "city": "zh"
-  },
-  {
    "url": "https://www.zuerichunbezahlbar.ch/events/",
    "city": "zh",
    "kind": "unbezahlbar"
   },
   {
-   "url": "https://newinzurich.com/events/",
-   "city": "zh"
-  },
-  {
    "url": "https://www.kulturzueri.ch/",
-   "city": "zh"
-  },
-  {
-   "url": "https://www.guidle.com/de/veranstaltungen/zuerich",
    "city": "zh"
   },
   {
@@ -58,10 +54,6 @@
   {
    "url": "https://lesgenevois.com/calendrier/ce-weekend",
    "city": "ge"
-  },
-  {
-   "url": "https://www.comedykiss.ch/",
-   "city": "zh"
   },
   {
    "url": "https://hallenstadion.ch/events/",
@@ -119,11 +111,6 @@
   {
    "url": "https://www.palexpo.ch/en/event-schedule/",
    "city": "ge",
-   "big": true
-  },
-  {
-   "url": "https://www.tonhalle-orchester.ch/en/concerts/kalender/",
-   "city": "zh",
    "big": true
   },
   {
@@ -408,12 +395,57 @@
     7.4486
    ],
    "curl": true
+  },
+  {
+   "url": "https://social-circle.ch/",
+   "city": "zh",
+   "kind": "venue",
+   "venue": "socialcircle",
+   "pin": true
+  },
+  {
+   "url": "https://shows.comedykiss.ch/",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "comedykiss"
+  },
+  {
+   "url": "https://www.volkshaus.ch/veranstaltungen/",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "volkshaus",
+   "place": "Volkshaus Zürich, Stauffacherstrasse 60, 8004 Zürich",
+   "geo": [
+    47.3754,
+    8.5263
+   ]
+  },
+  {
+   "url": "https://www.tonhalle-orchester.ch/en/concerts/kalender/?action=filtercalendar",
+   "city": "zh",
+   "big": true,
+   "far": true,
+   "kind": "venue",
+   "venue": "tonhalle",
+   "pageUrl": "https://www.tonhalle-orchester.ch/en/concerts/kalender/page{n}?action=filtercalendar",
+   "pages": 12,
+   "place": "Tonhalle Zürich, Claridenstrasse 7, 8002 Zürich",
+   "geo": [
+    47.3653,
+    8.5357
+   ]
+  },
+  {
+   "url": "https://www.eventfrog.ch/de/events/winterthur.html",
+   "city": "zh"
   }
  ],
  "meetupSkip": [
   "enjoy-geneve",
-  "les-amis-zurich",
-  "les-amis-geneva",
   "zurich-expats",
   "zurich-social-club",
   "internations-zurich",

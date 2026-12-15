@@ -179,6 +179,70 @@ const READ = {
     }
     return out;
   },
+  /* Batch 25 · Social Circle ("circle events", owner): its own site lists every city in a <noscript> list:
+     "<a>Title</a>, Wed, 16 Dec 2026, 19:00, Mr.Barber, Rue Leschot 5, 1205 Genève, free tickets. Description…".
+     German cities are skipped; the place's postcode puts each event in Geneva or Zurich. */
+  socialcircle(h) {
+    const out = [], ns = (h.match(/<noscript>([\s\S]*?)<\/noscript>/) || [])[1] || "";
+    for (const li of ns.split(/<li>/).slice(1)) {
+      const a = li.match(/<a href="([^"]+)">([\s\S]*?)<\/a>\s*,\s*([\s\S]*?)(?:<\/li>|$)/); if (!a) continue;
+      const m = txt(a[3]).match(/^\w{2,3},\s*(\d{1,2} \S+ \d{4}),\s*(\d{1,2}:\d{2}),\s*(.*?),\s*(free(?: tickets?)?|from (CHF|EUR|€) ?([\d.]+)|[^,.]*tickets?)\.\s*([\s\S]*)$/i);
+      if (!m || /germany|deutschland|\b(?:berlin|m[üu]nchen|munich)\b/i.test(m[3])) continue;
+      const day = wordDate(m[1]); if (!day) continue;
+      out.push({ title: tidy(a[2]), start: at(day, p2(m[2].split(":")[0]) + ":" + m[2].split(":")[1]), url: ent(a[1]), place: m[3], isFree: /^free/i.test(m[4]), price: m[6] ? +m[6] : null, cur: m[5] === "EUR" || m[5] === "€" ? "EUR" : "CHF", desc: m[7] });
+    }
+    return out;
+  },
+  /* Batch 25 · Comedy Kiss's box office (Tickettailor): English stand-up in Zurich, Geneva and Basel.
+     Weekly open mics ("Multiple dates and times") carry no date in the list and are left out. */
+  comedykiss(h, base) {
+    const out = [];
+    for (const b of h.split('class="events-listing__item').slice(1)) {
+      const a = b.match(/class="event__link">([^<]+)</), u = (b.match(/href="([^"]+)" class="event__link"/) || [])[1];
+      const dm = (b.match(/event-meta__date">([\s\S]*?)<\/span>\s*<span class="event-meta__location/) || [])[1] || "";
+      const v = [...dm.matchAll(/<var>([^<]+)<\/var>/g)].map(x => x[1]), mon = (dm.match(/<span isolate>(\w+)<\/span>\s*<var>\d{4}/) || [])[1];
+      const loc = txt((b.match(/event-meta__location">([\s\S]*?)<\/span>/) || [])[1]);
+      if (!a || !u || v.length < 2 || !mon || !MON[mon.toLowerCase()]) continue;
+      const day = `${v[1]}-${p2(MON[mon.toLowerCase()])}-${p2(v[0])}`;
+      out.push({ title: tidy(a[1]).replace(/\s+-\s+(?:zurich|z[üu]rich|geneva|gen[eè]ve|basel)$/i, ""), start: at(day, /^\d{1,2}:\d{2}$/.test(v[2] || "") ? v[2] : ""), url: abs(u, base),
+        place: loc.replace(/,\s*CH$/, "").replace(/,\s*(\d{4})$/, (x, pc) => ", " + pc + " " + (pc < "2000" ? "Genève" : pc < "5000" ? "Basel" : "Zürich")), kind: "Comedy show", desc: "English stand-up comedy." });
+    }
+    return out;
+  },
+  /* Batch 25 · Volkshaus Zürich: "JANUAR 2027" headers, then rows of weekday, "6.1.", NAME, "COMEDY 20:00 Uhr", room.
+     Spoken shows in German are not for this app (owner: no German-only theatre in Zurich), so only concerts,
+     musicals, shows and dance, plus anything that says it is in English. */
+  volkshaus(h, base) {
+    const out = []; let y = 0;
+    for (const c of h.split('data-event-id="').slice(1)) {
+      const mm = c.match(/^month-(\d{4})-(\d{2})"/); if (mm) { y = +mm[1]; continue; }
+      if (!y || !/^\d+"/.test(c)) continue;
+      const sp = [...c.slice(0, 5000).matchAll(/<span class="custom-text[^"]*">([^<]*)<\/span>/g)].map(x => txt(x[1]));
+      const d = (sp[1] || "").match(/^(\d{1,2})\.(\d{1,2})\.?$/); const ti = sp[2], sub = sp[3] || "";
+      if (!d || !ti) continue;
+      const kind = (sub.match(/^(.*?)\s*(\d{1,2}:\d{2})\s*Uhr/) || [])[1] || sub, tm = (sub.match(/(\d{1,2}:\d{2})/) || [])[1] || "";
+      const st = sp.slice(4).join(" ");
+      if (/abgesagt|verschoben/i.test(st)) continue;
+      const en = /english|\(en\)|in englisch/i.test(ti + " " + sub);
+      if (!/konzert|musical|^show|ballett|tanz/i.test(kind) && !en) continue;
+      if (/kinder/i.test(kind)) continue;
+      const u = (c.match(/<a href="([^"]+)"[^>]*>\s*<span[^>]*>Ticket/) || [])[1];
+      out.push({ title: tidy(ti), start: at(`${y}-${p2(d[2])}-${p2(d[1])}`, tm ? p2(tm.split(":")[0]) + ":" + tm.split(":")[1] : ""), url: u ? abs(u, base) : base + "#" + c.match(/^\d+/)[0],
+        kind: /konzert/i.test(kind) ? "Concert" : /musical/i.test(kind) ? "Musical" : /ballett|tanz/i.test(kind) ? undefined : "Show", soldOut: /ausverkauft/i.test(st), room: sp[4] && sp[4] !== "Ticket" ? sp[4].charAt(0) + sp[4].slice(1).toLowerCase() : "" });
+    }
+    return out;
+  },
+  /* Batch 25 · Tonhalle Zürich: rows with data-timestamp (seconds) and the concert's name in <h3>; paged */
+  tonhalle(h, base) {
+    const out = [];
+    for (const b of h.split('<div class="row data').slice(1)) {
+      const u = (b.match(/class="mobile-linkoverlay" href="([^"]+)"/) || [])[1], ts = +((b.match(/data-timestamp="(\d+)"/) || [])[1] || 0), ti = (b.match(/<h3>([\s\S]*?)<\/h3>/) || [])[1];
+      if (!u || !ts || !ti || /guided tour|f[üu]hrung|family concert|familienkonzert|kinder/i.test(txt(ti))) continue;
+      const z = new Date(ts * 1000).toLocaleString("sv-SE", { timeZone: "Europe/Zurich" }); /* "2026-12-30 19:30:00" */
+      out.push({ title: tidy(ti), start: z.slice(0, 10) + "T" + z.slice(11, 16), url: abs(u, base), kind: "Concert" });
+    }
+    return out;
+  },
 };
 export const venueRead = (name, html, base) => { const f = READ[name]; if (!f || !html) return []; try { return f(html, base); } catch { return []; } };
 export const venueNames = Object.keys(READ);

@@ -4683,7 +4683,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   const REG={ge:"Geneva",vd:"Lausanne & Montreux",zh:"Zurich",bb:"Basel & Bern"};
   const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
   const PER=6;
-  const ui2={reg:"all",open:new Set()};
+  const ui2={reg:"all",open:new Set(),known:false};
   try{ui2.reg=localStorage.getItem("oa-bkreg")||"all"}catch(e){}
   /* the town, not any word in the address: "Rue de Lausanne 80, 1202 Genève" is Geneva. Postcode first, then the
      map position, then the address's last part. */
@@ -4703,9 +4703,21 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     const sec=[...ag.querySelectorAll(":scope > section.period")].find(x=>/^Book ahead/.test((x.querySelector("h2")||{}).textContent||""));
     if(!sec||sec.dataset.bk)return;sec.dataset.bk="1";sec.classList.add("bk");
     let note=sec.querySelector(".period-note");if(!note){note=document.createElement("p");note.className="period-note";sec.querySelector(".period-head").after(note)}
-    note.textContent="From the halls' own programmes. Big names sell out early.";
+    /* Batch 25 · owner, 15 Dec: "what I want to see is mainstream stuff for which I'd need to buy tickets in advance".
+       The nightly run rates every act (scripts/fame.mjs): tier 1 big name, 2 known, 3 smaller (smaller gigs months
+       away are not sent at all). Big names show; known acts wait behind one button; big names in the next two weeks
+       (which live in their week, not here) join at the top, so nothing that sells out is missed. */
+    const h2=sec.querySelector("h2");if(h2)h2.textContent="Big names · book ahead";
+    note.textContent="Acts with a big following, up to a year out.";
     const day=sec.querySelector(":scope > .day");if(!day)return;
     const rows=[...day.querySelectorAll(":scope > article.ev")].map(a=>({a,e:find(a.id.slice(3))})).filter(r=>r.e);
+    { const have=new Set(rows.map(r=>r.e.id)),seenT=new Set(rows.map(r=>r.e.day+"|"+String(r.e.title).toLowerCase()));
+      const soon=EVENTS.filter(e=>e&&e.tier===1&&e.p!=="big"&&e.p!=="on"&&e.day>=TODAY&&!have.has(e.id)&&!isPast(e)&&filterOk(e)&&!hidden.has(e.id)&&!e.folded)
+        .sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+      const tmp=document.createElement("div");
+      soon.forEach(e=>{const k=e.day+"|"+String(e.title).toLowerCase();if(seenT.has(k))return;seenT.add(k);tmp.innerHTML=evHTML(e,PERIODS.find(x=>x.id===e.p)||{id:e.p});const a=tmp.firstElementChild;if(a){day.prepend(a);rows.unshift({a,e})}});
+      rows.sort((x,y)=>(x.e.day<TODAY?TODAY:x.e.day).localeCompare(y.e.day<TODAY?TODAY:y.e.day)); }
+    let nKnown=0;
     const here=regsHere().filter(r=>rows.some(x=>regOf(x.e)===r));
     if(ui2.reg!=="all"&&!here.includes(ui2.reg))ui2.reg="all";
     const chips=here.length>1?'<div class="bk-chips" role="group" aria-label="Where"><button data-bkreg="all" aria-pressed="'+(ui2.reg==="all")+'">All</button>'+here.map(r=>'<button data-bkreg="'+r+'" aria-pressed="'+(ui2.reg===r)+'">'+REG[r]+'</button>').join("")+'</div>':'';
@@ -4715,10 +4727,12 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       if(t&&sub&&!sub.dataset.town){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
       /* with both cities shown, the badge names the real town ("Lausanne", not "Geneva") */
       const cb=a.querySelector(".cbadge");if(cb&&t)cb.textContent=t==="Dübendorf"?"Zurich":t;
-      const sub2=a.querySelector(".ev-s");if(e.so&&sub2&&!a.querySelector(".bk-so"))sub2.insertAdjacentHTML("afterbegin",'<span class="bk-so">Sold out</span> ');
+      const sub2=a.querySelector(".ev-s");
+      if(sub2&&!a.querySelector(".bk-so,.bk-few,.bk-x")){const b=e.so?'<span class="bk-so">Sold out</span> ':e.few?'<span class="bk-few">Few tickets left</span> ':'';sub2.insertAdjacentHTML("afterbegin",b+(e.xtra&&!e.so?'<span class="bk-x">Extra date</span> ':''))}
       /* an open row (jumped to from My plans or a link) always stays, whatever the chip or month limit */
       const keep=ui.open.has(e.id);
       if(!keep&&ui2.reg!=="all"&&regOf(e)!==ui2.reg){a.remove();return}
+      if(!keep&&e.tier===2&&!ui2.known){nKnown++;a.remove();return}
       const k=(e.day<TODAY?TODAY:e.day).slice(0,7);if(!by.has(k))by.set(k,[]);by.get(k).push(a)});
     const keys=[...by.keys()].sort();
     const wrap=document.createElement("div");wrap.className="bk-list";
@@ -4729,12 +4743,30 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       if(L.length>PER&&(open||hid))wrap.insertAdjacentHTML("beforeend",'<button class="bk-more" data-bkmonth="'+k+'" aria-expanded="'+open+'">'+(open?'Show fewer':'Show '+hid+' more in '+MONTHS[m])+'</button>')});
     day.replaceWith(wrap);
     if(chips)wrap.insertAdjacentHTML("beforebegin",chips);
+    if(!keys.length)wrap.insertAdjacentHTML("beforeend",'<p class="empty">No big names announced here yet.</p>');
+    const nK=ui2.known?rows.filter(r=>r.e.tier===2&&(ui2.reg==="all"||regOf(r.e)===ui2.reg)).length:nKnown;
+    festivals(sec);
+    if(nK)wrap.insertAdjacentHTML("afterend",'<button class="bk-known" data-bkknown aria-expanded="'+ui2.known+'">'+(ui2.known?'Hide the '+nK+' concerts by known acts':'+ '+nK+' more concerts by known acts')+'</button>');
   }
+  /* Batch 25 · ticketed festivals (scripts/festivals.json, sold-out read nightly off each site) */
+  const FMON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const dd=d=>+d.slice(8)+" "+FMON[+d.slice(5,7)-1];
+  const span=f=>f.from.slice(5,7)===f.to.slice(5,7)?(+f.from.slice(8))+"–"+dd(f.to):dd(f.from)+" – "+dd(f.to);
+  function festivals(sec){
+    const F=((window.AUTO||{}).fest||[]).filter(f=>f.to>=TODAY&&(ui.city==="both"||(f.near||[]).includes(ui.city)));
+    if(!F.length||sec.parentNode.querySelector(".bk-fest"))return;
+    const live=f=>f.from<=TODAY;
+    const row=f=>'<li class="fe"><a href="'+esc(f.url)+'" target="_blank" rel="noopener"><span class="fe-d">'+(live(f)?'On now':span(f))+(f.tentative?' <i>(expected)</i>':'')+'</span>'+
+      '<span class="fe-n">'+esc(f.name)+' <span class="fe-t">· '+esc(f.town)+'</span></span>'+
+      '<span class="fe-w">'+esc(f.what||"")+(f.acts&&f.acts.length?' · <b>'+f.acts.map(esc).join(", ")+'</b>':'')+'</span>'+
+      '<span class="fe-s">'+(f.so?'<span class="bk-so">Sold out</span> ':'')+esc(f.note||"")+' ↗</span></a></li>';
+    sec.insertAdjacentHTML("afterend",'<section class="period weekend bk-fest"><div class="period-head"><h2>Festivals '+esc(String(F[0].from.slice(0,4)))+'</h2></div><p class="period-note">The ones worth a ticket. Tap for the festival\'s own page.</p><ul class="fe-list">'+F.sort((a,b)=>a.from.localeCompare(b.from)).map(row).join("")+'</ul></section>')}
   const _r=render;render=function(){const r=_r.apply(this,arguments);try{book()}catch(e){console.error(e)}return r};
   document.addEventListener("click",ev=>{
     /* the page is rebuilt, so put keyboard focus back on the same control */
     const back=sel=>{const b=document.querySelector(sel);if(b)try{b.focus({preventScroll:true})}catch(e){}};
     const c=ev.target.closest("[data-bkreg]");if(c){ui2.reg=c.dataset.bkreg;try{localStorage.setItem("oa-bkreg",ui2.reg)}catch(e){}const y=scrollY;render();scrollTo(0,y);back('[data-bkreg="'+ui2.reg+'"]');return}
+    if(ev.target.closest("[data-bkknown]")){ui2.known=!ui2.known;const y=scrollY;render();scrollTo(0,y);back("[data-bkknown]");return}
     const m=ev.target.closest("[data-bkmonth]");if(m){const k=m.dataset.bkmonth;ui2.open.has(k)?ui2.open.delete(k):ui2.open.add(k);const y=scrollY;render();scrollTo(0,y);back('[data-bkmonth="'+k+'"]')}
   });
   const st=document.createElement("style");st.textContent=
@@ -4744,7 +4776,13 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
    ".bk-month{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 8px;font-size:18px}.bk-list>.bk-month:first-child{margin-top:8px}"+
    ".bk-n{font-size:13px;font-weight:500;color:var(--muted)}"+
    ".bk-more{display:block;width:100%;min-height:44px;margin:8px 0 0;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--lake);font:inherit;font-size:14px;font-weight:600;cursor:pointer}"+
-   ".bk-so{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--muted);font-size:12px;font-weight:600;vertical-align:2px}";
+   ".bk-so,.bk-few,.bk-x{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--muted);font-size:12px;font-weight:600;vertical-align:2px}"+
+   ".bk-few{background:color-mix(in srgb,#e2725b 16%,transparent);color:var(--ink)}.bk-x{background:color-mix(in srgb,var(--lake) 14%,transparent);color:var(--ink)}"+
+   ".fe-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}"+
+   ".fe a{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none}"+
+   ".fe-d{font-size:13px;font-weight:700;color:var(--lake)}.fe-d i{font-style:normal;font-weight:500;color:var(--muted)}.fe-n{font-size:16px;font-weight:700}.fe-t{font-weight:500;color:var(--muted)}"+
+   ".fe-w{font-size:14px;color:var(--ink)}.fe-s{font-size:13px;color:var(--muted)}"+
+   ".bk-known{display:block;width:100%;min-height:44px;margin:16px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}";
   document.head.appendChild(st);
   if(document.getElementById("agenda"))try{render()}catch(e){}
 })();

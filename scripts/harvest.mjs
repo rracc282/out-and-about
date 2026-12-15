@@ -429,10 +429,17 @@ async function harvest(src) {
       : await get(src.url);
     /* one retry: a hall's page that fails tonight would otherwise drop its whole year from the app */
     let r0 = await fetchHall(); if (!r0.body) { await new Promise(r => setTimeout(r, 5000)); r0 = await fetchHall(); }
-    const got = venueRead(src.venue, r0.body, src.url);
-    for (const x of got) raw.push({ ...x, place: src.place, geo: src.geo, price: null,
-      desc: [x.support && !/^&|special guests?$|support$/i.test(x.support) ? "With " + x.support + "." : "", x.room ? "At " + x.room + "." : ""].filter(Boolean).join(" "), src });
-    report.sources.push({ url: src.url, status: r0.status, bytes: r0.body.length, found: got.length, followed: 1, markers: "venue:" + src.venue });
+    let got = venueRead(src.venue, r0.body, src.url), bytes = r0.body.length, followed = 1;
+    /* paged programmes (Tonhalle): "pageUrl" with {n}, read until a page adds nothing */
+    if (src.pageUrl) for (let n = 2; n <= (src.pages || 12); n++) {
+      const r = await get(src.pageUrl.replace("{n}", n)); followed++; bytes += r.body.length;
+      const more = venueRead(src.venue, r.body, src.url).filter(x => !got.some(g => g.url === x.url && g.start === x.start));
+      if (!more.length) break; got = got.concat(more);
+    }
+    /* a reader that knows each event's own place (Social Circle, Comedy Kiss) keeps it; a hall's uses the hall's */
+    for (const x of got) raw.push({ ...x, place: x.place || src.place, geo: x.place ? null : src.geo, price: x.price ?? null,
+      desc: x.desc || [x.support && !/^&|special guests?$|support$/i.test(x.support) ? "With " + x.support + "." : "", x.room ? "At " + x.room + "." : ""].filter(Boolean).join(" "), src });
+    report.sources.push({ url: src.url, status: r0.status, bytes, found: got.length, followed, markers: "venue:" + src.venue });
     return;
   }
   /* Ice hockey: the National League's own fixture list covers Genève-Servette (Les Vernets) and the ZSC Lions
