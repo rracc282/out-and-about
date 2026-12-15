@@ -2223,7 +2223,7 @@ function energyOf(e){const b=ENERGY[e.rep||e.id];if(b)return b;if(e.p==="big"||e
    sides as a SECOND chance keeps that working without breaking real "ue" words — a word still
    matches if it matched before, since the folded test only ever adds results. */
 const deFold=t=>t.replace(/ue/g,"u").replace(/oe/g,"o").replace(/ae/g,"a").replace(/\u00df/g,"ss");
-function qOk(e){if(!state.q)return true;const h=(e.title+" "+(e.titleEn||"")+" "+(e.titleOrig||"")+" "+e.place+" "+(e.desc||"")+" "+(GRP[e.rep||e.id]||"")+" "+(e.src||"")+" "+e.cat.map(c=>CATLBL[c]||"").join(" ")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const hf=deFold(h);return state.q.split(/\s+/).every(w=>h.includes(w)||hf.includes(deFold(w)))}
+function qOk(e){if(!state.q)return true;const h=(e.title+" "+(e.titleEn||"")+" "+(e.titleOrig||"")+" "+e.place+" "+(e.desc||"")+" "+(GRP[e.rep||e.id]||"")+" "+(e.src||"")+" "+e.cat.map(c=>CATLBL[c]||"").join(" ")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const hf=deFold(h);/* Batch 25: the typed words fold too, so "fête" finds "Fete" and "fete" finds "Fête" */return state.q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/\s+/).filter(Boolean).every(w=>h.includes(w)||hf.includes(deFold(w)))}
 function wantsDating(){return (S.likes||[]).includes("dating")}
 /* Owner, 9 Dec: a pub quiz or social hour "with optional tables for singles" (Social Circle x Tinder) is a social
    night first, so it shows for everyone; only nights that are about dating stay behind "Dating & singles". */

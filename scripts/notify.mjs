@@ -137,6 +137,38 @@ if (KIND === "nudge" || dueNudge) {
     if (msg) for (const s of subs.filter(s => s.user_id === uid && s.weekly)) await send(s, { ...msg, tag: "nudge-" + TODAY });
   }
 }
+/* Batch 25 (owner, 15 Dec): ticket alerts. Festivals' key dates (scripts/festivals.json "keys": tickets on sale,
+   programme announced) get a heads-up the evening before and on the morning itself; and once a week, the big
+   names (tier 1, scripts/fame.mjs) announced in the last seven days in each person's home city. */
+{
+  const plus = (d, k) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + k); return x.toISOString().slice(0, 10); };
+  const TOMORROW = plus(TODAY, 1);
+  const FEST = (() => { try { return W.eval("(window.AUTO&&window.AUTO.fest)||[]"); } catch { return []; } })();
+  const wantKeys = AUTOK || KIND === "keys", wantBig = KIND === "bignames" || (AUTOK && H >= 17 && H <= 20 && (SENT.bignames || "") < monday && DOW >= 2 && DOW <= 4);
+  let homes = null; const home = async () => { if (homes) return homes; const { data: rows } = await db.from("state").select("user_id,data"); homes = new Map((rows || []).map(r => [r.user_id, (r.data || {}).home || "ge"])); return homes; };
+  if (wantKeys) for (const f of FEST) for (const k of f.keys || []) {
+    const when = k.d === TOMORROW && H >= 17 ? "eve" : k.d === TODAY && H <= 11 ? "day" : null; if (!when) continue;
+    const id = "key-" + f.id + "-" + k.d + "-" + when; if (SENT[id]) continue; mark(id);
+    const hm = await home();
+    const title = (when === "eve" ? "Tomorrow: " : "Today: ") + f.name + " · " + k.what;
+    const body = (f.note || "Tickets tend to go fast.") + " Tap for details.";
+    for (const s of subs.filter(s => s.weekly && (f.near || []).includes(hm.get(s.user_id) || "ge"))) await send(s, { title, body, url: "./#culture", tag: id });
+  }
+  if (wantBig) {
+    if (AUTOK) mark("bignames");
+    const hm = await home(); const CN = { ge: "Geneva", zh: "Zurich" };
+    for (const c of ["ge", "zh"]) {
+      const seenT = new Set();
+      const fresh = ALL.filter(e => e.tier === 1 && (e.city || "ge") === c && e.day >= TODAY && (e.seen || "") >= plus(TODAY, -7))
+        .filter(e => { const k = String(e.act || e.title).toLowerCase(); if (seenT.has(k)) return false; seenT.add(k); return true; })
+        .sort((a, b) => (b.fans || 0) - (a.fans || 0));
+      if (!fresh.length) continue;
+      const names = fresh.slice(0, 3).map(e => e.act || e.titleEn || e.title);
+      const body = names.join(" · ") + (fresh.length > 3 ? " and " + (fresh.length - 3) + " more" : "") + ". Book before they sell out.";
+      for (const s of subs.filter(s => s.weekly && (hm.get(s.user_id) || "ge") === c)) await send(s, { title: "New big names in " + CN[c], body, url: "./#culture", tag: "bignames-" + c });
+    }
+  }
+}
 if (KIND === "check") { /* privacy-safe status: only whether things are set, never the values */
   const { data: rows } = await db.from("state").select("user_id,data,updated_at");
   for (const r of rows || []) { const d = r.data || {}, a = d.addr || {};

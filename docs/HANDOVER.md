@@ -532,3 +532,42 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
 - `gloss()`: a title-only "Festival" match (from "fête") becomes "Theatre play" when the venue is a theatre/salle/scène; `tags()` then drops festivals/party for such plays. harvest.mjs `catsOf`: "fete" is dropped when "culture" also matched and no strong festival/party word is present (the venue isn't known there, so the card-side rule does the real work).
 - cinema.mjs collects 14 days (was 8). Days in range with no screenings at all show "Times for this day aren't out yet. Cinemas publish the new week (Wednesday to Tuesday) on Monday or Tuesday." Branch test 15 Dec: next week covered to Tue 22 everywhere, Arena to Wed 23.
 - Scheduled task "Out & About: notifications + morning data update" (08:23 / 12:23 / 19:23 Zurich): every run dispatches notify.yml kind=auto; the 08:23 run also dispatches cinema.yml and harvest.yml, because GitHub starts their crons ~15 h late.
+
+## Batch 25 (branch `batch-25`, owner 15 Dec) · IN PROGRESS, not yet a PR
+Done on the branch (pushed; nightly collector runs on it):
+- **Concert tiers** (`scripts/fame.mjs`, called from harvest.mjs after the day cap): headliner from the title → Deezer
+  public search (`nb_fan`, exact name only; two same-name artists = ambiguous, needs Wikipedia backing) and Wikipedia
+  monthly readers (en/fr/de; one-word names need a person/band article). Tier 1 ≥250k fans or ≥15k readers; tier 2
+  ≥25k / ≥2.5k; else 3. Never tier 1: tributes (incl. acts that no longer tour, GONE list), film-with-orchestra and
+  franchise shows, family/ice shows, club nights, quizzes/talks, galas. Arena bumps a tier; small rooms cap at 2;
+  unknown act in an arena = 1. Cache `data/fame.json` (30 d found / 7 d not found, 350 lookups a night).
+  `p:"big"` + tier 3 is dropped ("smaller gig, months away"); it comes back as a normal event within two weeks.
+  Events carry `tier`, `fans`, `wiki`, `act`, `few` (few tickets, Docks/Bierhübeli), `xtra` (extra date, from title).
+- **Culture › Concerts & theatre** (Batch 17 block edited): "Big names · book ahead" shows tier 1 (and hand-written
+  ones), adds tier-1 events of the next two weeks at the top, hides tier 2 behind "+ N more concerts by known acts";
+  badges Sold out / Few tickets left / Extra date. New "Festivals 2027" section from `scripts/festivals.json`
+  (hand-kept facts; harvest marks `so` only if the site says this year's edition is sold out) → `AUTO.fest`.
+- **Alerts** (notify.mjs, kind auto): festival `keys` dates the evening before (≥17:00) and that morning (≤11:00);
+  weekly "New big names in <city>" (tier 1 first seen in the last 7 days) Tue–Thu 17–20h. Both to `weekly` subscribers
+  by their home city. URL `./#culture` — NOT YET handled by the app (add a hash handler that opens Culture › live).
+- **Zurich sources**: new readers in venues.mjs `socialcircle` (noscript list, CH only, pin), `comedykiss`
+  (shows.comedykiss.ch Tickettailor), `volkshaus` (concerts/musicals/shows/dance + anything in English),
+  `tonhalle` (paged via `pageUrl`/`pages`); venue readers may now return their own `place`/`price`/`desc`.
+  Removed dead feeds zuri.net, newinzurich, guidle, comedykiss.ch, old Tonhalle URL. Added Eventfrog Winterthur and
+  8 Meetup groups. Research: circle.eu = Social Circle; Les Amis' Meetup group was deleted (no other source).
+- Search: query words are folded in qOk too (they already were on input; harmless).
+- sw.js oa-v117.
+
+Still to do in this batch (owner asked for all of these):
+1. Check the branch's harvest report: `report.fame` (sample + counts), the new sources' `found`, `festivals`,
+   `smallGigsLater`; tune thresholds if big names land in tier 2/3 or obvious small acts in tier 1.
+2. Hash handler for `#culture`; test badges/known button/festivals at 393 & 320, light & dark (fake-tier script idea:
+   set tiers in /tmp/sa/auto.js).
+3. Explore: seasonal "Christmas markets" line (multi-day markets folded behind one line, festive but minimal).
+   Owner (19:16): Geneva's own markets are not a day trip, so keep in-town seasonal things in Explore; out-of-town
+   markets can also appear in Day trips.
+4. Trips › Day trips: "🍷 Wine season" line from spring (owner wants it in Day trips): open cellar days (Geneva Caves
+   Ouvertes Sat 22 May 2027, 40th; Vaud; Zurich lake), Lavaux / Mandement / Zürichsee trips, autumn harvest fêtes.
+5. Plan: interest chips → Topics ▾ sheet like Explore. Move ☂ and 🎲 into More filters. Remove duplicate listings.
+6. Map view (Explore + Trips): mockup sent 15 Dec, waiting for her OK.
+7. Before the PR: challenger review, reset auto.js/cine.js/data/ to origin/main, screenshots, merge steps.
