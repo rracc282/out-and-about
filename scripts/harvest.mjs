@@ -166,7 +166,13 @@ const SRC_CAT = [
 ];
 const catsOf = (t, d, srcKind, srcUrl) => {
   const s = t + " " + (d || "").slice(0, 300);
-  const c = CATS.filter(([, re]) => re.test(s)).map(([k]) => k);
+  let c = CATS.filter(([, re]) => re.test(s)).map(([k]) => k);
+  /* "fête" / "soirée" alone don't make a show a festival: a play called "La fête du slip" is theatre.
+     Keep "fete" only when a strong festival/party word is there too, or nothing cultural matched. */
+  if (c.includes("fete") && c.includes("culture")) {
+    const strong = /festival|fest\b|party|carnival|carnaval|chilbi|kilbi|dance night|clubbing|\bdisco|dj set|club night|karaoke|halloween|oktoberfest|street food|food festival|f[eê]te (de la musique|des vignerons|nationale|du 1er|de l.escalade|de quartier|en ville|de no[eë]l|foraine)/i;
+    if (!strong.test(s)) c = c.filter(k => k !== "fete");
+  }
   if (!c.length) {
     if (srcKind === "meetup") c.push("rencontre");
     else { const hit = SRC_CAT.find(([re]) => re.test(String(srcUrl || ""))); if (hit) c.push(hit[1]); }
