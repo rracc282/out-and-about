@@ -1,6 +1,7 @@
 /* Nightly, free: collects events for Geneva and Zurich, works out this week / next week, adds the weather,
    merges the weekly curation (data/curated.json) and writes auto.js (read by the app) + data/auto.json + data/report.json. */
 import { venueRead } from "./venues.mjs";
+import { rateActs } from "./fame.mjs";
 import fs from "node:fs";
 import { execFile } from "node:child_process";
 const root = new URL("../", import.meta.url);
@@ -631,7 +632,10 @@ for (const x of raw) {
   if (multi) ev.dayEnd = e.day; if (free) ev.free = true; if (cat.includes("chien")) ev.dog = true;
   if (x.src.kind === "meetup" && x.organizer) ev.grp = clean(x.organizer);
   if (x.kind) { ev.kind = x.kind; ev.ks = 1; }
-  if (x.soldOut) ev.so = 1;
+  if (x.soldOut || /\b(?:ausverkauft|sold ?out|complet)\b/i.test(title)) ev.so = 1;
+  /* owner, 15 Dec: say when tickets are going, but only when the hall itself says so */
+  else if (x.few) ev.few = 1;
+  if (/\b(?:zusatz(?:show|konzert|vorstellung|termin)|date suppl[ée]mentaire|nouvelle date|extra (?:show|date|concert)|second show|new date added)\b/i.test(title + " " + String(x.desc || "").slice(0, 200))) ev.xtra = 1;
   /* a hall's concert is never a dog outing, whatever the support act is called ("Chien Bleu") */
   if (x.src.far) { delete ev.dog; if (Array.isArray(ev.cat)) ev.cat = ev.cat.filter(c => c !== "chien"); } /* a source that knows what it lists (AMR, club fixtures) says so */
   out.set(key, ev);
@@ -712,6 +716,19 @@ for (const list of cells.values()) {
 for (const e of events) if (!keep.has(e)) drop("day full (" + CAP + " per city per day)", { title: e.title, start: e.day, place: e.place, src: { url: e.url } });
 events = events.filter(e => keep.has(e));
 report.kept = events.length;
+
+/* ---------- how well known is each act (scripts/fame.mjs) ---------- */
+/* Concerts and shows get a tier: 1 big name, 2 known, 3 smaller. A smaller gig months away is not
+   something to book ahead, so it leaves "Book ahead"; it comes back as a normal event once it is
+   within the next two weeks (this runs every night), and is then shown only to people it suits. */
+{
+  const SHOWK = /concert|comedy|musical|show|opera|op[ée]ra|ballet|konzert|kabarett/i;
+  const isConcert = e => e.p === "big" || SHOWK.test(e.kind || "") || BIGV.has(host(e.url));
+  await rateActs(events, { today: TODAY, report, isConcert });
+  const before = events.length;
+  events = events.filter(e => { if (e.p === "big" && e.tier === 3) { drop("smaller gig, months away (comes back within two weeks)", { title: e.title, start: e.day, place: e.place, src: { url: e.url } }); return false; } return true; });
+  report.smallGigsLater = before - events.length;
+}
 
 /* ---------- weather (Open-Meteo, free) ---------- */
 const wx = { ge: {}, zh: {} };
@@ -834,7 +851,17 @@ const allNow = events.concat(add); allNow.forEach(e => { if (!SEEN[e.id]) SEEN[e
 const liveIds = new Set(allNow.map(e => e.id)); for (const k in SEEN) if (!liveIds.has(k) && SEEN[k] < addD(TODAY, -30)) delete SEEN[k];
 allNow.forEach(e => { e.seen = SEEN[e.id]; });
 let dead = []; try { const L = JSON.parse(rd("data/links.json")); dead = Object.entries(L).filter(([, [st]]) => st === "ERR" || (st >= 400 && ![401, 403, 405, 406, 429].includes(st))).map(([u]) => u); } catch {}
-const AUTO = { tEn, dead, generated: new Date().toISOString(), week: MON, periods, notesZh: notes.zh, wx, twx, tgeo, geo: Object.fromEntries(Object.entries(GEO).filter(([, v]) => v)), events: events.concat(add), edits: cur.edits || {}, drop: cur.drop || [], picks: fresh ? cur.picks || [] : [] };
+/* ---------- festivals (scripts/festivals.json): hand-kept facts, plus "sold out" read off each site ---------- */
+let FEST = []; try { const F = JSON.parse(rd("scripts/festivals.json")); FEST = (F.list || []).filter(f => f.to >= TODAY);
+  for (const f of FEST) { const r = await get(f.url); const t = clean(r.body.replace(/<[^>]+>/g, " ")).slice(0, 60000);
+    const y = String(F.year), otherYear = new RegExp("\\b20(?!" + y.slice(2) + ")\\d\\d\\b");
+    /* only this year's edition: "Paléo 2026 is sold out!" must not mark 2027 sold out */
+    const near = [...t.matchAll(/[^.!?]{0,90}\b(?:complet|ausverkauft|sold[- ]out)\b[^.!?]{0,90}/gi)].map(m => m[0]);
+    if (near.some(x => x.includes(y) && !otherYear.test(x.split(y).join(" ")))) f.so = 1;
+    f.st = r.status; }
+  report.festivals = FEST.map(f => f.id + ":" + f.st + (f.so ? " sold out" : ""));
+} catch (e) { report.festivals = "failed " + e.message; }
+const AUTO = { fest: FEST, tEn, dead, generated: new Date().toISOString(), week: MON, periods, notesZh: notes.zh, wx, twx, tgeo, geo: Object.fromEntries(Object.entries(GEO).filter(([, v]) => v)), events: events.concat(add), edits: cur.edits || {}, drop: cur.drop || [], picks: fresh ? cur.picks || [] : [] };
 fs.mkdirSync(new URL("data/", root), { recursive: true });
 fs.writeFileSync(new URL("data/geo.json", root), JSON.stringify(GEO));
 fs.writeFileSync(new URL("data/tr.json", root), JSON.stringify(TR));

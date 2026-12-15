@@ -45,7 +45,7 @@ const READ = {
       const sub = txt((b.match(/programme-item-subtitle">([\s\S]*?)<\/div>/) || [])[1]), dt = txt((b.match(/programme-item-date">([\s\S]*?)<\/div>/) || [])[1]);
       const day = numDate(dt); if (!u || !ti || !day || /exposition|\/expositions\//i.test(ti + u)) continue;
       const cls = (b.match(/^[^"]*/) || [""])[0];
-      out.push({ title: tidy(ti), start: day, url: abs(u, base), soldOut: /complet/i.test(dt), kind: /concert/.test(cls) || !/club|soir/.test(cls) ? "Concert" : "Party", support: sub.replace(/^\+\s*/, "") });
+      out.push({ title: tidy(ti), start: day, url: abs(u, base), soldOut: /complet/i.test(dt), few: /derni[eè]res? (?:places|billets)|presque complet|few tickets/i.test(b.slice(0, 3000)), kind: /concert/.test(cls) || !/club|soir/.test(cls) ? "Concert" : "Party", support: sub.replace(/^\+\s*/, "") });
     }
     return out;
   },
@@ -163,7 +163,7 @@ const READ = {
       if (/\((?:im|in der|in|at)\s+(?!bierh)[^)]+\)\s*$/i.test(txt(ti))) continue;
       const tags = [...b.slice(0, 4000).matchAll(/stiltag24">([^<]*)/g)].map(m => m[1]).join(" ");
       if (/silvester|party|disco|tanz|ü30|ue30|90s|80s|90ies|80ies|00s|femmetastique|clubbing/i.test(ti + " " + tags)) continue;
-      out.push({ title: tidy(ti), start: day, url: abs(u, base), kind: "Concert", soldOut: /ausverkauft/i.test(b.slice(0, 4000)) });
+      out.push({ title: tidy(ti), start: day, url: abs(u, base), kind: "Concert", soldOut: /ausverkauft/i.test(b.slice(0, 4000)), few: /wenige tickets|letzte tickets|fast ausverkauft|restkarten/i.test(b.slice(0, 4000)) });
     }
     return out;
   },

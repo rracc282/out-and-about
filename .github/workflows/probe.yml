@@ -1,0 +1,20 @@
+name: Probe (temporary)
+on:
+  push:
+    paths: [".github/workflows/probe.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+          i=0
+          for u in https://social-circle.ch/ https://shows.comedykiss.ch/ https://www.volkshaus.ch/veranstaltungen/ "https://www.eventbrite.ch/d/switzerland--z%C3%BCrich/events/" "https://www.tonhalle-orchester.ch/en/concerts/kalender/?action=filtercalendar" https://www.eventfrog.ch/de/events/winterthur.html "https://api.deezer.com/search/artist?q=Indochine&limit=3" "https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=3&format=json&srsearch=Jimmy%20Carr"; do
+            i=$((i+1)); curl -sL -A "$UA" --max-time 30 -o probe/p$i.html -w "$i %{http_code} %{size_download} $u\n" "$u" >> probe/index.txt || echo "$i ERR $u" >> probe/index.txt
+          done
+          git config user.name "out-and-about-bot"; git config user.email "bot@users.noreply.github.com"
+          git add probe; git commit -m "probe" -q; git push -q
