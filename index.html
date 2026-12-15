@@ -2829,7 +2829,7 @@ render();
 
 /* ---------- first-open setup: home city + interests (any user) ---------- */
 /* Batch 11 · a one-time preferences check for every user (new and existing). Bump PREFS_V to ask again. */
-const PREFS_V=3;
+const PREFS_V=4; /* 15 Dec: owner asked for a fresh start for everyone */
 function prefsDue(){if((S.prefsV||0)>=PREFS_V)return false;try{if(+(localStorage.getItem("oa-prefs-v")||0)>=PREFS_V)return false}catch(e){}return true}
 function markPrefs(){S.prefsV=Math.max(S.prefsV||0,PREFS_V);try{localStorage.setItem("oa-prefs-v",String(PREFS_V))}catch(e){}}
 function openSetup(){if(document.getElementById("onb"))return;
@@ -2869,7 +2869,7 @@ function openSetup(){if(document.getElementById("onb"))return;
     if(step===3)body=
       '<p>Talks, shows, tours and meetups in which languages?</p><div class="opts g3">'+[["en","English"],["fr","French"],["de","German"]].map(([k,n])=>btn('data-lang="'+k+'"',LG.has(k),n)).join("")+'</div><p class="onb-note">Music, markets and exhibitions show whatever you pick. Language exchanges count as English.</p>'+
       '<p>Budget per event</p><div class="opts g2">'+[["free","Free only"],["b50","Up to CHF 50"],["b100","Up to CHF 100"],["any","Any price"]].map(([k,n])=>btn('data-budget="'+k+'"',budget===k,n)).join("")+'</div><p class="onb-note">Pricier events are hidden; anything already in your plans stays.</p>'+
-      '<p>Do you have a dog?</p><div class="opts g2">'+btn('data-dogown="1"',dogOwn===true,"Yes")+btn('data-dogown="0"',dogOwn===false,"No")+'</div>'+
+      '<p>Are you interested in dog-friendly events?</p><p class="onb-note">Yes shows dog rules and dog-friendly tips on events, trips and hikes. You can have a dog and still say no.</p><div class="opts g2">'+btn('data-dogown="1"',dogOwn===true,"Yes")+btn('data-dogown="0"',dogOwn===false,"No")+'</div>'+
       '<p>Home address (optional), so travel times start from your door</p>'+(()=>{const hc=home||"ge",oc=hc==="ge"?"zh":"ge",nm={ge:"Geneva",zh:"Zurich"},val={ge:ag,zh:az};
         const f=c=>'<input id="addr-'+c+'" autocomplete="off" data-city="'+c+'" placeholder="'+nm[c]+': street and number" value="'+esc(val[c])+'"><div class="addrsug" id="sug-'+c+'"></div><div class="addrok" id="ok-'+c+'">'+addrState(c)+'</div>';
         return f(hc)+(showOther||val[oc]?f(oc):'<input type="hidden" id="addr-'+oc+'" value=""><button class="onb-link" data-addother>+ Add an address in '+nm[oc]+'</button>')})()+'<p class="onb-note">Your address stays private to your account.</p>';
@@ -2877,7 +2877,7 @@ function openSetup(){if(document.getElementById("onb"))return;
     const hidden=step===3?'':'<input type="hidden" id="addr-ge" value="'+esc(ag)+'"><input type="hidden" id="addr-zh" value="'+esc(az)+'">';
     d.innerHTML='<div class="box" role="dialog" aria-modal="true" aria-label="Set up Out & About">'+(first||must?'':'<button class="onb-x" data-close aria-label="Close">×</button>')+
       '<h2>'+(first?'Welcome to Out & About':must?'Check your preferences':'Your preferences')+'</h2>'+
-      (must&&step===1?'<p class="onb-must">'+((S.prefsV||0)>=1?'New: clearer interests, languages, budget and dogs. Check the three steps, then tap <b>Confirm</b>.':'The app now picks events from what you enjoy. Check the three steps, then tap <b>Confirm</b>.')+' Your saved plans stay as they are.</p>':'')+
+      (must&&step===1?'<p class="onb-must">'+((S.prefsV||0)>=3?'Fresh start: please go through your preferences again so your plans match what you enjoy now. Change anything, then tap <b>Confirm</b>.':(S.prefsV||0)>=1?'New: clearer interests, languages, budget and dogs. Check the three steps, then tap <b>Confirm</b>.':'The app now picks events from what you enjoy. Check the three steps, then tap <b>Confirm</b>.')+' Your saved plans stay as they are.</p>':'')+
       prog+body+hidden+
       '<div class="onb-nav">'+(step>1?'<button class="back" data-back>Back</button>':'')+
       (last?'<button class="go" '+(ok()?'':'disabled')+'>'+(first?'Show me my plan':must?'Confirm':'Save')+'</button>':'<button class="next" data-next '+(okNow?'':'disabled')+'>Next</button>')+'</div>'+
@@ -4986,6 +4986,55 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     else apply();
     const el=document.getElementById("trips");if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:"start"})});
   try{if(document.getElementById("trips"))renderTrips()}catch(e){}
+})();
+</script>
+<script>
+/* ---------- Batch 22 (15 Dec): 4-screen tour of the tabs, once, right after the setup is confirmed ---------- */
+(function(){
+  const TOUR_V="1",KEY="oa-tour-v";
+  const seen=()=>{try{return localStorage.getItem(KEY)===TOUR_V}catch(e){return true}};
+  const STEPS=[
+    {tabs:["plan"],t:"Plan",b:"Your evenings and weekend, ready-made from your interests. Tap <b>I'm going</b> to keep one, <b>Next</b> for another option, or <b>Not for me</b> to hide it."},
+    {tabs:["this","big"],t:"Explore & Culture",b:"<b>Explore</b> lists everything on, day by day, and search finds anything. <b>Culture</b> has concerts and theatre to book ahead, cinema times with a language filter, and exhibitions."},
+    {tabs:["trips"],t:"Trips & hikes",b:"Day trips with the best weekend to go, easy hikes with a route map and GPX, and skiing within 90 minutes with prices, levels and rental."},
+    {tabs:["plans"],extra:"#acctbtn",t:"My plans & settings",b:"Everything you add lands in <b>My plans</b>: add it to your calendar or invite friends with one link. Tap <b>⚙</b> to change your preferences, colours or city."}];
+  const st=document.createElement("style");st.id="b22css";
+  st.textContent="#oatour{position:fixed;inset:0;z-index:990;background:rgba(10,20,30,.5)}"+
+   "body.touring nav.tabs{z-index:995!important;pointer-events:none}body.touring nav.tabs>*{opacity:.4;transition:opacity .2s}"+
+   "body.touring nav.tabs>.tour-hl{opacity:1}"+
+   ".tour-hl{position:relative;z-index:996}.tour-ring{box-shadow:0 0 0 3px var(--p),0 0 0 7px rgba(255,255,255,.85)!important;border-radius:50%}"+"nav.tabs>.tour-ring{box-shadow:inset 0 0 0 2.5px var(--p)!important;border-radius:14px;background:color-mix(in srgb,var(--p) 12%,transparent)!important}"+
+   "#oatour .tcard{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--surface,#fff);color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}"+
+   "#oatour .tcard h2{margin:0 0 6px;font-size:20px}#oatour .tcard p{margin:0 0 14px;line-height:1.45;font-size:15px}"+
+   "#oatour .tnav{display:flex;align-items:center;gap:8px}#oatour .tdots{flex:1;display:flex;gap:6px;align-items:center}"+
+   "#oatour .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#oatour .tdots i.on{width:18px;border-radius:4px;background:var(--p)}"+
+   "#oatour button{font:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}"+
+   "#oatour button.tnext{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}#oatour button.tskip{border:0;background:none;color:var(--muted);padding:0 6px}"+
+   "@media (prefers-reduced-motion:no-preference){#oatour .tcard{animation:tUp .25s ease-out}}@keyframes tUp{from{transform:translateY(12px);opacity:0}}";
+  document.head.appendChild(st);
+  let i=0,box=null;
+  const navEl=k=>k==="plans"?document.getElementById("tabplans"):document.querySelector('nav.tabs [data-tab="'+k+'"]');
+  function clear(){document.querySelectorAll(".tour-hl,.tour-ring").forEach(e=>e.classList.remove("tour-hl","tour-ring"))}
+  function show(){clear();const S_=STEPS[i];
+    const first=S_.tabs[0]==="plans"?"plan":S_.tabs[0];{const b=navEl(first);if(b&&b.getAttribute("aria-selected")!=="true")try{b.click()}catch(e){}}
+    S_.tabs.forEach(k=>{const e=navEl(k);if(e)e.classList.add("tour-hl","tour-ring")});
+    if(S_.extra){const e=document.querySelector(S_.extra);if(e)e.classList.add("tour-hl","tour-ring")}
+    const nav=document.querySelector("nav.tabs"),nh=nav?nav.getBoundingClientRect().height:70;
+    box.innerHTML='<div class="tcard" role="dialog" aria-modal="true" aria-labelledby="ttl" style="bottom:'+Math.round(nh+14)+'px">'+
+      '<h2 id="ttl">'+S_.t+'</h2><p>'+S_.b+'</p><div class="tnav"><div class="tdots" aria-label="Step '+(i+1)+' of '+STEPS.length+'">'+STEPS.map((_,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join("")+'</div>'+
+      (i===0?'<button class="tskip" data-tskip>Skip</button>':'<button data-tback>Back</button>')+
+      '<button class="tnext" data-tnext>'+(i===STEPS.length-1?'Done':'Next')+'</button></div></div>';
+    const n=box.querySelector("[data-tnext]");if(n)try{n.focus({preventScroll:true})}catch(e){}}
+  function end(){clear();if(box)box.remove();box=null;document.body.classList.remove("touring");try{localStorage.setItem(KEY,TOUR_V)}catch(e){}
+    const p=navEl("plan");if(p&&p.getAttribute("aria-selected")!=="true")try{p.click()}catch(e){}}
+  function start(){if(box||seen()||document.getElementById("onb"))return;i=0;box=document.createElement("div");box.id="oatour";document.body.appendChild(box);document.body.classList.add("touring");
+    box.addEventListener("click",ev=>{if(ev.target.closest("[data-tnext]")){if(i<STEPS.length-1){i++;show()}else end()}
+      else if(ev.target.closest("[data-tback]")){if(i>0){i--;show()}}else if(ev.target.closest("[data-tskip]"))end()});
+    show()}
+  document.addEventListener("keydown",ev=>{if(box&&ev.key==="Escape")end()});
+  window.OA_TOUR={start:()=>{try{localStorage.removeItem(KEY)}catch(e){}start()}};
+  /* start once the setup window closes after it was confirmed */
+  if(typeof markPrefs==="function"){const _m=markPrefs;markPrefs=function(){_m.apply(this,arguments);window.__tourNext=true}}
+  new MutationObserver(()=>{if(window.__tourNext&&!document.getElementById("onb")){window.__tourNext=false;setTimeout(start,350)}}).observe(document.body,{childList:true});
 })();
 </script>
 </body></html>
