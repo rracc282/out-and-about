@@ -13,7 +13,9 @@ export function setGet(f) { get = f; }
 const pad = n => String(n).padStart(2, "0");
 const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const tz = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Zurich" }));
-const DAYS = [...Array(8)].map((_, i) => { const d = new Date(tz); d.setDate(d.getDate() + i); return iso(d); });
+/* 14 days (was 8): cinemas publish the new Wed–Tue week on Monday/Tuesday and some sell further ahead,
+   so whatever is already out for next week is picked up too. */
+const DAYS = [...Array(14)].map((_, i) => { const d = new Date(tz); d.setDate(d.getDate() + i); return iso(d); });
 const ent = s => String(s || "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;|&#8217;/g, "’").replace(/&quot;/g, '"').replace(/&eacute;/g, "é").replace(/&egrave;/g, "è").replace(/&[a-z]+;/g, " ");
 const txt = s => ent(String(s || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();

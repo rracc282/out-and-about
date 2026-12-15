@@ -3125,6 +3125,8 @@ function gloss(e){const ico='';const wetTag=wetOf(e)?' · 🌧 outdoors':'';let 
   if(!k){if(/ @ /.test(e.titleOrig||e.title))k="Concert";
     else{const t=e.title+" "+(e.titleOrig||"")+" "+(e.place||"").split(",")[0]+" "+(e.desc||"").slice(0,160);k=(GLs().find(([re])=>re.test(e.title+" "+(e.titleOrig||"")))||GLs().find(([re])=>re.test(t))||[])[1]}}
   if(!k&&e.src==="Songkick")k="Concert";
+  /* "fête" in a title is not a festival when it plays in a theatre (e.g. "La fête du slip…" at Le Douze Dix-Huit) */
+  if(k==="Festival"&&!/festival|fest\b/i.test(e.title+" "+(e.titleOrig||""))&&/th[ée][aâ]tre|theater|theatre|b[üu]hne|schauspiel|comédie|salle\b|scène/i.test(String(e.place||"")))k="Theatre play";
   if(e.p==="on"&&!e._kt&&/workshop|Drawing session|Culture|Show/.test(k||"Culture"))k="Exhibition";
   if(!k&&(e.cat||[])[0]==="culture"){const v=String(e.place||"").split(",")[0]+" "+String(e.place||"");const d=String(e.desc||"");
     k=/th[ée][aâ]tre|theater|theatre|schauspiel|kellerb[üu]hne|b[üu]hne|comédie|casino|scala\b/i.test(v)?"Theatre play":/musée|museum|kunsthalle|galerie|gallery|fondation|kunsthaus/i.test(v)?"Exhibition":/club|bar\b|uptown|lounge|kaufleuten|plaza|mascotte|zukunft|usine/i.test(v)?"Party":/kino|cinéma|cinema|pathé|arena\b/i.test(v)?"Film screening":/concert|tonhalle|victoria hall|salle|kirche|église|temple|cathédrale/i.test(v)?"Concert":/stage|scène|bühne|spectacle|performance|show\b/i.test(d)?"Stage show":/lawyer|play\b|drama|comedy|actor|actress|character/i.test(d)?"Theatre play":"Show"}
@@ -3277,7 +3279,9 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.addEventListener("
     const chips=langs.length>1||cineLang!=="all"?'<div class="cl-chips" role="group" aria-label="Language"><button data-cinelang="all" aria-pressed="'+(cineLang==="all")+'">All</button>'+[...new Set((cineLang==="all"?[]:[cineLang]).concat(langs))].map(k=>'<button data-cinelang="'+esc(k)+'" aria-pressed="'+(cineLang===k)+'">'+esc(lname(k))+'</button>').join("")+'</div>':'';
     const D=dayList();const inRange=D.includes(day);
     let h='<section class="period weekend cine"><div class="period-head"><h2>Cinema · '+cityName+'</h2><label class="datebtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="17" x="3" y="4.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> '+(day===TODAY?"Today":dLbl(day))+' ▾<input type="date" id="cineday" value="'+day+'" min="'+TODAY+'"></label></div><p class="period-note">Original version: English, or with subtitles</p>'+chips;
-    if(!inRange)h+='<p class="empty">Times for this day aren\'t out yet. Cinemas usually publish about a week ahead.</p>';
+    const notOut='<p class="empty">Times for this day aren\'t out yet. Cinemas publish the new week (Wednesday to Tuesday) on Monday or Tuesday.</p>';
+    const anyThatDay=C.films.some(f=>f.shows.some(s=>s[1]===day&&okCin(s[0])));
+    if(!inRange||(!anyThatDay&&day!==TODAY))h+=notOut;
     else if(!list.length)h+='<p class="empty">'+(cineLang!=="all"?'Nothing in '+esc(lname(cineLang))+' left on this day. Try another day or <button class="linkbtn" data-cinelang="all">all languages</button>.':'No screenings left on this day.')+'</p>';
     else{const showAll=ui.cineAll;h+='<div class="day">'+list.slice(0,showAll?99:6).map(x=>filmRow(x.f,x.sh,"day")).join("")+'</div>'+(!showAll&&list.length>6?'<button class="more" data-cineall>+'+(list.length-6)+' more films on this day</button>':'')}
     const L=(C.links||[]).filter(l=>!cn||l.c===cn);
@@ -3433,7 +3437,7 @@ if(!location.hash){ui.tab="this";ui.plans=false;setTimeout(()=>{try{render()}cat
     for(const k in RX)if(RX[k].test(NARROW[k]?tt:t))s.add(k);
     if(s.has("sportswatch")&&(s.has("comedy")||s.has("theatre")))s.delete("sportswatch");if(s.has("theatre")&&s.has("classical")&&/recital|r[ée]cital|concert|symphon|orchestr|ballet|op[ée]ra/i.test(tt))s.delete("theatre");
     if(c.includes("marche"))s.add("markets");if(c.includes("creatif"))s.add("creative");if(c.includes("chien"))s.add("outdoors");if(c.includes("rencontre")||e.src==="Meetup")s.add("meet");
-    if(/^Concert|Jazz|Live music/.test(e._pk))s.add("concerts");if(/Exhibition/.test(e._pk))s.add("exhibitions");if(/Festival/.test(e._pk))s.add("festivals");if(/Film/.test(e._pk))s.add("film");
+    if(/^Concert|Jazz|Live music/.test(e._pk))s.add("concerts");if(/Exhibition/.test(e._pk))s.add("exhibitions");if(/Festival/.test(e._pk))s.add("festivals");if(/^Theatre play/.test(e._pk||"")&&!/festival|fest\b/i.test(e.title+" "+(e.titleOrig||""))){s.delete("festivals");s.delete("party")}if(/Film/.test(e._pk))s.add("film");
     return e._ptg=s}
   const MEETUP=/\bmeetup\b|mixer|language exchange|[ée]change linguistique|sprach(?:tandem|caf[eé])|tandem|lingo|speed friending|make (?:new )?friends|social (?:circle|club|hour|evening)|pub crawl|networking|(?:french|english|german|spanish|italian|russian|language)["”]?\s+(?:conversation|practice)|(?:conversation|practice)\s+(?:en|in)\s|practi[cs]e\s+\w+\s+language|sociali[sz]e conversation|fast friends|happy hour/i;
   const MEETK=/^(Language exchange|Singles mixer|Networking)/;
