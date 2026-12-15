@@ -5205,7 +5205,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     ".b25s .hd{display:flex;align-items:center;gap:8px;margin:0 0 6px}.b25s h2{margin:0;font-size:20px}.b25s .tx{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer}"+
     ".b25s .nt{margin:0 0 12px;color:var(--muted);font-size:14px}.b25s ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}"+
     ".b25s li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}.b25s li b{display:block;font-size:16px}.b25s .m{font-size:13.5px;color:var(--muted);margin-top:2px}.b25s .d{font-size:14px;margin-top:6px}"+
-    ".b25s .b25ac{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}.b25s .b25ac a,.b25s .b25ac button{display:inline-flex;align-items:center;height:auto;line-height:1.2;width:auto;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}"+
+    ".b25s .b25ac{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}.b25s .b25ac a,.b25s .b25ac button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:0;max-height:44px;margin:0;line-height:1;width:auto;padding:0 14px;-webkit-appearance:none;appearance:none;vertical-align:top;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}"+
     ".b25s.xm li{border-left:3px solid #1f6b45}.b25s.wn li{border-left:3px solid #7b2d43}"+
     ".b25s .chips{display:flex;flex-wrap:wrap;gap:8px}.b25s .chips button{min-height:40px}"+
     ".wn-line{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 14px;padding:10px 14px;border:1px solid color-mix(in srgb,#7b2d43 35%,var(--line));border-radius:14px;background:color-mix(in srgb,#7b2d43 7%,var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
@@ -5227,9 +5227,13 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     if(ev.key==="Tab"){const f=[...d.querySelectorAll("a[href],button")];if(!f.length)return;const i=f.indexOf(document.activeElement);
       if(ev.shiftKey&&(i<=0)){ev.preventDefault();f[f.length-1].focus()}else if(!ev.shiftKey&&(i===f.length-1||i<0)){ev.preventDefault();f[0].focus()}}});
   const TREE='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>';
+  const STAR='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>';
   const GLASS='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/></svg>';
   const XMAS=/march[ée]s? de no[eë]l|no[eë]l au|bô no[eë]l|christmas market|weihnachtsmarkt|wienachtsmärt|wienachtsmart|christkindlimarkt|adventsmarkt|noël des alpes|marche de noel|village de no[eë]l|christmas village|wiehnachts|winter ?market|winterdorf|lichterm[äa]rt/i;
+  /* owner, 15 Dec: "things like the Escalade ... major seasonal stuff" join the markets in the same line */
+  const SEASON=/\bescalade\b|geneva lux|gen[eè]ve lux|\bsilvester(?:zauber|lauf)?\b|\bnouvel an\b.*\b(?:feu|fireworks)|f[eê]tes de gen[eè]ve|z[üu]rif[äa]scht|street parade|knabenschiessen|sechsel[äa]uten|f[eê]te de la musique|lichterschwimmen|ill?uminarium|christmas lights|lichterzauber|fête nationale|1er ao[uû]t|bundesfeier|zurich film festival|carnaval|fasnacht/i;
   const isX=e=>e&&XMAS.test(e.title+" "+(e.titleEn||""));
+  const isS=e=>e&&!isX(e)&&SEASON.test(e.title+" "+(e.titleEn||""));
   const ev=id=>EVENTS.find(e=>e.id===id);
   /* 1 · Explore: Christmas markets that run over several days fold into one line; tap → only them */
   let XM=[];
@@ -5239,13 +5243,15 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       const rows=[...blk.querySelectorAll(":scope > article.ev")].filter(a=>isX(ev(a.id.slice(3))));
       if(ui.open&&rows.some(a=>ui.open.has(a.id.slice(3))))return;
       /* the whole list, not only the 2–3 rows the block shows before "Show more" (review) */
-      const all=EVENTS.filter(e=>isX(e)&&e.dayEnd&&e.dayEnd>=TODAY&&e.day<=addD(TODAY,14)&&(typeof inCity!=="function"||inCity(e))&&!(typeof hidden!=="undefined"&&hidden.has(e.id))&&!e.folded);
+      /* markets that run over several days, plus the season's big one-offs (Escalade…) in the next two weeks */
+      const all=EVENTS.filter(e=>((isX(e)&&e.dayEnd&&e.dayEnd>=TODAY)||(isS(e)&&(e.dayEnd||e.day)>=TODAY))&&e.day<=addD(TODAY,14)&&(typeof inCity!=="function"||inCity(e))&&!(typeof hidden!=="undefined"&&hidden.has(e.id))&&!e.folded);
       const seen=new Set(),list=[];all.concat(rows.map(a=>ev(a.id.slice(3)))).forEach(e=>{if(e&&!seen.has(e.id)){seen.add(e.id);list.push(e)}});
       if(!list.length)return;
       rows.forEach(a=>a.remove());list.forEach(e=>{if(!XM.includes(e))XM.push(e)});
       const h=blk.querySelector(":scope > h3");
       const btn=document.createElement("button");btn.className="xm-line";btn.dataset.xmopen="1";btn.setAttribute("aria-haspopup","dialog");
-      btn.innerHTML=TREE+'<span><b>Christmas markets</b><br><span class="xs">'+list.length+' open · go any day</span></span><span class="xa">›</span>';
+      const nX=list.filter(isX).length,nS=list.length-nX,xmasT=/-(?:11|12)-/.test(TODAY)&&nX;
+      btn.innerHTML=(xmasT?TREE:STAR)+'<span><b>'+(xmasT?(nS?'Christmas markets &amp; the season':'Christmas markets'):'This season')+'</b><br><span class="xs">'+(nX?nX+' market'+(nX>1?'s':''):'')+(nX&&nS?' · ':'')+(nS?nS+' seasonal highlight'+(nS>1?'s':''):'')+'</span></span><span class="xa">›</span>';
       if(h)h.after(btn);else blk.prepend(btn)});
     /* the same thing listed again on single days ("Noël au quai" under Wed, Fri, Sun) goes, but only when it is
        the same place and the day falls inside the multi-day run (review: same title elsewhere is another event) */
@@ -5258,10 +5264,12 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       if(keys.some(k=>(!k.c||!e.city||k.c===e.city)&&e.day>=k.a&&e.day<=k.b&&(t===k.t||(t.length>=8&&(k.t.startsWith(t)||t.startsWith(k.t))))&&(!k.p||!p||k.p===p||k.p.includes(p)||p.includes(k.p))))a.remove()});
   }
   function openXm(){
-    const L=XM.slice().sort((a,b)=>String(a.title).localeCompare(String(b.title)));
-    sheet("xm","Christmas markets","Open on several days: go whenever suits you.",'<ul>'+L.map(e=>{const end=e.dayEnd||e.end||"";
+    /* the season's one-offs first, by date; then the markets */
+    const L=XM.filter(isS).sort((a,b)=>a.day.localeCompare(b.day)).concat(XM.filter(isX).sort((a,b)=>String(a.title).localeCompare(String(b.title))));
+    const xm=/-(?:11|12)-/.test(TODAY)&&XM.some(isX);
+    sheet("xm",xm?(XM.some(isS)?"Christmas markets &amp; the season":"Christmas markets"):"This season",XM.some(isS)?"The season's big moments, then the markets you can visit any day.":"Open on several days: go whenever suits you.",'<ul>'+L.map(e=>{const end=e.dayEnd||e.end||"";
       const q=encodeURIComponent((e.mapq||e.place||e.title));
-      return '<li><b>'+esc2(e.titleEn||e.title)+'</b><div class="m">'+(end?'Until '+dl(end.slice(0,10)):esc2(e.when||""))+(e.place?' · '+esc2(String(e.place).split(",")[0]):'')+'</div>'+(e.desc?'<div class="d">'+esc2(e.desc)+'</div>':'')+
+      return '<li><b>'+esc2(e.titleEn||e.title)+'</b><div class="m">'+(isS(e)?(e.dayEnd&&e.dayEnd!==e.day?dl(e.day)+' – '+dl(e.dayEnd):dl(e.day))+(typeof startTime==='function'&&startTime(e)&&startTime(e)!=='00:00'?' · '+esc2(startTime(e)):''):end?'Until '+dl(end.slice(0,10)):esc2(e.when||""))+(e.place?' · '+esc2(String(e.place).split(",")[0]):'')+'</div>'+(e.desc?'<div class="d">'+esc2(e.desc)+'</div>':'')+
         '<div class="b25ac">'+(e.url?'<a href="'+esc2(e.url)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Map ↗</a><button data-xmgo="'+esc2(e.id)+'">Show in Explore</button></div></li>'}).join("")+'</ul>')}
   document.addEventListener("click",e=>{
     if(e.target.closest("[data-xmopen]")){openXm();return}
