@@ -860,7 +860,7 @@ allNow.forEach(e => { e.seen = SEEN[e.id]; });
 let dead = []; try { const L = JSON.parse(rd("data/links.json")); dead = Object.entries(L).filter(([, [st]]) => st === "ERR" || (st >= 400 && ![401, 403, 405, 406, 429].includes(st))).map(([u]) => u); } catch {}
 /* ---------- festivals (scripts/festivals.json): hand-kept facts, plus "sold out" read off each site ---------- */
 let FEST = []; try { const F = JSON.parse(rd("scripts/festivals.json")); FEST = (F.list || []).filter(f => f.to >= TODAY);
-  for (const f of FEST) { const r = await get(f.url); const t = clean(r.body.replace(/<[^>]+>/g, " ")).slice(0, 60000);
+  for (const f of FEST) { const r = await get(f.url); const t = clean(String(r.body || "").replace(/<[^>]+>/g, " ")).slice(0, 60000);
     const y = String(F.year), otherYear = new RegExp("\\b20(?!" + y.slice(2) + ")\\d\\d\\b");
     /* only this year's edition: "Paléo 2026 is sold out!" must not mark 2027 sold out */
     const near = [...t.matchAll(/[^.!?]{0,90}\b(?:complet|ausverkauft|sold[- ]out)\b[^.!?]{0,90}/gi)].map(m => m[0]);

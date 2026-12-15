@@ -162,7 +162,9 @@ export async function rateActs(events, { today, report, isConcert }) {
     }
     let t = tierOf(rec);
     if (t == null) { stats.notFound++; t = ARENA.test(place) ? 1 : OPERA.test(place) ? 2 : 3; if (t < 3) stats.byHall++; }
-    else if (t > 1 && ARENA.test(place)) t = t - 1; /* filling an arena says more than the numbers */
+    /* filling an arena says more than the numbers; but an act almost nobody follows (a tribute under a pun name,
+       "Goldmen") does not become known by booking a big room */
+    else if (t > 1 && ARENA.test(place) && ((rec.d || 0) >= 1000 || (rec.w || 0) >= 500)) t = t - 1;
     else if (t === 1 && SMALL.test(place)) t = 2;
     e.tier = t; if (rec) { if (rec.d) e.fans = rec.d; if (rec.w) e.wiki = rec.w; e.act = used; }
     stats[t]++;
