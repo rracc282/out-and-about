@@ -21,7 +21,7 @@ const FAME_F = new URL("../data/fame.json", import.meta.url);
 const UA = { "user-agent": "OutAndAbout/1.0 (https://github.com/rracc282/out-and-about; bot@users.noreply.github.com)", accept: "application/json" };
 const T1_FANS = 250000, T2_FANS = 25000;     /* Deezer fans */
 const T1_WIKI = 15000, T2_WIKI = 2500;       /* Wikipedia readers a month */
-const MAX_LOOKUPS = 350;
+const MAX_LOOKUPS = 450;
 
 export const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").replace(/^the /, "").trim();
 
@@ -144,7 +144,8 @@ export async function rateActs(events, { today, report, isConcert }) {
       e.tier = k === "film" || k === "family" || k === "gala" ? (ARENA.test(place) || OPERA.test(place) ? 2 : 3) : 3;
       e.tk = k; stats.excluded++; stats[e.tier]++; continue;
     }
-    let rec = null, used = "";
+    /* every name is tried and the best one counts ("Orden Ogan + Ensiferum" is as big as Ensiferum) */
+    let rec = null, used = "", tried = false;
     for (const n of headliners(e.title)) {
       const key = fold(n); if (key.length < 2) continue;
       let r = cache[key];
@@ -152,15 +153,19 @@ export async function rateActs(events, { today, report, isConcert }) {
         looked++;
         const d = await deezer(n); await pause(150);
         let w = null;
-        if (d == null || d.f < T1_FANS || d.amb) { w = await wiki(n); }
+        if (d == null || d.f < T1_FANS || d.amb) { w = await wiki(n); } else w = undefined; /* keep the old reader count */
         if (d === undefined && w === undefined) { continue; } /* both services down: leave the old record */
         const dz = d === undefined ? (r ? { f: r.d, amb: r.amb } : null) : d;
         r = cache[key] = { n, d: dz ? dz.f ?? null : null, w: w === undefined ? (r && r.w) ?? null : w, at: today };
         if (dz && dz.amb) r.amb = 1;
       }
-      if (r && tierOf(r) != null) { rec = r; used = n; break; }
+      if (r && fresh(r)) tried = true;
+      if (r && tierOf(r) != null && (!rec || tierOf(r) < tierOf(rec))) { rec = r; used = n; tried = true; }
     }
     let t = tierOf(rec);
+    /* not rated tonight (lookup cap reached, or both services down): never dropped for it; the hall decides
+       if it can, otherwise the act waits as "unrated" (shown with the known acts) until a later night rates it */
+    if (t == null && !tried) { stats.unrated = (stats.unrated || 0) + 1; e.tier = ARENA.test(place) ? 1 : OPERA.test(place) ? 2 : null; if (e.tier) stats[e.tier]++; continue; }
     if (t == null) { stats.notFound++; t = ARENA.test(place) ? 1 : OPERA.test(place) ? 2 : 3; if (t < 3) stats.byHall++; }
     /* filling an arena says more than the numbers; but an act almost nobody follows (a tribute under a pun name,
        "Goldmen") does not become known by booking a big room */

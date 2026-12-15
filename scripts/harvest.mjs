@@ -863,7 +863,8 @@ let FEST = []; try { const F = JSON.parse(rd("scripts/festivals.json")); FEST = 
   for (const f of FEST) { const r = await get(f.url); const t = clean(String(r.body || "").replace(/<[^>]+>/g, " ")).slice(0, 60000);
     const y = String(F.year), otherYear = new RegExp("\\b20(?!" + y.slice(2) + ")\\d\\d\\b");
     /* only this year's edition: "Paléo 2026 is sold out!" must not mark 2027 sold out */
-    const near = [...t.matchAll(/[^.!?]{0,90}\b(?:complet|ausverkauft|sold[- ]out)\b[^.!?]{0,90}/gi)].map(m => m[0]);
+    /* "programme complet 2027" is not sold out: only phrases that say the tickets are gone */
+    const near = [...t.matchAll(/[^.!?]{0,90}(?:\b(?:est|sont|affiche) complets?\b|\bcomplet\s*!|\bausverkauft\b|\bsold[- ]out\b)[^.!?]{0,90}/gi)].map(m => m[0]).filter(x => !/programme complet/i.test(x));
     if (near.some(x => x.includes(y) && !otherYear.test(x.split(y).join(" ")))) f.so = 1;
     f.st = r.status; }
   report.festivals = FEST.map(f => f.id + ":" + f.st + (f.so ? " sold out" : ""));

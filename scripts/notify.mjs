@@ -145,9 +145,9 @@ if (KIND === "nudge" || dueNudge) {
   const TOMORROW = plus(TODAY, 1);
   const FEST = (() => { try { return W.eval("(window.AUTO&&window.AUTO.fest)||[]"); } catch { return []; } })();
   const wantKeys = AUTOK || KIND === "keys", wantBig = KIND === "bignames" || (AUTOK && H >= 17 && H <= 20 && (SENT.bignames || "") < monday && DOW >= 2 && DOW <= 4);
-  let homes = null; const home = async () => { if (homes) return homes; const { data: rows } = await db.from("state").select("user_id,data"); homes = new Map((rows || []).map(r => [r.user_id, (r.data || {}).home || "ge"])); return homes; };
+  let homes = null; const home = async () => { if (homes) return homes; const { data: rows } = await db.from("state").select("user_id,data"); homes = new Map((rows || []).map(r => { const d = r.data || {}; const h = d.home || d.city; return [r.user_id, h === "zh" || h === "ge" ? h : "ge"]; })); return homes; };
   if (wantKeys) for (const f of FEST) for (const k of f.keys || []) {
-    const when = k.d === TOMORROW && H >= 17 ? "eve" : k.d === TODAY && H <= 11 ? "day" : null; if (!when) continue;
+    const when = k.d === TOMORROW && H >= 17 ? "eve" : k.d === TODAY && H >= 8 && H <= 11 ? "day" : null; if (!when) continue;
     const id = "key-" + f.id + "-" + k.d + "-" + when; if (SENT[id]) continue; mark(id);
     const hm = await home();
     const title = (when === "eve" ? "Tomorrow: " : "Today: ") + f.name + " · " + k.what;
@@ -159,7 +159,8 @@ if (KIND === "nudge" || dueNudge) {
     const hm = await home(); const CN = { ge: "Geneva", zh: "Zurich" };
     for (const c of ["ge", "zh"]) {
       const seenT = new Set();
-      const fresh = ALL.filter(e => e.tier === 1 && (e.city || "ge") === c && e.day >= TODAY && (e.seen || "") >= plus(TODAY, -7))
+      /* "2026-12-18": the first nights after this batch see every act of the new sources as new; skip those */
+      const fresh = ALL.filter(e => e.tier === 1 && (e.city || "ge") === c && e.day >= TODAY && (e.seen || "") >= plus(TODAY, -7) && (e.seen || "") >= "2026-12-18")
         .filter(e => { const k = String(e.act || e.title).toLowerCase(); if (seenT.has(k)) return false; seenT.add(k); return true; })
         .sort((a, b) => (b.fans || 0) - (a.fans || 0));
       if (!fresh.length) continue;
