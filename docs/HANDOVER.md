@@ -505,3 +505,9 @@ canvas (boards PlanSwipe / Explore / ExploreCrafts).
   map legend and "© OpenStreetMap contributors" are HTML under the map; offline the map says it needs a connection.
   Wikipedia fallback uses Wikipedia's short description only, a bot user agent, and the full title when no year.
   Cache oa-v107.
+
+## Batch 20 (branch `batch-20`, owner 15 Dec) · Trips & hikes bar, more skiing
+- **Bar on Trips & hikes** like Culture's: `Day trips / Hikes / Skiing` (Zurich: `Day trips / Skiing`). Last "Batch 20" script block wraps `renderTrips` (outermost layer) and adds `.seg3.tseg` as the first child of `#trips`; every other child gets `.tsoff` unless it belongs to `ui.tsub` (`#hikes` → hikes, `#skiing` → ski, everything else → trips). Choice saved in localStorage `oa-tsub`. When `ui.tripOpen` changes to a hike/trip (e.g. My plans deep link), the bar switches to that group. Ski-row clicks re-add `#skiing`, so the block re-applies after them.
+- **Sticky bar**: `html,body{overflow-x:hidden}` (line ~692) makes body a scroll container and silently disables `position:sticky` everywhere (that's also why `.day h3` never stuck). Batch 20 switches to `overflow-x:clip` **only while `#trips` is visible** (`html:has(#trips:not([hidden]))`), so other tabs are unchanged. `scroll-margin-top:72px` on trip/hike/ski cards keeps opened cards below the bar.
+- **Six more ski areas** (SKI data): Geneva: Les Gets–Morzine (€50, coach from GVA 1h15–1h30), Les Carroz / Grand Massif (€57 Villages, €61 full; weekend Eurobus €35 return), Les Paccots (CHF 45). Zurich: Amden (CHF 41, free bus from Ziegelbrücke), Pizol (CHF 68), Atzmännig (CHF 35, last season). Rejected as > 90 min: Megève (~2h, change at Sallanches), Saint-Gervais (~1h45), Flaine itself (~1h45; Les Carroz is on the way). Zurich subtitle no longer says "France included".
+- sw.js cache `oa-v108`. Tests: tests/b20.py, b20b.py.
