@@ -5044,7 +5044,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     {sec:"Plan",tab:"plan",el:"#planview .pl-tune",t:"Your preferences",b:"Change who you go out with, your interests, budget and the rest any time."},
     {sec:"Explore",tab:"this",el:".exseg",t:"Everything that's on",b:"Explore lists <b>everything</b> this week or next, day by day, not only your picks."},
     {sec:"Explore",tab:"this",el:"#exchips",t:"Pick a topic",b:"Stay on <b>My interests</b>, switch to <b>Everything</b>, or open <b>Topics</b> for things like Board games &amp; quizzes or Meeting people."},
-    {sec:"Explore",tab:"this",el:".searchrow",t:"Search and filters",b:"Search for anything, ☂ shows rainproof events only, 🎲 picks one for you, and <b>More filters</b> has free only, dog friendly and nearby."},
+    {sec:"Explore",tab:"this",el:".searchrow",t:"Search and filters",b:"Search for anything. <b>More filters</b> has rainy-day picks, free only, dog friendly, nearby, and <b>Pick one for me</b>."},
     {sec:"Culture",tab:"big",el:"#agenda>.seg3",t:"Three kinds of culture",b:"<b>Concerts &amp; theatre</b>, <b>Cinema</b> (show times, with a language filter) and <b>Exhibitions</b>."},
     {sec:"Culture",tab:"big",el:"#agenda .bk",max:210,t:"Book ahead",b:"Big concerts and shows up to a year out, with the ticket link, so you can book before they sell out."},
     {sec:"Trips & hikes",tab:"trips",el:"#trips .tseg",t:"Day trips, hikes, skiing",b:()=>ui.city==="zh"?"Whole days out by train: <b>Day trips</b> and <b>Skiing</b> within 90 minutes.":"Whole days out by train: <b>Day trips</b>, easy <b>Hikes</b> with a map and GPX, and <b>Skiing</b> within 90 minutes."},
@@ -5187,6 +5187,114 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   /* the chips row is rebuilt by render(); keep the Topics chip in it */
   new MutationObserver(()=>{const c=document.getElementById("exchips");if(c&&(!c.querySelector(".ex-topics")||c.querySelector(".ex-topics").dataset.l!==label()[0]))sync()}).observe(document.body,{childList:true,subtree:true});
   sync();
+})();
+</script>
+<script>
+/* ---------- Batch 25 (15 Dec): Christmas markets line, duplicates, Plan topics sheet, quieter search row,
+   wine season in Day trips, #culture links from the ticket alerts ---------- */
+(function(){
+  if(typeof render!=="function"||typeof ui==="undefined")return;
+  const st=document.createElement("style");st.id="b25css";
+  st.textContent=
+    /* Christmas: one quiet line, a little festive (deep green, a red dot), not a theme change */
+    ".xm-line{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 10px;padding:10px 14px;border:1px solid color-mix(in srgb,#1f6b45 35%,var(--line));border-radius:14px;background:color-mix(in srgb,#1f6b45 7%,var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
+    ".xm-line .xi{flex:none;width:26px;height:26px;color:#1f6b45}.xm-line b{font-size:15px}.xm-line .xs{color:var(--muted);font-size:13px}.xm-line .xa{margin-left:auto;color:#b3261e;font-weight:700}"+
+    "@media (prefers-color-scheme:dark){.xm-line .xi{color:#6fc59a}.xm-line .xa{color:#ff8a80}}html[data-theme=dark] .xm-line .xi{color:#6fc59a}html[data-theme=dark] .xm-line .xa{color:#ff8a80}"+
+    ".b25s{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.42);display:flex;align-items:flex-end;justify-content:center}"+
+    ".b25s .sh{width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--bg,var(--surface));border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}"+
+    ".b25s .hd{display:flex;align-items:center;gap:8px;margin:0 0 6px}.b25s h2{margin:0;font-size:20px}.b25s .tx{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer}"+
+    ".b25s .nt{margin:0 0 12px;color:var(--muted);font-size:14px}.b25s ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}"+
+    ".b25s li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}.b25s li b{display:block;font-size:16px}.b25s .m{font-size:13.5px;color:var(--muted);margin-top:2px}.b25s .d{font-size:14px;margin-top:6px}"+
+    ".b25s .b25ac{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}.b25s .b25ac a,.b25s .b25ac button{display:inline-flex;align-items:center;height:auto;line-height:1.2;width:auto;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}"+
+    ".b25s.xm li{border-left:3px solid #1f6b45}.b25s.wn li{border-left:3px solid #7b2d43}"+
+    ".b25s .chips{display:flex;flex-wrap:wrap;gap:8px}.b25s .chips button{min-height:40px}"+
+    ".wn-line{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 14px;padding:10px 14px;border:1px solid color-mix(in srgb,#7b2d43 35%,var(--line));border-radius:14px;background:color-mix(in srgb,#7b2d43 7%,var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
+    ".wn-line .xi{flex:none;width:26px;height:26px;color:#7b2d43}.wn-line b{font-size:15px}.wn-line .xs{color:var(--muted);font-size:13px}.wn-line .xa{margin-left:auto;color:var(--muted);font-weight:700}"+
+    "html[data-theme=dark] .wn-line .xi{color:#e39aac}@media (prefers-color-scheme:dark){.wn-line .xi{color:#e39aac}}"+
+    ".b25q{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.b25q .chip{display:inline-flex;align-items:center;gap:6px;width:auto!important;padding:0 14px!important}";
+  document.head.appendChild(st);
+  const esc2=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fold=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+  const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const dl=d=>d?(+d.slice(8))+" "+MO[+d.slice(5,7)-1]:"";
+  let lastFocus=null;
+  function sheet(cls,title,note,body){close();lastFocus=document.activeElement;const d=document.createElement("div");d.className="b25s "+cls;d.id="b25sheet";
+    d.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="b25h"><div class="hd"><h2 id="b25h">'+title+'</h2><button class="tx" data-b25close aria-label="Close">×</button></div>'+(note?'<p class="nt">'+note+'</p>':'')+body+'</div>';
+    document.body.appendChild(d);d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-b25close]"))close()});
+    const x=d.querySelector(".tx");if(x)x.focus();return d}
+  function close(){const d=document.getElementById("b25sheet");if(d){d.remove();if(lastFocus&&lastFocus.isConnected)try{lastFocus.focus({preventScroll:true})}catch(e){}}}
+  document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&document.getElementById("b25sheet"))close()});
+  const TREE='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>';
+  const GLASS='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/></svg>';
+  const XMAS=/march[ée]s? de no[eë]l|no[eë]l au|bô no[eë]l|christmas market|weihnachtsmarkt|wienachtsmärt|wienachtsmart|christkindlimarkt|adventsmarkt|noël des alpes|marche de noel|village de no[eë]l|christmas village|wiehnachts|winter ?market|winterdorf|lichterm[äa]rt/i;
+  const isX=e=>e&&XMAS.test(e.title+" "+(e.titleEn||""));
+  const ev=id=>EVENTS.find(e=>e.id===id);
+  /* 1 · Explore: Christmas markets that run over several days fold into one line; tap → only them */
+  let XM=[];
+  function xmas(){
+    XM=[];document.querySelectorAll("#agenda .day.allwe").forEach(blk=>{
+      const rows=[...blk.querySelectorAll(":scope > article.ev")].filter(a=>isX(ev(a.id.slice(3))));
+      if(!rows.length||(ui.open&&rows.some(a=>ui.open.has(a.id.slice(3)))))return;
+      rows.forEach(a=>{const e=ev(a.id.slice(3));if(e&&!XM.includes(e))XM.push(e);a.remove()});
+      const h=blk.querySelector(":scope > h3");
+      const btn=document.createElement("button");btn.className="xm-line";btn.dataset.xmopen="1";btn.setAttribute("aria-haspopup","dialog");
+      btn.innerHTML=TREE+'<span><b>Christmas markets</b><br><span class="xs">'+rows.length+' open now · go any day</span></span><span class="xa">›</span>';
+      if(h)h.after(btn);else blk.prepend(btn)});
+    /* 2 · the same thing listed again on single days ("Noël au quai" under Wed, Fri, Sun) goes */
+    const multi=[...document.querySelectorAll("#agenda .day.allwe > article.ev")].map(a=>ev(a.id.slice(3))).filter(Boolean).concat(XM);
+    if(!multi.length)return;
+    const keys=multi.map(e=>[fold(String(e.title).split(/ [—–-] /)[0]),e.city||""]).filter(k=>k[0].length>=6);
+    document.querySelectorAll("#agenda .day:not(.allwe) article.ev").forEach(a=>{const e=ev(a.id.slice(3));if(!e||ui.open.has(e.id))return;
+      const t=fold(String(e.title).split(/ [—–-] /)[0]);
+      if(keys.some(([k,c])=>(!c||!e.city||c===e.city)&&(t===k||(t.length>=8&&(k.startsWith(t)||t.startsWith(k))))))a.remove()});
+  }
+  function openXm(){
+    const L=XM.slice().sort((a,b)=>String(a.title).localeCompare(String(b.title)));
+    sheet("xm","Christmas markets","Open on several days: go whenever suits you.",'<ul>'+L.map(e=>{const end=e.dayEnd||e.end||"";
+      const q=encodeURIComponent((e.mapq||e.place||e.title));
+      return '<li><b>'+esc2(e.titleEn||e.title)+'</b><div class="m">'+(end?'Until '+dl(end.slice(0,10)):esc2(e.when||""))+(e.place?' · '+esc2(String(e.place).split(",")[0]):'')+'</div>'+(e.desc?'<div class="d">'+esc2(e.desc)+'</div>':'')+
+        '<div class="b25ac">'+(e.url?'<a href="'+esc2(e.url)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Map ↗</a><button data-xmgo="'+esc2(e.id)+'">Show in Explore</button></div></li>'}).join("")+'</ul>')}
+  document.addEventListener("click",e=>{
+    if(e.target.closest("[data-xmopen]")){openXm();return}
+    const g=e.target.closest("[data-xmgo]");if(g){const id=g.dataset.xmgo;close();ui.open.add(id);render();const el=document.getElementById("ev-"+id);if(el){el.scrollIntoView({block:"center"});try{el.focus({preventScroll:true})}catch(x){}}}
+  });
+  const _r=render;render=function(){const r=_r.apply(this,arguments);try{xmas()}catch(e){console.error(e)}return r};
+
+  /* 4 · ☂ and 🎲 leave the search row for More filters (owner: "they only add clutter") */
+  (function(){const box=document.getElementById("chipbox"),rain=document.querySelector('.searchrow [data-q="f-rain"]'),pick=document.getElementById("swipebtn");
+    if(!box||!rain||!pick)return;const head=box.querySelector(".sheethead");
+    const g=document.createElement("div");g.className="filters b25q";g.setAttribute("role","group");g.setAttribute("aria-label","Quick");g.innerHTML='<span class="lbl">Quick</span>';
+    /* "Rainy-day picks" under Show already does what ☂ did, so ☂ simply goes */
+    rain.hidden=true;rain.style.display="none";pick.classList.remove("iconbtn");pick.classList.add("chip");pick.insertAdjacentHTML("beforeend"," Pick one for me");
+    g.appendChild(pick);if(head)head.after(g);else box.prepend(g);
+    pick.addEventListener("click",()=>{const d=document.getElementById("sheetdone");if(d)setTimeout(()=>d.click(),0)})})();
+
+  /* 5 · Trips › Day trips: wine season, April to October (owner: "it should be on day trips") */
+  const WINE=[
+    {c:"ge",t:"Caves Ouvertes Genève",d:"2027-05-22",w:"Sat 22 May 2027 · Geneva's 40th open cellar day",m:"Mandement, Arve-et-Lac, Arve-et-Rhône",x:"One tasting glass gets you into the cellars all over the canton; shuttles link the wine villages.",u:"https://www.geneveterroir.ch"},
+    {c:"ge",t:"Caves Ouvertes Vaudoises",w:"Late May (2026: Sat 23 – Sun 24 May; 2027 dates not out yet)",m:"200+ cellars in Vaud's six wine regions",x:"The CHF 40 wristband includes the glass, a CHF 20 voucher on six bottles and, bought online, Vaud public transport for the weekend.",u:"https://www.mescavesouvertes.ch"},
+    {c:"ge",t:"Lavaux vineyard walk",w:"Any day, best May to October",m:"Lutry → Cully → Saint-Saphorin · train about 1 h from Geneva",x:"The UNESCO terraces above the lake, with small cellars and wine bars in the villages along the way. Back by train from any village.",u:"https://www.lavaux-unesco.ch"},
+    {c:"ge",t:"Mandement wine villages",w:"Any weekend, best May to October",m:"Satigny, Dardagny · Satigny is a short train ride from Cornavin",x:"Geneva's biggest wine area: walk between the villages and stop at the cellars that open their doors at weekends.",u:"https://www.geneveterroir.ch"},
+    {c:"ge",t:"Fête des Vendanges, Neuchâtel",w:"Last weekend of September",m:"Neuchâtel old town · about 1 h 10 by train",x:"The big harvest festival: parades, wine stands and the whole town out.",u:"https://www.fete-des-vendanges.ch"},
+    {c:"zh",t:"Goldküste vineyard walk",w:"Any day, best May to October",m:"Feldbach → Hombrechtikon → Stäfa · about 2 ½ h, 250 m up",x:"Lake and Alps views through the vineyards, with a tasting at Weingut Bachmann in Stäfa (Fri afternoon, Sat 10–16).",u:"https://www.zvv.ch/de/freizeit-und-events/freizeittipps/wandern/wanderung-durch-die-rebberge-der-goldkueste.html"},
+    {c:"zh",t:"Zürichsee-Rundweg: Stäfa → Meilen",w:"Any day",m:"13 km, about 3 ½ h · trains at both ends",x:"Woods, meadows and vineyards above the lake, ending at the lakeside inns of Meilen.",u:"https://schweizmobil.ch/en/hiking-in-switzerland/route-84"}];
+  const inWine=()=>{const m=+TODAY.slice(5,7);return m>=4&&m<=10||WINE.some(w=>w.d&&w.d>=TODAY&&w.d<=addD(TODAY,45))};
+  const addD=(d,k)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+k);return x.toISOString().slice(0,10)};
+  const wineFor=()=>WINE.filter(w=>(ui.city==="both"||w.c===ui.city)&&(!w.d||w.d>=TODAY));
+  function wineLine(){const tr=document.getElementById("trips");if(!tr||tr.querySelector(".wn-line"))return;const L=wineFor();if(!inWine()||!L.length)return;
+    const seg=tr.querySelector(":scope > .tseg");const b=document.createElement("button");b.className="wn-line";b.dataset.wnopen="1";b.setAttribute("aria-haspopup","dialog");
+    const next=L.find(w=>w.d);b.innerHTML=GLASS+'<span><b>Wine season</b><br><span class="xs">'+(next?esc2(next.t)+' · '+dl(next.d):L.length+' vineyard days out')+'</span></span><span class="xa">›</span>';
+    if(seg)seg.after(b);else tr.prepend(b)}
+  document.addEventListener("click",e=>{if(!e.target.closest("[data-wnopen]"))return;const L=wineFor();
+    sheet("wn","Wine season","Open cellar days, vineyard walks and harvest festivals.",'<ul>'+L.map(w=>'<li><b>'+esc2(w.t)+'</b><div class="m">'+esc2(w.w)+' · '+esc2(w.m)+'</div><div class="d">'+esc2(w.x)+'</div><div class="b25ac"><a href="'+esc2(w.u)+'" target="_blank" rel="noopener">Website ↗</a></div></li>').join("")+'</ul>')});
+  if(typeof renderTrips==="function"){const _t=renderTrips;renderTrips=function(){const r=_t.apply(this,arguments);try{wineLine()}catch(e){console.error(e)}return r};try{wineLine()}catch(e){}}
+  window.OA_WINE={WINE,inWine};
+
+  /* 6 · "./#culture" (ticket alerts) opens Culture › Concerts & theatre */
+  function hash(){if((location.hash||"")!=="#culture")return;ui.cult="live";try{localStorage.setItem("oa-cult","live")}catch(e){}
+    const b=document.querySelector('nav [data-tab="big"]');if(b)b.click();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  window.addEventListener("hashchange",hash);setTimeout(hash,0);
+  try{render()}catch(e){}
 })();
 </script>
 </body></html>
