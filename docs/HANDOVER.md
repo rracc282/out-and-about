@@ -576,6 +576,7 @@ Also in this batch (after the first notes above):
   Lavaux, Mandement, Neuchâtel Fête des Vendanges, Goldküste vineyard walk, Zürichsee-Rundweg Stäfa–Meilen.
   Data: WINE array in the Batch 25 block (update yearly).
 - `#culture` hash (used by the ticket alerts) opens Culture › Concerts & theatre.
+- Tiers (owner 15 Dec, "unknown crap" in Zurich): an arena alone never makes a big name — unknown act in an arena = known (2); arena lifts only tier 3 → 2. "X by Firstname Lastname" and Stahlzeit count as tributes.
 - Map view: mockup rejected (drawn map); owner wants a real map (OpenStreetMap preferred) or none. Next session.
 - First branch run: Social Circle 35, Comedy Kiss 24, Volkshaus 79, Tonhalle 103 (12 pages), Eventfrog Winterthur 536,
   new Meetup groups 8–20 each (zuri-expats 0). zurich-openair site fetch fails (network) — harmless.
