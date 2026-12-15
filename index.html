@@ -5005,7 +5005,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     {sec:"Explore",tab:"this",el:".searchrow",t:"Search and filters",b:"Search for anything, ☂ shows rainproof events only, 🎲 picks one for you, and <b>More filters</b> has free only, dog friendly and nearby."},
     {sec:"Culture",tab:"big",el:"#agenda>.seg3",t:"Three kinds of culture",b:"<b>Concerts &amp; theatre</b>, <b>Cinema</b> (show times, with a language filter) and <b>Exhibitions</b>."},
     {sec:"Culture",tab:"big",el:"#agenda .bk",max:210,t:"Book ahead",b:"Big concerts and shows up to a year out, with the ticket link, so you can book before they sell out."},
-    {sec:"Trips & hikes",tab:"trips",el:"#trips .tseg",t:"Day trips, hikes, skiing",b:"Whole days out by train: <b>Day trips</b>, easy <b>Hikes</b> with a map and GPX, and <b>Skiing</b> within 90 minutes."},
+    {sec:"Trips & hikes",tab:"trips",el:"#trips .tseg",t:"Day trips, hikes, skiing",b:()=>ui.city==="zh"?"Whole days out by train: <b>Day trips</b> and <b>Skiing</b> within 90 minutes.":"Whole days out by train: <b>Day trips</b>, easy <b>Hikes</b> with a map and GPX, and <b>Skiing</b> within 90 minutes."},
     {sec:"Trips & hikes",tab:"trips",el:"#trips .tripgrid>*",t:"Open a trip",b:"Train time and cost, what's on there that day, and a plan you can add to My plans with a date."},
     {sec:"My plans",tab:"plans",el:"#myplans",max:300,t:"My plans",b:"Everything you're going to, the next one first. From each plan: <b>Add to calendar</b>, <b>Share</b> with friends, or <b>Remove</b>. Got an invite? <b>Paste a friend's invite</b>."},
     {sec:"My plans",tab:"plans",el:"#acctbtn",t:"Settings",b:"Preferences, city, colours, reminders, and this tour again if you need it."}];
@@ -5023,24 +5023,30 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
    "#oatour button.tnext{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}#oatour button.tskip{border:0;background:none;color:var(--muted);padding:0 6px}"+
    "@media (prefers-reduced-motion:reduce){#oatour .tspot{transition:none}}";
   document.head.appendChild(st);
-  let i=0,box=null,raf=0;
+  let i=0,box=null;
   const navEl=k=>k==="plans"?document.getElementById("tabplans"):document.querySelector('nav.tabs [data-tab="'+k+'"]');
   const plansOpen=()=>document.body.dataset.view==="plans"||!!(document.getElementById("tabplans")||{}).getAttribute&&document.getElementById("tabplans").getAttribute("aria-pressed")==="true";
+  /* each tab is shown in its default view, whatever the person left it on (Evenings, Cinema, Skiing…) */
+  let saved=null;
+  const clickIf=sel=>{const b=document.querySelector(sel);if(b&&b.getAttribute("aria-pressed")!=="true")try{b.click()}catch(e){}};
+  function prep(k){
+    if(k==="plan")clickIf('#planview .pl-ctx [data-plctx="we"]');
+    if(k==="big"&&ui.cult&&ui.cult!=="live")clickIf('#agenda .seg3 [data-cult="live"]');
+    if(k==="trips"){if(ui.tripOpen){ui.tripOpen=null;try{renderTrips()}catch(e){}}if(ui.tsub&&ui.tsub!=="trips")clickIf('#trips .tseg [data-tsub="trips"]')}}
   function goTab(k){
     if(k==="plans"){if(!plansOpen())try{openPlans(true)}catch(e){try{document.getElementById("tabplans").click()}catch(x){}}}
-    else{if(plansOpen())try{openPlans(false)}catch(e){}const b=navEl(k);if(b&&b.getAttribute("aria-selected")!=="true")try{b.click()}catch(e){}}
-    try{window.scrollTo(0,0)}catch(e){};document.querySelectorAll("#trips,#planview,#agenda").forEach(()=>{});}
-  function target(){const s=ST[i];const all=[...document.querySelectorAll(s.el)].filter(e=>e.offsetParent||e.getClientRects().length);return all[0]||null}
+    else{if(plansOpen())try{openPlans(false)}catch(e){}const b=navEl(k);if(b&&b.getAttribute("aria-selected")!=="true")try{b.click()}catch(e){}prep(k)}
+    try{window.scrollTo(0,0)}catch(e){}}
+  function target(){const s=ST[i];const all=[...document.querySelectorAll(s.el)].filter(e=>e.offsetParent||e.getClientRects().length);return all[0]||navEl(s.tab)}
   function place(){if(!box)return;const s=ST[i],e=target(),spot=box.querySelector(".tspot"),card=box.querySelector(".tcard");if(!card)return;
     const nav=document.querySelector("nav.tabs"),nh=nav?nav.getBoundingClientRect().height:70,H=innerHeight;
     let r=e?e.getBoundingClientRect():null;
-    if(r&&s.max&&r.height>s.max)r={top:r.top,left:r.left,width:r.width,height:s.max,bottom:r.top+s.max};
     const ch=card.offsetHeight;
     /* a tall target (a card rail, the plans list) is lit only as far as fits above the card */
     const fitH=t=>{if(!t)return t;const room=H-nh-14-ch-12-Math.max(t.top,8);if(t.height>room&&room>=90)return {top:t.top,left:t.left,width:t.width,height:room,bottom:t.top+room};return t};
     r=fitH(r);
     /* card at the bottom by default; if it would cover the target, scroll the page or put the card on top */
-    const clamp=t=>(t&&s.max&&t.height>s.max)?{top:t.top,left:t.left,width:t.width,height:s.max,bottom:t.top+s.max}:t;
+    const clamp=t=>(t&&s.max&&t.height>s.max)?{top:t.top,left:t.left,width:t.width,height:s.max,bottom:t.top+s.max}:t;r=clamp(r);
     let bottomTop=H-nh-14-ch;
     /* if the card would cover the target, scroll the target up (as far as the page allows), then trim it to fit */
     if(r&&r.bottom+12>bottomTop){const want=Math.min(r.bottom+12-bottomTop,r.top-12),maxS=document.scrollingElement.scrollHeight-H-scrollY,d=Math.min(want,maxS);
@@ -5055,21 +5061,28 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     document.querySelectorAll("nav.tabs .tour-on").forEach(e=>e.classList.remove("tour-on"));const nb=navEl(s.tab);if(nb)nb.classList.add("tour-on");
     const k=SECS.indexOf(s.sec),inSec=ST.filter(x=>x.sec===s.sec),n=inSec.indexOf(s)+1;
     box.innerHTML='<div class="tblock"></div><div class="tspot"></div><div class="tcard" role="dialog" aria-modal="true" aria-labelledby="ttl">'+
-      '<p class="tsec">'+s.sec+(inSec.length>1?' · '+n+' of '+inSec.length:'')+'</p><h2 id="ttl">'+s.t+'</h2><p>'+s.b+'</p>'+
+      '<p class="tsec">'+s.sec+(inSec.length>1?' · '+n+' of '+inSec.length:'')+'</p><h2 id="ttl">'+s.t+'</h2><p>'+(typeof s.b==="function"?s.b():s.b)+'</p>'+
       '<div class="tnav"><div class="tdots" aria-label="Part '+(k+1)+' of '+SECS.length+'">'+SECS.map((_,j)=>'<i class="'+(j===k?'on':j<k?'done':'')+'"></i>').join("")+'</div>'+
       (i===0?'<button class="tskip" data-tskip>Skip</button>':'<button data-tback>Back</button>')+
       '<button class="tnext" data-tnext>'+(i===ST.length-1?'Done':'Next')+'</button></div></div>';
     /* wait for the tab to render, then light up */
-    cancelAnimationFrame(raf);setTimeout(()=>{place();setTimeout(place,180)},60);
+    setTimeout(place,60);setTimeout(place,240);setTimeout(place,480);
     const n2=box.querySelector("[data-tnext]");if(n2)try{n2.focus({preventScroll:true})}catch(e){}}
-  function end(){if(box)box.remove();box=null;document.body.classList.remove("touring");document.querySelectorAll("nav.tabs .tour-on").forEach(e=>e.classList.remove("tour-on"));
+  function restore(){if(!saved)return;const v=saved;saved=null;
+    if(v.cult&&v.cult!=="live"){ui.cult=v.cult;try{localStorage.setItem("oa-cult",v.cult)}catch(e){}}
+    if(v.tsub&&v.tsub!=="trips"){ui.tsub=v.tsub;try{localStorage.setItem("oa-tsub",v.tsub)}catch(e){}}
+    if(v.ctx==="wk")setTimeout(()=>clickIf('#planview .pl-ctx [data-plctx="wk"]'),0)}
+  function end(){if(box)box.remove();restore();box=null;document.body.classList.remove("touring");document.querySelectorAll("nav.tabs .tour-on").forEach(e=>e.classList.remove("tour-on"));
     try{localStorage.setItem(KEY,TOUR_V)}catch(e){}if(plansOpen())try{openPlans(false)}catch(e){}
     const p=navEl("plan");if(p&&p.getAttribute("aria-selected")!=="true")try{p.click()}catch(e){}try{window.scrollTo(0,0)}catch(e){}}
-  function start(force){if(box||(!force&&seen())||document.getElementById("onb"))return;i=0;box=document.createElement("div");box.id="oatour";document.body.appendChild(box);document.body.classList.add("touring");
+  function start(force){if(box||(!force&&seen())||document.getElementById("onb"))return;i=0;
+    const pc=document.querySelector('#planview .pl-ctx [aria-pressed="true"]');saved={cult:ui.cult,tsub:ui.tsub,ctx:pc?pc.dataset.plctx:null};box=document.createElement("div");box.id="oatour";document.body.appendChild(box);document.body.classList.add("touring");
     box.addEventListener("click",ev=>{if(ev.target.closest("[data-tnext]")){if(i<ST.length-1){i++;show()}else end()}
       else if(ev.target.closest("[data-tback]")){if(i>0){i--;show()}}else if(ev.target.closest("[data-tskip]"))end()});
     show()}
-  document.addEventListener("keydown",ev=>{if(box&&ev.key==="Escape")end()});
+  document.addEventListener("keydown",ev=>{if(!box)return;if(ev.key==="Escape"){end();return}
+    if(ev.key==="Tab"){const f=[...box.querySelectorAll(".tcard button")];if(!f.length)return;const k=f.indexOf(document.activeElement);
+      ev.preventDefault();(f[(k+(ev.shiftKey?-1:1)+f.length)%f.length]||f[0]).focus()}});
   addEventListener("resize",()=>{if(box)place()});
   window.OA_TOUR={start:()=>start(true)};
   /* Settings: replay link under "My preferences" */
@@ -5089,7 +5102,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   const GN={cul:"Culture",ppl:"People",out:"Going out",act:"Active & creative"};
   const st=document.createElement("style");st.id="b23tcss";
   st.textContent="#exchips>[data-excat]{display:none!important}#exchips{overflow:visible!important;flex-wrap:nowrap}"+
-   "@media (max-width:374px){#exchips{gap:6px!important}#exchips>.ex-sep{display:none!important}#exchips>button{padding:0 11px!important;font-size:13.5px!important}#exchips .ex-topics>svg:first-child{display:none}}#exchips .ex-topics{gap:6px!important;padding:0 12px 0 14px!important;flex:0 1 auto!important;min-width:0}#exchips .ex-topics>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:128px}#exchips>.ex-mode{flex:0 0 auto}#exchips .ex-topics svg{width:16px!important;height:16px!important;flex:0 0 16px!important}"+
+   "@media (max-width:374px){#exchips{gap:6px!important}#exchips>.ex-sep{display:none!important}#exchips>button{padding:0 10px!important;font-size:13.5px!important}#exchips .ex-topics>svg:first-child{display:none}#exchips .ex-mode .lgx{display:none}}@media (min-width:375px){#exchips .ex-mode .smx{display:none}}#exchips>.ex-sep{display:none!important}#exchips .ex-topics>span{min-width:6ch}#exchips .ex-topics>svg:first-child{display:none}#extopics .tfoot{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));background:var(--surface,#fff);padding:12px 0 calc(4px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-16px - env(safe-area-inset-bottom,0px))!important}#exchips .ex-topics{gap:6px!important;padding:0 12px 0 14px!important;flex:0 1 auto!important;min-width:0}#exchips .ex-topics>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:128px}#exchips>.ex-mode{flex:0 0 auto}#exchips .ex-topics svg{width:16px!important;height:16px!important;flex:0 0 16px!important}"+
    "#extopics{position:fixed;inset:0;z-index:980;background:rgba(10,20,30,.5);display:flex;align-items:flex-end;justify-content:center}"+
    "#extopics .ts{background:var(--surface,#fff);color:var(--ink);width:100%;max-width:560px;max-height:82vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}"+
    "#extopics .tsh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}#extopics h2{margin:0;font-size:19px}"+
@@ -5106,8 +5119,10 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
   const TAG="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 6h16M4 12h10M4 18h6'/></svg>";
   function cats(){const c=document.getElementById("exchips");return c?[...c.querySelectorAll("[data-excat]")]:[]}
   function label(){const on=cats().filter(b=>b.getAttribute("aria-pressed")==="true");
-    if(!on.length)return ["Topics",false];if(on.length===1)return [on[0].textContent.trim(),true];return ["Topics · "+on.length,true]}
+    if(!on.length)return ["Topics",false];if(on.length===1)return [on[0].textContent.trim().split(/,| & /)[0],true];return ["Topics · "+on.length,true]}
+  const SHORT={mine:"Interests",all:"All"};
   function sync(){const c=document.getElementById("exchips");if(!c)return;let t=c.querySelector(".ex-topics");
+    c.querySelectorAll(".ex-mode").forEach(b=>{if(b.querySelector(".lgx"))return;const l=b.textContent.trim(),k=b.dataset.exmode;b.innerHTML='<span class="lgx">'+l+'</span><span class="smx">'+(SHORT[k]||l)+'</span>'});
     if(!t){t=document.createElement("button");t.type="button";t.className="ex-topics";t.setAttribute("aria-haspopup","dialog");const sep=c.querySelector(".ex-sep");(sep||c.lastChild)&&c.insertBefore(t,sep?sep.nextSibling:null)}
     const [l,on]=label();const want=TAG+'<span>'+l.replace(/[<&]/g,m=>m==="<"?"&lt;":"&amp;")+'</span>'+CHEV;
     if(t.dataset.l!==l){t.dataset.l=l;t.innerHTML=want}t.setAttribute("aria-pressed",String(on));t.setAttribute("aria-expanded",String(!!document.getElementById("extopics")));
@@ -5122,7 +5137,7 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     document.body.appendChild(d);paintSheet();sync();
     d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-tclose]")){close();return}
       if(ev.target.closest("[data-tclear]")){const m=document.querySelector('#exchips [data-exmode="mine"]');if(m)m.click();setTimeout(sync,0);return}
-      if(ev.target.closest("[data-excat]"))setTimeout(sync,0)});
+      const ck=ev.target.closest("[data-excat]");if(ck){const k=ck.dataset.excat;setTimeout(()=>{sync();const n=d.querySelector('[data-excat="'+k+'"]');if(n)try{n.focus({preventScroll:true})}catch(e){}},0)}});
     const f=d.querySelector("[data-excat]");if(f)try{f.focus({preventScroll:true})}catch(e){}}
   function close(){const d=document.getElementById("extopics");if(d)d.remove();sync();const t=document.querySelector("#exchips .ex-topics");if(t)try{t.focus({preventScroll:true})}catch(e){}}
   document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("#exchips .ex-topics")){ev.preventDefault();open()}});
