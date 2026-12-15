@@ -4727,6 +4727,8 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       if(t&&sub&&!sub.dataset.town){sub.dataset.town=1;sub.insertAdjacentHTML("beforeend",' · '+esc(t))}
       /* with both cities shown, the badge names the real town ("Lausanne", not "Geneva") */
       const cb=a.querySelector(".cbadge");if(cb&&t)cb.textContent=t==="Dübendorf"?"Zurich":t;
+      /* owner, 15 Dec: the side stripe for "big names" says nothing in a list of only big names */
+      a.classList.remove("bigname");
       const sub2=a.querySelector(".ev-s");
       if(sub2&&!a.querySelector(".bk-so,.bk-few,.bk-x")){const b=e.so?'<span class="bk-so">Sold out</span> ':e.few?'<span class="bk-few">Few tickets left</span> ':'';sub2.insertAdjacentHTML("afterbegin",b+(e.xtra&&!e.so?'<span class="bk-x">Extra date</span> ':''))}
       /* an open row (jumped to from My plans or a link) always stays, whatever the chip or month limit */
@@ -5205,8 +5207,9 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     ".b25s .hd{display:flex;align-items:center;gap:8px;margin:0 0 6px}.b25s h2{margin:0;font-size:20px}.b25s .tx{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer}"+
     ".b25s .nt{margin:0 0 12px;color:var(--muted);font-size:14px}.b25s ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}"+
     ".b25s li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}.b25s li b{display:block;font-size:16px}.b25s .m{font-size:13.5px;color:var(--muted);margin-top:2px}.b25s .d{font-size:14px;margin-top:6px}"+
-    ".b25s .b25ac{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}.b25s .b25ac a,.b25s .b25ac button{display:inline-flex;align-items:center;height:auto;line-height:1.2;width:auto;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}"+
+    ".b25s .b25ac{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}.b25s .b25ac a,.b25s .b25ac button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:0;max-height:44px;margin:0;line-height:1;width:auto;padding:0 14px;-webkit-appearance:none;appearance:none;vertical-align:top;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}"+
     ".b25s.xm li{border-left:3px solid #1f6b45}.b25s.wn li{border-left:3px solid #7b2d43}"+
+    ".b25s .xm-full article.ev{border:0;margin:0;padding:0}.b25s li[data-full]{padding-top:6px}"+
     ".b25s .chips{display:flex;flex-wrap:wrap;gap:8px}.b25s .chips button{min-height:40px}"+
     ".wn-line{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 14px;padding:10px 14px;border:1px solid color-mix(in srgb,#7b2d43 35%,var(--line));border-radius:14px;background:color-mix(in srgb,#7b2d43 7%,var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
     ".wn-line .xi{flex:none;width:26px;height:26px;color:#7b2d43}.wn-line b{font-size:15px}.wn-line .xs{color:var(--muted);font-size:13px}.wn-line .xa{margin-left:auto;color:var(--muted);font-weight:700}"+
@@ -5222,33 +5225,48 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
     d.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="b25h"><div class="hd"><h2 id="b25h">'+title+'</h2><button class="tx" data-b25close aria-label="Close">×</button></div>'+(note?'<p class="nt">'+note+'</p>':'')+body+'</div>';
     document.body.appendChild(d);d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-b25close]"))close()});
     const x=d.querySelector(".tx");if(x)x.focus();return d}
-  function close(){const d=document.getElementById("b25sheet");if(d){d.remove();if(lastFocus&&lastFocus.isConnected)try{lastFocus.focus({preventScroll:true})}catch(e){}}}
+  function close(){try{SHEETOPEN.clear()}catch(e){}const d=document.getElementById("b25sheet");if(d){d.remove();if(lastFocus&&lastFocus.isConnected)try{lastFocus.focus({preventScroll:true})}catch(e){}}}
   document.addEventListener("keydown",ev=>{const d=document.getElementById("b25sheet");if(!d)return;if(ev.key==="Escape"){close();return}
     if(ev.key==="Tab"){const f=[...d.querySelectorAll("a[href],button")];if(!f.length)return;const i=f.indexOf(document.activeElement);
       if(ev.shiftKey&&(i<=0)){ev.preventDefault();f[f.length-1].focus()}else if(!ev.shiftKey&&(i===f.length-1||i<0)){ev.preventDefault();f[0].focus()}}});
   const TREE='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>';
+  const STAR='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>';
   const GLASS='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/></svg>';
   const XMAS=/march[ée]s? de no[eë]l|no[eë]l au|bô no[eë]l|christmas market|weihnachtsmarkt|wienachtsmärt|wienachtsmart|christkindlimarkt|adventsmarkt|noël des alpes|marche de noel|village de no[eë]l|christmas village|wiehnachts|winter ?market|winterdorf|lichterm[äa]rt/i;
+  /* owner, 15 Dec: "things like the Escalade ... major seasonal stuff" join the markets in the same line */
+  const SEASON=/f[eê]te de l'escalade|course de l'escalade|geneva lux|gen[eè]ve lux|\bsilvester(?:zauber|lauf)?\b|\bnouvel an\b.*\b(?:feu|fireworks)|f[eê]tes de gen[eè]ve|z[üu]rif[äa]scht|street parade|knabenschiessen|sechsel[äa]uten|f[eê]te de la musique|lichterschwimmen|ill?uminarium|christmas lights|lichterzauber|fête nationale|1er ao[uû]t|bundesfeier|zurich film festival|carnaval|fasnacht/i;
   const isX=e=>e&&XMAS.test(e.title+" "+(e.titleEn||""));
+  const isS=e=>e&&!isX(e)&&SEASON.test(e.title+" "+(e.titleEn||""));
   const ev=id=>EVENTS.find(e=>e.id===id);
   /* 1 · Explore: Christmas markets that run over several days fold into one line; tap → only them */
-  let XM=[];
+  let XM=[];const GR=[];
   function xmas(){
-    XM=[];const blocks=[...document.querySelectorAll("#agenda .day.allwe")];
+    XM=[];GR.length=0;const blocks=[...document.querySelectorAll("#agenda .day.allwe")];
     blocks.forEach(blk=>{
       const rows=[...blk.querySelectorAll(":scope > article.ev")].filter(a=>isX(ev(a.id.slice(3))));
       if(ui.open&&rows.some(a=>ui.open.has(a.id.slice(3))))return;
       /* the whole list, not only the 2–3 rows the block shows before "Show more" (review) */
-      const all=EVENTS.filter(e=>isX(e)&&e.dayEnd&&e.dayEnd>=TODAY&&e.day<=addD(TODAY,14)&&(typeof inCity!=="function"||inCity(e))&&!(typeof hidden!=="undefined"&&hidden.has(e.id))&&!e.folded);
-      const seen=new Set(),list=[];all.concat(rows.map(a=>ev(a.id.slice(3)))).forEach(e=>{if(e&&!seen.has(e.id)){seen.add(e.id);list.push(e)}});
-      if(!list.length)return;
-      rows.forEach(a=>a.remove());list.forEach(e=>{if(!XM.includes(e))XM.push(e)});
-      const h=blk.querySelector(":scope > h3");
-      const btn=document.createElement("button");btn.className="xm-line";btn.dataset.xmopen="1";btn.setAttribute("aria-haspopup","dialog");
-      btn.innerHTML=TREE+'<span><b>Christmas markets</b><br><span class="xs">'+list.length+' open · go any day</span></span><span class="xa">›</span>';
-      if(h)h.after(btn);else blk.prepend(btn)});
+      /* owner, 15 Dec: only what is on right now; one line per thing, named after it ("Christmas markets") */
+      const onNow=e=>e.day<=TODAY&&(e.dayEnd||e.day)>=TODAY&&(typeof inCity!=="function"||inCity(e))&&!(typeof hidden!=="undefined"&&hidden.has(e.id))&&!e.folded;
+      const mk=EVENTS.filter(e=>isX(e)&&e.dayEnd&&onNow(e)),ss=EVENTS.filter(e=>isS(e)&&onNow(e));
+      rows.forEach(a=>{const e=ev(a.id.slice(3));if(e&&onNow(e)&&!mk.includes(e))mk.push(e)});
+      if(!mk.length&&!ss.length)return;
+      rows.forEach(a=>{const e=ev(a.id.slice(3));if(e&&onNow(e))a.remove()});
+      const groups=[];if(mk.length)groups.push({t:"Christmas markets",ic:TREE,l:mk,sub:mk.length+" open · go any day"});
+      const byN={};ss.forEach(e=>{const n=String(e.titleEn||e.title).split(/ [—–-] /)[0];(byN[n]=byN[n]||[]).push(e)});
+      Object.keys(byN).forEach(n=>groups.push({t:n,ic:STAR,l:byN[n],sub:byN[n].length>1?byN[n].length+" events":(byN[n][0].dayEnd&&byN[n][0].dayEnd!==byN[n][0].day?"Until "+dl(byN[n][0].dayEnd):"Today")}));
+      const h=blk.querySelector(":scope > h3");let at=h;
+      groups.forEach(g=>{g.l.forEach(e=>{if(!XM.includes(e))XM.push(e)});const k="g"+(GR.length);GR.push(g);
+        const btn=document.createElement("button");btn.className="xm-line";btn.dataset.xmopen=k;btn.setAttribute("aria-haspopup","dialog");
+        btn.innerHTML=g.ic+'<span><b>'+esc2(g.t)+'</b><br><span class="xs">'+g.sub+'</span></span><span class="xa">›</span>';
+        if(at)at.after(btn);else blk.prepend(btn);at=btn});
+    });
     /* the same thing listed again on single days ("Noël au quai" under Wed, Fri, Sun) goes, but only when it is
        the same place and the day falls inside the multi-day run (review: same title elsewhere is another event) */
+    /* owner, 15 Dec: what is in the line is not repeated under every single day */
+    const inLine=new Set(XM.map(e=>e.id)),lineT=new Set(XM.map(e=>fold(String(e.title).split(/ [—–-] /)[0])));
+    document.querySelectorAll("#agenda .day:not(.allwe) article.ev").forEach(a=>{const e=ev(a.id.slice(3));if(!e||ui.open.has(e.id))return;
+      if(inLine.has(e.id)||(e.rep&&inLine.has(e.rep))||((isX(e)||isS(e))&&lineT.has(fold(String(e.title).split(/ [—–-] /)[0]))))a.remove()});
     const multi=[...document.querySelectorAll("#agenda .day.allwe > article.ev")].map(a=>ev(a.id.slice(3))).filter(Boolean).concat(XM);
     if(!multi.length)return;
     const pl=e=>fold(String(e.place||"").split(",")[0]);
@@ -5257,15 +5275,29 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
       const t=fold(String(e.title).split(/ [—–-] /)[0]),p=pl(e);
       if(keys.some(k=>(!k.c||!e.city||k.c===e.city)&&e.day>=k.a&&e.day<=k.b&&(t===k.t||(t.length>=8&&(k.t.startsWith(t)||t.startsWith(k.t))))&&(!k.p||!p||k.p===p||k.p.includes(p)||p.includes(k.p))))a.remove()});
   }
-  function openXm(){
-    const L=XM.slice().sort((a,b)=>String(a.title).localeCompare(String(b.title)));
-    sheet("xm","Christmas markets","Open on several days: go whenever suits you.",'<ul>'+L.map(e=>{const end=e.dayEnd||e.end||"";
+  function openXm(k){const g=GR.find((x,i)=>"g"+i===k)||GR[0];if(!g)return;lastK=k;
+    const L=g.l.slice().sort((a,b)=>a.day.localeCompare(b.day)||String(a.title).localeCompare(String(b.title)));
+    sheet("xm",esc2(g.t),g.ic===TREE?"Open on several days: go whenever suits you.":"",'<ul>'+L.map(e=>{const end=e.dayEnd||e.end||"";
       const q=encodeURIComponent((e.mapq||e.place||e.title));
-      return '<li><b>'+esc2(e.titleEn||e.title)+'</b><div class="m">'+(end?'Until '+dl(end.slice(0,10)):esc2(e.when||""))+(e.place?' · '+esc2(String(e.place).split(",")[0]):'')+'</div>'+(e.desc?'<div class="d">'+esc2(e.desc)+'</div>':'')+
-        '<div class="b25ac">'+(e.url?'<a href="'+esc2(e.url)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Map ↗</a><button data-xmgo="'+esc2(e.id)+'">Show in Explore</button></div></li>'}).join("")+'</ul>')}
+      return '<li><b>'+esc2(e.titleEn||e.title)+'</b><div class="m">'+(isS(e)?(e.dayEnd&&e.dayEnd!==e.day?dl(e.day)+' – '+dl(e.dayEnd):dl(e.day))+(typeof startTime==='function'&&startTime(e)&&startTime(e)!=='00:00'?' · '+esc2(startTime(e)):''):end?'Until '+dl(end.slice(0,10)):esc2(e.when||""))+(e.place?' · '+esc2(String(e.place).split(",")[0]):'')+'</div>'+(e.desc?'<div class="d">'+esc2(e.desc)+'</div>':'')+
+        '<div class="b25ac">'+(e.url?'<a href="'+esc2(e.url)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Map ↗</a><button data-xmmore="'+esc2(e.id)+'" aria-expanded="false">Show more</button></div></li>'}).join("")+'</ul>')}
+  /* "Show more" (owner, 15 Dec): the event opens right here, as it would in Explore, with I'm going, calendar,
+     share; it does not jump into Explore. The window keeps its own open set, so the line itself is untouched. */
+  const SHEETOPEN=new Set();let lastK="g0";
+  if(typeof isOpen==="function"){const _io=isOpen;isOpen=function(e){return !!(e&&SHEETOPEN.has(e.id))||_io(e)}}
+  function full(li,id){const e=ev(id);if(!e)return;SHEETOPEN.add(id);
+    const P=(typeof PERIODS!=="undefined"&&PERIODS.find(x=>x.id===e.p))||{id:e.p};
+    li.innerHTML='<div class="xm-full">'+evHTML(e,P)+'</div><div class="b25ac"><button data-xmless="'+esc2(id)+'" aria-expanded="true">Show less</button></div>';
+    li.dataset.full=id;const b=li.querySelector("[data-xmless]");if(b)b.focus()}
+  document.addEventListener("click",e=>{const sh=document.getElementById("b25sheet");if(!sh||!sh.contains(e.target))return;
+    const m=e.target.closest("[data-xmmore]");if(m){full(m.closest("li"),m.dataset.xmmore);return}
+    const l=e.target.closest("[data-xmless]");if(l){SHEETOPEN.delete(l.dataset.xmless);openXm(lastK);return}
+    const li=e.target.closest("li[data-full]");if(!li||e.target.closest("a[href]"))return;
+    if(e.target.closest("[data-toggle]")){e.preventDefault();SHEETOPEN.delete(li.dataset.full);openXm(lastK);return}
+    /* I'm going, hide, notes…: the app's own handler, then this card is redrawn */
+    try{onAgendaClick(e)}catch(x){console.error(x)}const id=li.dataset.full;setTimeout(()=>{if(li.isConnected)full(li,id)},60)});
   document.addEventListener("click",e=>{
-    if(e.target.closest("[data-xmopen]")){openXm();return}
-    const g=e.target.closest("[data-xmgo]");if(g){const id=g.dataset.xmgo;close();ui.open.add(id);render();const el=document.getElementById("ev-"+id);if(el){el.scrollIntoView({block:"center"});try{el.focus({preventScroll:true})}catch(x){}}}
+    const xo=e.target.closest("[data-xmopen]");if(xo){openXm(xo.dataset.xmopen);return}
   });
   const _r=render;render=function(){const r=_r.apply(this,arguments);try{xmas()}catch(e){console.error(e)}return r};
 
