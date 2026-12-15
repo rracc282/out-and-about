@@ -4989,53 +4989,147 @@ body:not([data-view="this"]):not([data-view="next"]) #exchips,body:not([data-vie
 })();
 </script>
 <script>
-/* ---------- Batch 22 (15 Dec): 4-screen tour of the tabs, once, right after the setup is confirmed ---------- */
+/* ---------- Batch 23 (15 Dec): step-by-step spotlight tour, 5 tabs, right after the setup ----------
+   Each step opens its tab, scrolls to the top, lights up ONE element (the rest is dimmed) and places the text
+   card where it doesn't cover it. Replaces the 4-screen card tour of batch 22. Replay: Settings → Take the tour again. */
 (function(){
-  const TOUR_V="1",KEY="oa-tour-v";
+  const TOUR_V="2",KEY="oa-tour-v";
   const seen=()=>{try{return localStorage.getItem(KEY)===TOUR_V}catch(e){return true}};
-  const L=a=>'<ul class="tlist">'+a.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
-  const STEPS=[
-    {tabs:["plan"],t:"Plan",b:"<p>Ready-made plans, already matched to your preferences.</p>"+L(["Switch between <b>Weekend</b> and <b>Weekday evenings</b> at the top.","Swipe sideways to see other options for each time slot.","Tap <b>I'm going</b> to keep one, <b>Not for me</b> to hide it. <b>My preferences</b> changes who you go with and what you like."])},
-    {tabs:["this","big"],t:"Explore & Culture",b:"<p><b>Explore</b> shows everything on this week and next, not only your picks.</p>"+L(["Filter by topic, e.g. <b>Board games &amp; quizzes</b> or <b>Meeting people</b>, or switch to <b>Everything</b>.","<b>More filters</b>: free only, dog friendly, nearby. Or search for anything.","<b>Culture</b>: concerts and theatre to book ahead, cinema times by language, exhibitions."])},
-    {tabs:["trips"],t:"Trips & hikes",b:"<p>Ideas for a whole day out, by train.</p>"+L(["<b>Day trips</b>, ranked for this or next weekend: travel time, cost, what's on and a plan for the day.","<b>Hikes</b>: easy routes with a map and a GPX file.","<b>Skiing</b>: areas within 90 minutes, with day pass, level, season and rental."])},
-    {tabs:["plans"],extra:"#acctbtn",t:"My plans & settings",b:"<p>Everything you're going to, in date order, with the next one at the top.</p>"+L(["<b>Add to calendar</b>, <b>Share</b> with friends, or <b>Remove</b> a plan.","Got an invite? Tap <b>Paste a friend's invite</b> to add it.","<b>⚙</b> Settings: preferences, city, colours and reminders."])}];
-  const st=document.createElement("style");st.id="b22css";
-  st.textContent="#oatour{position:fixed;inset:0;z-index:990;background:rgba(10,20,30,.5)}"+
-   "body.touring nav.tabs{z-index:995!important;pointer-events:none}body.touring nav.tabs>*{opacity:.4;transition:opacity .2s}"+
-   "body.touring nav.tabs>.tour-hl{opacity:1}"+
-   ".tour-hl{position:relative;z-index:996}.tour-ring{box-shadow:0 0 0 3px var(--p),0 0 0 7px rgba(255,255,255,.85)!important;border-radius:50%}"+"nav.tabs>.tour-ring{box-shadow:inset 0 0 0 2.5px var(--p)!important;border-radius:14px;background:color-mix(in srgb,var(--p) 12%,transparent)!important}"+
-   "#oatour .tcard{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--surface,#fff);color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}"+
-   "#oatour .tcard h2{margin:0 0 6px;font-size:20px}#oatour .tcard p{margin:0 0 14px;line-height:1.45;font-size:15px}"+
-   "#oatour .tbody p{margin:0 0 8px}#oatour .tlist{margin:0 0 14px;padding:0 0 0 18px;font-size:14.5px;line-height:1.42}#oatour .tlist li{margin:0 0 5px}#oatour .tlist li::marker{color:var(--p)}"+"#oatour .tcard{max-height:calc(100vh - 120px);overflow:auto}"+"#oatour .tnav{display:flex;align-items:center;gap:8px}#oatour .tdots{flex:1;display:flex;gap:6px;align-items:center}"+
-   "#oatour .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#oatour .tdots i.on{width:18px;border-radius:4px;background:var(--p)}"+
+  const ST=[
+    {sec:"Plan",tab:"plan",el:"#planview .pl-ctx",t:"Weekend or weekday evenings",b:"Your plans are already matched to your preferences. Switch here between the <b>Weekend</b> and <b>Weekday evenings</b>."},
+    {sec:"Plan",tab:"plan",el:"#planview .pl-rail",t:"Swipe for more options",b:"Each time slot has a few options picked for you. <b>Swipe sideways</b> to see the others."},
+    {sec:"Plan",tab:"plan",el:"#planview .pl-acts",t:"Keep it or skip it",b:"<b>I'm going</b> adds it to My plans, <b>Next ›</b> shows another option, <b>Not for me</b> hides it."},
+    {sec:"Plan",tab:"plan",el:"#planview .pl-tune",t:"Your preferences",b:"Change who you go out with, your interests, budget and the rest any time."},
+    {sec:"Explore",tab:"this",el:".exseg",t:"Everything that's on",b:"Explore lists <b>everything</b> this week or next, day by day, not only your picks."},
+    {sec:"Explore",tab:"this",el:"#exchips",t:"Pick a topic",b:"Stay on <b>My interests</b>, switch to <b>Everything</b>, or open <b>Topics</b> for things like Board games &amp; quizzes or Meeting people."},
+    {sec:"Explore",tab:"this",el:".searchrow",t:"Search and filters",b:"Search for anything, ☂ shows rainproof events only, 🎲 picks one for you, and <b>More filters</b> has free only, dog friendly and nearby."},
+    {sec:"Culture",tab:"big",el:"#agenda>.seg3",t:"Three kinds of culture",b:"<b>Concerts &amp; theatre</b>, <b>Cinema</b> (show times, with a language filter) and <b>Exhibitions</b>."},
+    {sec:"Culture",tab:"big",el:"#agenda .bk",max:210,t:"Book ahead",b:"Big concerts and shows up to a year out, with the ticket link, so you can book before they sell out."},
+    {sec:"Trips & hikes",tab:"trips",el:"#trips .tseg",t:"Day trips, hikes, skiing",b:"Whole days out by train: <b>Day trips</b>, easy <b>Hikes</b> with a map and GPX, and <b>Skiing</b> within 90 minutes."},
+    {sec:"Trips & hikes",tab:"trips",el:"#trips .tripgrid>*",t:"Open a trip",b:"Train time and cost, what's on there that day, and a plan you can add to My plans with a date."},
+    {sec:"My plans",tab:"plans",el:"#myplans",max:300,t:"My plans",b:"Everything you're going to, the next one first. From each plan: <b>Add to calendar</b>, <b>Share</b> with friends, or <b>Remove</b>. Got an invite? <b>Paste a friend's invite</b>."},
+    {sec:"My plans",tab:"plans",el:"#acctbtn",t:"Settings",b:"Preferences, city, colours, reminders, and this tour again if you need it."}];
+  const SECS=[...new Set(ST.map(x=>x.sec))];
+  const st=document.createElement("style");st.id="b23css";
+  st.textContent="#oatour{position:fixed;inset:0;z-index:990}#oatour .tblock{position:fixed;inset:0}"+
+   "#oatour .tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--p),0 0 0 9999px rgba(10,20,30,.58);pointer-events:none;transition:all .25s ease}"+
+   "body.touring nav.tabs{z-index:995!important;pointer-events:none}body.touring nav.tabs>*{opacity:.35}body.touring nav.tabs>.tour-on{opacity:1}"+
+   "#oatour .tcard{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--surface,#fff);color:var(--ink);border-radius:18px;padding:16px 18px 12px;box-shadow:0 12px 40px rgba(0,0,0,.3)}"+
+   "#oatour .tsec{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--p);margin:0 0 4px}"+
+   "#oatour .tcard h2{margin:0 0 6px;font-size:19px}#oatour .tcard p{margin:0 0 12px;line-height:1.45;font-size:15px}"+
+   "#oatour .tnav{display:flex;align-items:center;gap:8px}#oatour .tdots{flex:1;display:flex;gap:5px;align-items:center}"+
+   "#oatour .tdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}#oatour .tdots i.on{width:16px;border-radius:4px;background:var(--p)}#oatour .tdots i.done{background:var(--p);opacity:.45}"+
    "#oatour button{font:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}"+
    "#oatour button.tnext{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}#oatour button.tskip{border:0;background:none;color:var(--muted);padding:0 6px}"+
-   "@media (prefers-reduced-motion:no-preference){#oatour .tcard{animation:tUp .25s ease-out}}@keyframes tUp{from{transform:translateY(12px);opacity:0}}";
+   "@media (prefers-reduced-motion:reduce){#oatour .tspot{transition:none}}";
   document.head.appendChild(st);
-  let i=0,box=null;
+  let i=0,box=null,raf=0;
   const navEl=k=>k==="plans"?document.getElementById("tabplans"):document.querySelector('nav.tabs [data-tab="'+k+'"]');
-  function clear(){document.querySelectorAll(".tour-hl,.tour-ring").forEach(e=>e.classList.remove("tour-hl","tour-ring"))}
-  function show(){clear();const S_=STEPS[i];
-    const first=S_.tabs[0]==="plans"?"plan":S_.tabs[0];{const b=navEl(first);if(b&&b.getAttribute("aria-selected")!=="true")try{b.click()}catch(e){}}
-    S_.tabs.forEach(k=>{const e=navEl(k);if(e)e.classList.add("tour-hl","tour-ring")});
-    if(S_.extra){const e=document.querySelector(S_.extra);if(e)e.classList.add("tour-hl","tour-ring")}
-    const nav=document.querySelector("nav.tabs"),nh=nav?nav.getBoundingClientRect().height:70;
-    box.innerHTML='<div class="tcard" role="dialog" aria-modal="true" aria-labelledby="ttl" style="bottom:'+Math.round(nh+14)+'px">'+
-      '<h2 id="ttl">'+S_.t+'</h2><div class="tbody">'+S_.b+'</div><div class="tnav"><div class="tdots" aria-label="Step '+(i+1)+' of '+STEPS.length+'">'+STEPS.map((_,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join("")+'</div>'+
+  const plansOpen=()=>document.body.dataset.view==="plans"||!!(document.getElementById("tabplans")||{}).getAttribute&&document.getElementById("tabplans").getAttribute("aria-pressed")==="true";
+  function goTab(k){
+    if(k==="plans"){if(!plansOpen())try{openPlans(true)}catch(e){try{document.getElementById("tabplans").click()}catch(x){}}}
+    else{if(plansOpen())try{openPlans(false)}catch(e){}const b=navEl(k);if(b&&b.getAttribute("aria-selected")!=="true")try{b.click()}catch(e){}}
+    try{window.scrollTo(0,0)}catch(e){};document.querySelectorAll("#trips,#planview,#agenda").forEach(()=>{});}
+  function target(){const s=ST[i];const all=[...document.querySelectorAll(s.el)].filter(e=>e.offsetParent||e.getClientRects().length);return all[0]||null}
+  function place(){if(!box)return;const s=ST[i],e=target(),spot=box.querySelector(".tspot"),card=box.querySelector(".tcard");if(!card)return;
+    const nav=document.querySelector("nav.tabs"),nh=nav?nav.getBoundingClientRect().height:70,H=innerHeight;
+    let r=e?e.getBoundingClientRect():null;
+    if(r&&s.max&&r.height>s.max)r={top:r.top,left:r.left,width:r.width,height:s.max,bottom:r.top+s.max};
+    const ch=card.offsetHeight;
+    /* a tall target (a card rail, the plans list) is lit only as far as fits above the card */
+    const fitH=t=>{if(!t)return t;const room=H-nh-14-ch-12-Math.max(t.top,8);if(t.height>room&&room>=90)return {top:t.top,left:t.left,width:t.width,height:room,bottom:t.top+room};return t};
+    r=fitH(r);
+    /* card at the bottom by default; if it would cover the target, scroll the page or put the card on top */
+    const clamp=t=>(t&&s.max&&t.height>s.max)?{top:t.top,left:t.left,width:t.width,height:s.max,bottom:t.top+s.max}:t;
+    let bottomTop=H-nh-14-ch;
+    /* if the card would cover the target, scroll the target up (as far as the page allows), then trim it to fit */
+    if(r&&r.bottom+12>bottomTop){const want=Math.min(r.bottom+12-bottomTop,r.top-12),maxS=document.scrollingElement.scrollHeight-H-scrollY,d=Math.min(want,maxS);
+      if(d>0){window.scrollBy(0,d);r=clamp(e.getBoundingClientRect())}}
+    r=fitH(r);
+    const onTop=r&&r.bottom+12>H-nh-14-ch&&r.top>ch+24;
+    card.style.top=onTop?(Math.max(12,r.top-ch-14))+"px":"auto";card.style.bottom=onTop?"auto":Math.round(nh+14)+"px";
+    if(r){const pad=6;spot.style.display="block";spot.style.top=(r.top-pad)+"px";spot.style.left=Math.max(4,r.left-pad)+"px";
+      spot.style.width=Math.min(innerWidth-8-Math.max(4,r.left-pad),r.width+pad*2)+"px";spot.style.height=(r.height+pad*2)+"px"}
+    else{spot.style.display="block";spot.style.top="-20px";spot.style.left="-20px";spot.style.width="0";spot.style.height="0"}}
+  function show(){const s=ST[i];goTab(s.tab);
+    document.querySelectorAll("nav.tabs .tour-on").forEach(e=>e.classList.remove("tour-on"));const nb=navEl(s.tab);if(nb)nb.classList.add("tour-on");
+    const k=SECS.indexOf(s.sec),inSec=ST.filter(x=>x.sec===s.sec),n=inSec.indexOf(s)+1;
+    box.innerHTML='<div class="tblock"></div><div class="tspot"></div><div class="tcard" role="dialog" aria-modal="true" aria-labelledby="ttl">'+
+      '<p class="tsec">'+s.sec+(inSec.length>1?' · '+n+' of '+inSec.length:'')+'</p><h2 id="ttl">'+s.t+'</h2><p>'+s.b+'</p>'+
+      '<div class="tnav"><div class="tdots" aria-label="Part '+(k+1)+' of '+SECS.length+'">'+SECS.map((_,j)=>'<i class="'+(j===k?'on':j<k?'done':'')+'"></i>').join("")+'</div>'+
       (i===0?'<button class="tskip" data-tskip>Skip</button>':'<button data-tback>Back</button>')+
-      '<button class="tnext" data-tnext>'+(i===STEPS.length-1?'Done':'Next')+'</button></div></div>';
-    const n=box.querySelector("[data-tnext]");if(n)try{n.focus({preventScroll:true})}catch(e){}}
-  function end(){clear();if(box)box.remove();box=null;document.body.classList.remove("touring");try{localStorage.setItem(KEY,TOUR_V)}catch(e){}
-    const p=navEl("plan");if(p&&p.getAttribute("aria-selected")!=="true")try{p.click()}catch(e){}}
-  function start(){if(box||seen()||document.getElementById("onb"))return;i=0;box=document.createElement("div");box.id="oatour";document.body.appendChild(box);document.body.classList.add("touring");
-    box.addEventListener("click",ev=>{if(ev.target.closest("[data-tnext]")){if(i<STEPS.length-1){i++;show()}else end()}
+      '<button class="tnext" data-tnext>'+(i===ST.length-1?'Done':'Next')+'</button></div></div>';
+    /* wait for the tab to render, then light up */
+    cancelAnimationFrame(raf);setTimeout(()=>{place();setTimeout(place,180)},60);
+    const n2=box.querySelector("[data-tnext]");if(n2)try{n2.focus({preventScroll:true})}catch(e){}}
+  function end(){if(box)box.remove();box=null;document.body.classList.remove("touring");document.querySelectorAll("nav.tabs .tour-on").forEach(e=>e.classList.remove("tour-on"));
+    try{localStorage.setItem(KEY,TOUR_V)}catch(e){}if(plansOpen())try{openPlans(false)}catch(e){}
+    const p=navEl("plan");if(p&&p.getAttribute("aria-selected")!=="true")try{p.click()}catch(e){}try{window.scrollTo(0,0)}catch(e){}}
+  function start(force){if(box||(!force&&seen())||document.getElementById("onb"))return;i=0;box=document.createElement("div");box.id="oatour";document.body.appendChild(box);document.body.classList.add("touring");
+    box.addEventListener("click",ev=>{if(ev.target.closest("[data-tnext]")){if(i<ST.length-1){i++;show()}else end()}
       else if(ev.target.closest("[data-tback]")){if(i>0){i--;show()}}else if(ev.target.closest("[data-tskip]"))end()});
     show()}
   document.addEventListener("keydown",ev=>{if(box&&ev.key==="Escape")end()});
-  window.OA_TOUR={start:()=>{try{localStorage.removeItem(KEY)}catch(e){}start()}};
+  addEventListener("resize",()=>{if(box)place()});
+  window.OA_TOUR={start:()=>start(true)};
+  /* Settings: replay link under "My preferences" */
+  function addReplay(){const pb=document.getElementById("prefsbtn");if(!pb||document.getElementById("tourbtn"))return;
+    const b=document.createElement("button");b.className="aclear";b.id="tourbtn";b.type="button";b.style.margin="2px 0 4px";b.textContent="Take the tour again";
+    pb.insertAdjacentElement("afterend",b);
+    b.addEventListener("click",()=>{const ap=document.getElementById("acctpanel"),ab=document.getElementById("acctbtn");if(ap)ap.hidden=true;if(ab)ab.setAttribute("aria-expanded","false");setTimeout(()=>start(true),150)})}
+  addReplay();
   /* start once the setup window closes after it was confirmed */
   if(typeof markPrefs==="function"){const _m=markPrefs;markPrefs=function(){_m.apply(this,arguments);window.__tourNext=true}}
-  new MutationObserver(()=>{if(window.__tourNext&&!document.getElementById("onb")){window.__tourNext=false;setTimeout(start,350)}}).observe(document.body,{childList:true});
+  new MutationObserver(()=>{if(window.__tourNext&&!document.getElementById("onb")){window.__tourNext=false;setTimeout(()=>start(false),350)}}).observe(document.body,{childList:true});
+})();
+</script>
+<script>
+/* ---------- Batch 23 (15 Dec): Explore topics in one "Topics ▾" chip + sheet (no sideways scrolling) ---------- */
+(function(){
+  const GN={cul:"Culture",ppl:"People",out:"Going out",act:"Active & creative"};
+  const st=document.createElement("style");st.id="b23tcss";
+  st.textContent="#exchips>[data-excat]{display:none!important}#exchips{overflow:visible!important;flex-wrap:nowrap}"+
+   "@media (max-width:374px){#exchips{gap:6px!important}#exchips>.ex-sep{display:none!important}#exchips>button{padding:0 11px!important;font-size:13.5px!important}#exchips .ex-topics>svg:first-child{display:none}}#exchips .ex-topics{gap:6px!important;padding:0 12px 0 14px!important;flex:0 1 auto!important;min-width:0}#exchips .ex-topics>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:128px}#exchips>.ex-mode{flex:0 0 auto}#exchips .ex-topics svg{width:16px!important;height:16px!important;flex:0 0 16px!important}"+
+   "#extopics{position:fixed;inset:0;z-index:980;background:rgba(10,20,30,.5);display:flex;align-items:flex-end;justify-content:center}"+
+   "#extopics .ts{background:var(--surface,#fff);color:var(--ink);width:100%;max-width:560px;max-height:82vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}"+
+   "#extopics .tsh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}#extopics h2{margin:0;font-size:19px}"+
+   "#extopics .tsg{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}"+
+   "#extopics .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}"+
+   "#extopics .tgrid button{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff);color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left;line-height:1.25;cursor:pointer}"+
+   "#extopics .tgrid button svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}"+
+   "#extopics .tgrid button.g-cul svg{color:var(--t-cul)}#extopics .tgrid button.g-ppl svg{color:var(--t-ppl)}#extopics .tgrid button.g-out svg{color:var(--t-out)}#extopics .tgrid button.g-act svg{color:var(--t-act)}"+
+   "#extopics .tgrid button[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:#fff}#extopics .tgrid button[aria-pressed=true] svg{color:#fff!important}"+
+   "#extopics .tfoot{display:flex;gap:8px;margin-top:16px}#extopics .tfoot button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}"+
+   "#extopics .tfoot .tdone{background:var(--p);border-color:var(--p);color:#fff}#extopics .tx{border:0;background:none;font-size:22px;line-height:1;min-width:44px;min-height:44px;color:var(--muted);cursor:pointer}";
+  document.head.appendChild(st);
+  const CHEV="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='m6 9 6 6 6-6'/></svg>";
+  const TAG="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 6h16M4 12h10M4 18h6'/></svg>";
+  function cats(){const c=document.getElementById("exchips");return c?[...c.querySelectorAll("[data-excat]")]:[]}
+  function label(){const on=cats().filter(b=>b.getAttribute("aria-pressed")==="true");
+    if(!on.length)return ["Topics",false];if(on.length===1)return [on[0].textContent.trim(),true];return ["Topics · "+on.length,true]}
+  function sync(){const c=document.getElementById("exchips");if(!c)return;let t=c.querySelector(".ex-topics");
+    if(!t){t=document.createElement("button");t.type="button";t.className="ex-topics";t.setAttribute("aria-haspopup","dialog");const sep=c.querySelector(".ex-sep");(sep||c.lastChild)&&c.insertBefore(t,sep?sep.nextSibling:null)}
+    const [l,on]=label();const want=TAG+'<span>'+l.replace(/[<&]/g,m=>m==="<"?"&lt;":"&amp;")+'</span>'+CHEV;
+    if(t.dataset.l!==l){t.dataset.l=l;t.innerHTML=want}t.setAttribute("aria-pressed",String(on));t.setAttribute("aria-expanded",String(!!document.getElementById("extopics")));
+    paintSheet()}
+  function paintSheet(){const sh=document.getElementById("extopics");if(!sh)return;const g=sh.querySelector(".tbody");if(!g)return;
+    const by={};cats().forEach(b=>{const k=(/g-(\w+)/.exec(b.className)||[])[1]||"cul";(by[k]=by[k]||[]).push(b)});
+    g.innerHTML=Object.keys(GN).filter(k=>by[k]).map(k=>'<p class="tsg">'+GN[k]+'</p><div class="tgrid">'+by[k].map(b=>b.outerHTML).join("")+'</div>').join("")}
+  function open(){if(document.getElementById("extopics"))return;const d=document.createElement("div");d.id="extopics";
+    d.innerHTML='<div class="ts" role="dialog" aria-modal="true" aria-labelledby="tsh"><div class="tsh"><h2 id="tsh">Topics</h2><button class="tx" data-tclose aria-label="Close">×</button></div>'+
+      '<p style="margin:0;color:var(--muted);font-size:14px">Pick one or more. Explore then shows only those.</p><div class="tbody"></div>'+
+      '<div class="tfoot"><button data-tclear>Back to my interests</button><button class="tdone" data-tclose>Done</button></div></div>';
+    document.body.appendChild(d);paintSheet();sync();
+    d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-tclose]")){close();return}
+      if(ev.target.closest("[data-tclear]")){const m=document.querySelector('#exchips [data-exmode="mine"]');if(m)m.click();setTimeout(sync,0);return}
+      if(ev.target.closest("[data-excat]"))setTimeout(sync,0)});
+    const f=d.querySelector("[data-excat]");if(f)try{f.focus({preventScroll:true})}catch(e){}}
+  function close(){const d=document.getElementById("extopics");if(d)d.remove();sync();const t=document.querySelector("#exchips .ex-topics");if(t)try{t.focus({preventScroll:true})}catch(e){}}
+  document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("#exchips .ex-topics")){ev.preventDefault();open()}});
+  document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&document.getElementById("extopics"))close()});
+  /* the chips row is rebuilt by render(); keep the Topics chip in it */
+  new MutationObserver(()=>{const c=document.getElementById("exchips");if(c&&(!c.querySelector(".ex-topics")||c.querySelector(".ex-topics").dataset.l!==label()[0]))sync()}).observe(document.body,{childList:true,subtree:true});
+  sync();
 })();
 </script>
 </body></html>
