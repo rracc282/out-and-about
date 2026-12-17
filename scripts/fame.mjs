@@ -26,7 +26,7 @@ const MAX_LOOKUPS = 450;
 export const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").replace(/^the /, "").trim();
 
 /* not the real act, or not a concert at all */
-const TRIBUTE = /\btribute\b|\bhommage\b|\ba night of\b|\bthe music of\b|\bplays? (?:the )?(?:music|songs|hits)\b|\bsongs? of\b|mania\b|artig\b|\bfactory\b|\bbest of\b|\bvoix pour\b|\bexperience\b|\bcelebrat|\bthe (?:story|legend) of\b|\bforever\b.*\b(?:queen|abba|beatles|elvis|michael)|\bcover ?band\b|\brevival\b|\bdays in a life\b|\bcrazy diamond\b|\bdark side of the moon\b|\btrue collins\b/i;
+const TRIBUTE = /\btribute\b|\bhommage\b|\ba night of\b|\bthe music of\b|\bplays? (?:the )?(?:music|songs|hits)\b|\bsongs? of\b|mania\b|artig\b|\bfactory\b|\bbest of\b|\bvoix pour\b|\bexperience\b|\bcelebrat|\bthe (?:story|legend) of\b|\bforever\b.*\b(?:queen|abba|beatles|elvis|michael)|\bcover ?band\b|\bby [A-Z][a-z]+ [A-Z]|\bstahlzeit\b|\brevival\b|\bdays in a life\b|\bcrazy diamond\b|\bdark side of the moon\b|\btrue collins\b/i;
 /* acts that no longer tour: a show under their name is a tribute */
 const GONE = /^(?:the )?(?:abba gold|g[ée]n[ée]ration c[ée]line|pink floyd|queen|abba|beatles|johnny hallyday|michael jackson|elvis(?: presley)?|nirvana|led zeppelin|dire straits|the doors|doors|whitney houston|prince|david bowie|amy winehouse|tina turner|freddie mercury|bob marley|frank sinatra|ennio morricone|daft punk|c[ée]line dion|zzz)\b/i;
 const FRANCHISE = /\b(?:star wars|game of thrones|house of the dragon|harry potter|lord of the rings|hobbit|pirates of the caribbean|marvel|pixar|disney|jurassic|james bond|007|studio ghibli|ghibli|outlander|zelda|final fantasy|demon hunters)\b/i;
@@ -165,11 +165,13 @@ export async function rateActs(events, { today, report, isConcert }) {
     let t = tierOf(rec);
     /* not rated tonight (lookup cap reached, or both services down): never dropped for it; the hall decides
        if it can, otherwise the act waits as "unrated" (shown with the known acts) until a later night rates it */
-    if (t == null && !tried) { stats.unrated = (stats.unrated || 0) + 1; e.tier = ARENA.test(place) ? 1 : OPERA.test(place) ? 2 : null; if (e.tier) stats[e.tier]++; continue; }
-    if (t == null) { stats.notFound++; t = ARENA.test(place) ? 1 : OPERA.test(place) ? 2 : 3; if (t < 3) stats.byHall++; }
+    if (t == null && !tried) { stats.unrated = (stats.unrated || 0) + 1; e.tier = ARENA.test(place) || OPERA.test(place) ? 2 : null; if (e.tier) stats[e.tier]++; continue; }
+    if (t == null) { stats.notFound++; t = ARENA.test(place) || OPERA.test(place) ? 2 : 3; if (t < 3) stats.byHall++; }
     /* filling an arena says more than the numbers; but an act almost nobody follows (a tribute under a pun name,
        "Goldmen") does not become known by booking a big room */
-    else if (t > 1 && ARENA.test(place) && ((rec.d || 0) >= 1000 || (rec.w || 0) >= 500)) t = t - 1;
+    /* owner, 15 Dec ("a lot of unknown crap" in Zurich): a big room alone never makes a big name; it can only lift
+       a smaller act to "known" */
+    else if (t === 3 && ARENA.test(place) && ((rec.d || 0) >= 1000 || (rec.w || 0) >= 500)) t = 2;
     else if (t === 1 && SMALL.test(place)) t = 2;
     e.tier = t; if (rec) { if (rec.d) e.fans = rec.d; if (rec.w) e.wiki = rec.w; e.act = used; }
     stats[t]++;
