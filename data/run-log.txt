@@ -1,1 +1,10 @@
 2026-12-17T05:48:35Z started
+step 0 ok (add_repo tool not offered; repo already present, pulled main)
+step 1 ok
+step 2 ok (14 searches/fetches; 1 add — most watch-list items already in auto.json or outside the window)
+step 3 ok
+step 4 ok
+step 5 ok
+step 6 ok
+step 7 ok
+Watch-list items added this week: Réveillon au bord de l'eau (Geneva New Year's Eve). Checked, not added: Geneva Lux (starts 15 Jan), Illuminarium (already in auto as Connecting Festive Moments), Theater 11, Grand Théâtre, Théâtre du Léman, English comedy (already in auto).
