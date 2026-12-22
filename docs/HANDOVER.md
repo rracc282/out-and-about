@@ -580,3 +580,6 @@ Also in this batch (after the first notes above):
 - Map view: mockup rejected (drawn map); owner wants a real map (OpenStreetMap preferred) or none. Next session.
 - First branch run: Social Circle 35, Comedy Kiss 24, Volkshaus 79, Tonhalle 103 (12 pages), Eventfrog Winterthur 536,
   new Meetup groups 8–20 each (zuri-expats 0). zurich-openair site fetch fails (network) — harmless.
+
+## Batch 27 (22 Dec)
+- Skiing (Geneva): added Les Contamines–Hauteluce at the owner's request although it is about 2 h by public transport (about 1h15 by car); its card says so. €55.80 day pass 2026-27. sw.js oa-v119.
