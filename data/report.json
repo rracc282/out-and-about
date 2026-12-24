@@ -4,23 +4,7 @@
    "url": "https://eventfrog.ch/de/events/zuerich.html",
    "status": 200,
    "bytes": 641261,
-   "found": 601,
-   "followed": 40,
-   "markers": ""
-  },
-  {
-   "url": "https://eventfrog.ch/en/events/ch/geneve/comedy-cabaret.html",
-   "status": 200,
-   "bytes": 625972,
-   "found": 562,
-   "followed": 40,
-   "markers": ""
-  },
-  {
-   "url": "https://eventfrog.ch/en/events/ch/geneve/markets.html",
-   "status": 200,
-   "bytes": 625902,
-   "found": 562,
+   "found": 603,
    "followed": 40,
    "markers": ""
   },
@@ -28,8 +12,24 @@
    "url": "https://www.eventfrog.ch/de/events/winterthur.html",
    "status": 200,
    "bytes": 629852,
-   "found": 561,
+   "found": 547,
+   "followed": 32,
+   "markers": ""
+  },
+  {
+   "url": "https://eventfrog.ch/en/events/ch/geneve/comedy-cabaret.html",
+   "status": 200,
+   "bytes": 626264,
+   "found": 493,
    "followed": 40,
+   "markers": ""
+  },
+  {
+   "url": "https://eventfrog.ch/en/events/ch/geneve/markets.html",
+   "status": 200,
+   "bytes": 626194,
+   "found": 466,
+   "followed": 37,
    "markers": ""
   },
   {
@@ -59,7 +59,7 @@
   {
    "url": "https://www.ladecadanse.ch/",
    "status": 200,
-   "bytes": 2698362,
+   "bytes": 2699823,
    "found": 118,
    "followed": 14,
    "markers": "day agenda"
@@ -73,6 +73,14 @@
    "markers": "venue:tonhalle"
   },
   {
+   "url": "https://infomaniak.events/en-ch/humour-and-comedy/geneva",
+   "status": 200,
+   "bytes": 408615,
+   "found": 95,
+   "followed": 40,
+   "markers": ""
+  },
+  {
    "url": "https://www.zuerichunbezahlbar.ch/events/",
    "status": 200,
    "bytes": 1684718,
@@ -83,7 +91,7 @@
   {
    "url": "https://hallenstadion.ch/events/",
    "status": 200,
-   "bytes": 14930721,
+   "bytes": 14930535,
    "found": 93,
    "followed": 94,
    "markers": "addevent block"
@@ -91,15 +99,7 @@
   {
    "url": "https://infomaniak.events/en-ch/comedy/geneva",
    "status": 200,
-   "bytes": 408566,
-   "found": 88,
-   "followed": 40,
-   "markers": ""
-  },
-  {
-   "url": "https://infomaniak.events/en-ch/humour-and-comedy/geneva",
-   "status": 200,
-   "bytes": 408566,
+   "bytes": 408615,
    "found": 88,
    "followed": 40,
    "markers": ""
@@ -139,7 +139,7 @@
   {
    "url": "https://www.meetup.com/geneve-community-choir-meetup-group/events/",
    "status": 200,
-   "bytes": 197980,
+   "bytes": 197978,
    "found": 80,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
@@ -179,7 +179,7 @@
   {
    "url": "https://www.volkshaus.ch/veranstaltungen/",
    "status": 200,
-   "bytes": 352977,
+   "bytes": 352987,
    "found": 78,
    "followed": 1,
    "markers": "venue:volkshaus"
@@ -211,8 +211,8 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=social",
    "status": 200,
-   "bytes": 459017,
-   "found": 60,
+   "bytes": 496451,
+   "found": 63,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
   },
@@ -235,7 +235,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=walking",
    "status": 200,
-   "bytes": 332404,
+   "bytes": 332407,
    "found": 51,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -243,7 +243,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=brunch",
    "status": 200,
-   "bytes": 328239,
+   "bytes": 329371,
    "found": 51,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -265,17 +265,9 @@
    "markers": "venue:socialcircle"
   },
   {
-   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=hiking",
-   "status": 200,
-   "bytes": 262460,
-   "found": 48,
-   "followed": 0,
-   "markers": "ld+json schema.org/Event __NEXT_DATA__"
-  },
-  {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=photography",
    "status": 200,
-   "bytes": 337539,
+   "bytes": 300996,
    "found": 48,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -283,7 +275,15 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=pottery",
    "status": 200,
-   "bytes": 292597,
+   "bytes": 304622,
+   "found": 48,
+   "followed": 0,
+   "markers": "ld+json schema.org/Event __NEXT_DATA__"
+  },
+  {
+   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=hiking",
+   "status": 200,
+   "bytes": 262966,
    "found": 48,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -291,7 +291,7 @@
   {
    "url": "https://www.thehall.ch/de/eventkalender/",
    "status": 200,
-   "bytes": 111673,
+   "bytes": 111668,
    "found": 47,
    "followed": 1,
    "markers": "venue:thehall"
@@ -307,7 +307,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=board%20games",
    "status": 200,
-   "bytes": 244663,
+   "bytes": 245781,
    "found": 45,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -315,7 +315,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=expats",
    "status": 200,
-   "bytes": 398251,
+   "bytes": 399386,
    "found": 45,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -323,7 +323,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=art",
    "status": 200,
-   "bytes": 253198,
+   "bytes": 250604,
    "found": 42,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -331,7 +331,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich&keywords=language%20exchange",
    "status": 200,
-   "bytes": 380560,
+   "bytes": 381022,
    "found": 42,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -339,7 +339,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=photography",
    "status": 200,
-   "bytes": 233180,
+   "bytes": 233181,
    "found": 42,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -347,7 +347,7 @@
   {
    "url": "https://www.docks.ch/fr/programme",
    "status": 200,
-   "bytes": 127675,
+   "bytes": 127718,
    "found": 41,
    "followed": 1,
    "markers": "venue:docks"
@@ -355,7 +355,7 @@
   {
    "url": "https://kaufleuten.ch/en/events/",
    "status": 200,
-   "bytes": 195634,
+   "bytes": 195636,
    "found": 37,
    "followed": 39,
    "markers": "ld+json wp-json"
@@ -363,7 +363,7 @@
   {
    "url": "https://www.meetup.com/zurich-school-of-samba-meetup/events/",
    "status": 200,
-   "bytes": 205238,
+   "bytes": 205242,
    "found": 36,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
@@ -395,7 +395,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Zurich",
    "status": 200,
-   "bytes": 340284,
+   "bytes": 340283,
    "found": 36,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -409,25 +409,9 @@
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve",
-   "status": 200,
-   "bytes": 286173,
-   "found": 33,
-   "followed": 0,
-   "markers": "ld+json schema.org/Event __NEXT_DATA__"
-  },
-  {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=board%20games",
    "status": 200,
-   "bytes": 223897,
-   "found": 33,
-   "followed": 0,
-   "markers": "ld+json schema.org/Event __NEXT_DATA__"
-  },
-  {
-   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=expats",
-   "status": 200,
-   "bytes": 218066,
+   "bytes": 223895,
    "found": 33,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -457,9 +441,9 @@
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=social",
+   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve",
    "status": 200,
-   "bytes": 249154,
+   "bytes": 252087,
    "found": 30,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -467,7 +451,15 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=hiking",
    "status": 200,
-   "bytes": 208147,
+   "bytes": 208146,
+   "found": 30,
+   "followed": 0,
+   "markers": "ld+json schema.org/Event __NEXT_DATA__"
+  },
+  {
+   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=expats",
+   "status": 200,
+   "bytes": 224085,
    "found": 30,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -475,7 +467,7 @@
   {
    "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=pottery",
    "status": 200,
-   "bytes": 246393,
+   "bytes": 246391,
    "found": 30,
    "followed": 0,
    "markers": "ld+json schema.org/Event __NEXT_DATA__"
@@ -491,10 +483,18 @@
   {
    "url": "https://lesgenevois.com/calendrier/ce-weekend",
    "status": 200,
-   "bytes": 628888,
+   "bytes": 628986,
    "found": 29,
    "followed": 0,
    "markers": "ld+json schema.org/Event"
+  },
+  {
+   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=social",
+   "status": 200,
+   "bytes": 257571,
+   "found": 27,
+   "followed": 0,
+   "markers": "ld+json schema.org/Event __NEXT_DATA__"
   },
   {
    "url": "https://eventfrog.ch/en/p/groups/in-your-face-english-stand-up-comedy-open-mic-in-zurich-7132091334890862636.html",
@@ -585,17 +585,17 @@
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/geneva-hiking-with-dogs/events/",
+   "url": "https://www.meetup.com/comedyclub13/events/",
    "status": 200,
-   "bytes": 148377,
+   "bytes": 130751,
    "found": 20,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/comedyclub13/events/",
+   "url": "https://www.meetup.com/geneva-hiking-with-dogs/events/",
    "status": 200,
-   "bytes": 130751,
+   "bytes": 148377,
    "found": 20,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
@@ -617,17 +617,17 @@
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/aktzeichnen-im-kreis-zurich/events/",
+   "url": "https://www.meetup.com/artists-meetup-group-english-speaking/events/",
    "status": 200,
-   "bytes": 122317,
+   "bytes": 135281,
    "found": 20,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/artists-meetup-group-english-speaking/events/",
+   "url": "https://www.meetup.com/aktzeichnen-im-kreis-zurich/events/",
    "status": 200,
-   "bytes": 135281,
+   "bytes": 122317,
    "found": 20,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
@@ -651,7 +651,7 @@
   {
    "url": "https://www.meetup.com/geneva-social-club/events/",
    "status": 200,
-   "bytes": 146260,
+   "bytes": 146264,
    "found": 20,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
@@ -681,17 +681,17 @@
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/zurich-social-networking-group/events/",
+   "url": "https://www.meetup.com/zurich-expat-and-international-singles-meetup/events/",
    "status": 200,
-   "bytes": 157632,
+   "bytes": 156917,
    "found": 20,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/zurich-expat-and-international-singles-meetup/events/",
+   "url": "https://www.meetup.com/zurich-social-networking-group/events/",
    "status": 200,
-   "bytes": 156917,
+   "bytes": 157632,
    "found": 20,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
@@ -761,12 +761,12 @@
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=language%20exchange",
+   "url": "https://www.kulturzueri.ch/",
    "status": 200,
-   "bytes": 270009,
-   "found": 12,
-   "followed": 0,
-   "markers": "ld+json schema.org/Event __NEXT_DATA__"
+   "bytes": 133221,
+   "found": 11,
+   "followed": 12,
+   "markers": ""
   },
   {
    "url": "https://www.meetup.com/social-roulette-lausanne/events/",
@@ -785,12 +785,12 @@
    "markers": "ld+json __NEXT_DATA__"
   },
   {
-   "url": "https://www.kulturzueri.ch/",
+   "url": "https://www.meetup.com/find/?source=EVENTS&location=ch--Geneve&keywords=language%20exchange",
    "status": 200,
-   "bytes": 133108,
-   "found": 10,
-   "followed": 12,
-   "markers": ""
+   "bytes": 265187,
+   "found": 9,
+   "followed": 0,
+   "markers": "ld+json schema.org/Event __NEXT_DATA__"
   },
   {
    "url": "https://www.meetup.com/language-exchange-zurich/events/",
@@ -819,7 +819,7 @@
   {
    "url": "https://servettefc.ch/equipe-premiere/calendrier/",
    "status": 200,
-   "bytes": 230351,
+   "bytes": 230324,
    "found": 7,
    "followed": 1,
    "markers": "ds-c-Match"
@@ -827,7 +827,7 @@
   {
    "url": "https://stjakobshalle.ch/en/wp-json/wp/v2/ajde_events?per_page=100",
    "status": 200,
-   "bytes": 1395063,
+   "bytes": 1395192,
    "found": 7,
    "followed": 1,
    "markers": "venue:sjh"
@@ -875,7 +875,7 @@
   {
    "url": "https://www.meetup.com/english-yes-please/events/",
    "status": 200,
-   "bytes": 260991,
+   "bytes": 261014,
    "found": 0,
    "followed": 0,
    "markers": "ld+json __NEXT_DATA__"
@@ -899,7 +899,7 @@
   {
    "url": "https://www.artageneve.com/galeries-musees/programme-des-expositions",
    "status": 200,
-   "bytes": 285300,
+   "bytes": 285714,
    "found": 0,
    "followed": 12,
    "markers": ""
@@ -907,7 +907,7 @@
   {
    "url": "https://infomaniak.events/en-ch/comedy/zurich",
    "status": 200,
-   "bytes": 136662,
+   "bytes": 136664,
    "found": 0,
    "followed": 0,
    "markers": ""
@@ -921,18 +921,18 @@
    "markers": "ld+json wp-json"
   }
  ],
- "kept": 710,
+ "kept": 691,
  "dropped": {
-  "past": 884,
-  "later than 2 weeks": 2382,
-  "Zurich: German-only spoken event": 472,
-  "duplicate: same title and day": 592,
-  "weekday daytime": 700,
-  "far future": 254,
+  "past": 885,
+  "later than 2 weeks": 2302,
+  "Zurich: German-only spoken event": 329,
+  "duplicate: same title and day": 588,
+  "weekday daytime": 751,
+  "far future": 256,
   "not relevant": 182,
-  "duplicate: same venue and time": 113,
+  "duplicate: same venue and time": 128,
   "niche (card games, wargaming…)": 97,
-  "children's event": 50,
+  "children's event": 49,
   "a forum post, not an event": 14,
   "near-duplicate title": 3,
   "same event on two sites": 12,
@@ -956,8 +956,8 @@
    "3 · HYPER 2000 → HYPER (7087 fans / - wiki)",
    "3 · TUTU – La danse Dans Tous Ses Etats → TUTU (1852 fans / - wiki)",
    "3 · The Biggest Comedy Kiss with Kae Kurd, Russell Hicks and Seann Walsh → The Biggest (3 fans / - wiki)",
-   "3 · LA BOUTIQUE → LA BOUTIQUE (117 fans / 1 wiki)",
    "3 · Lovers In The Night → Lovers In The Night (- fans / 48 wiki)",
+   "3 · LA BOUTIQUE → LA BOUTIQUE (117 fans / 1 wiki)",
    "2 · Série jeunes: Kevin Chen → ? (no match)",
    "2 · SHEN YUN 2027 → SHEN YUN (- fans / 14806 wiki)",
    "2 · LaFee → LaFee (39278 fans / - wiki)",
@@ -1000,8 +1000,8 @@
    "3 · LA CASITA EN JADE → LA CASITA (191 fans / - wiki)",
    "1 · PAUL VAN DYK → PAUL VAN DYK (455616 fans / - wiki)",
    "2 · Kaya Yanar → Kaya Yanar (1173 fans / 6807 wiki)",
-   "3 · DUB Arena #21 : Agobun Sound System Meets Ubik Sound System • Nello B On MIC Duties → ? (no match)",
    "1 · NINHO → NINHO (9139435 fans / - wiki)",
+   "3 · DUB Arena #21 : Agobun Sound System Meets Ubik Sound System • Nello B On MIC Duties → ? (no match)",
    "3 · Fabio Landert → Fabio Landert (- fans / 1743 wiki)",
    "3 · Stress → Stress (10704 fans / - wiki)",
    "3 · The Big Comedy Kiss with Matt Bragg → The Big (11 fans / - wiki)",
@@ -1014,7 +1014,7 @@
  "smallGigsLater": 274,
  "geocoded": 0,
  "descEnriched": 140,
- "translated": 8,
+ "translated": 0,
  "festivals": [
   "antigel:200",
   "greenfield:200",
@@ -1025,8 +1025,8 @@
   "zurich-openair:TypeError"
  ],
  "byCity": {
-  "ge": 263,
-  "zh": 447
+  "ge": 261,
+  "zh": 430
  },
  "samples": {
   "Zurich: German-only spoken event": [
@@ -1237,13 +1237,6 @@
     "https://www.zuerichunbezahlbar.ch/events/kultur-nachtleben/clubs-parti"
    ],
    [
-    "Kon-Tiki Comedy - Dec 29th",
-    "2026-12-29",
-    "KON-TIKI, Niederdorfstrasse 24, Zürich",
-    "",
-    "https://eventfrog.ch/en/p/comedy/comedy-cabaret/kon-tiki-comedy-dec-29"
-   ],
-   [
     "OpenSunday Am Wasser",
     "2026-12-27",
     "OpenSunday Am Wasser, Am Wasser 55a, 8049 Zürich",
@@ -1268,6 +1261,13 @@
     "OpenSunday Kolbenacker",
     "2026-12-27",
     "OpenSunday Kolbenacker, Sperletweg 71, 8052 Zürich",
+    "",
+    "https://www.zuerichunbezahlbar.ch/events/sport-freizeit/kinder-jugendl"
+   ],
+   [
+    "OpenSunday Schütze",
+    "2026-12-27",
+    "OpenSunday Schütze, Heinrichstrasse 240, 8005 Zürich",
     "",
     "https://www.zuerichunbezahlbar.ch/events/sport-freizeit/kinder-jugendl"
    ]
