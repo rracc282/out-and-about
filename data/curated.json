@@ -1,282 +1,239 @@
 {
- "week": "2026-12-14",
+ "week": "2026-12-21",
  "notes": {
   "ge": {
-   "wd1": "Language exchanges, the Noël au Quai and Fusterie Christmas markets and plenty of Christmas concerts round off the week.",
-   "we1": "The Happy Market's 80+ craft stalls at the Îlot 13, La Comédie's makers' market on Sunday, the Plainpalais flea market and Bach at the Cathedral; rain likely most days.",
-   "wd2": "A free open studio night on Monday, a free tango class Tuesday, the Halles de l'Île language exchange Wednesday and carols with the community choir on Christmas Eve; rain likely Monday and Tuesday.",
-   "we2": "A quiet Christmas weekend: the Salève hike on Sunday, the Annecy and Lausanne Christmas markets still open and the New Year's Eve lakefront party to plan."
+   "wd1": "Language exchanges, the last days of the Noël au Quai and Fusterie Christmas markets and carols with the community choir on Christmas Eve.",
+   "we1": "A quiet Christmas weekend: the Plainpalais flea market and a zine-making afternoon on Saturday, a newcomers' evening, the Revue genevoise and Mozart's Figaro at the BFM.",
+   "wd2": "A free open studio night Monday, a Verdi gala at the Victoria Hall Tuesday, the language exchange and pub philosophy Wednesday, then New Year's Eve on the lakefront; rain likely Wednesday and Thursday.",
+   "we2": "A slow New Year weekend with the Annecy Christmas markets' final days, the Plainpalais flea market and French conversation on Sunday; rain likely Friday and Sunday."
   },
   "zh": {
-   "wd1": "English stand-up at Comedy Brew and speedfriending at the Illuminarium on Thursday, with Heiliger Bimbam reopening for its final run.",
-   "we1": "The last Heiliger Bimbam weekend, a ceramic-painting workshop, the Illuminarium at the Landesmuseum and Hermanos Gutiérrez at Kaufleuten; rain likely most days.",
-   "wd2": "A language exchange on Monday, Christmas-card watercolours and life drawing on Tuesday, intuitive painting on Wednesday and Comedy Brew on Christmas Eve; rain likely Monday and Tuesday.",
-   "we2": "A Boxing Day matinee at the Tonhalle, Circus Conelli and the Nerdy Comedy X-mas show in English on Sunday."
+   "wd1": "English stand-up at Comedy Brew and the last days of the Christmas markets, with Polarzauber in the main station open until Christmas Eve.",
+   "we1": "The Kanzlei flea market and a ceramic-painting workshop on Saturday, the Illuminarium at the Landesmuseum, a Dolder ice disco and English comedy on Sunday.",
+   "wd2": "A language exchange Monday, life drawing and watercolours Tuesday, board games Wednesday and the Silvesterzauber fireworks on the lake; rain likely Wednesday and Thursday.",
+   "we2": "A New Year weekend for the Kanzlei flea market, the Winterzauber on the Uetliberg and the Bahnhofstrasse lights; rain likely Friday and Sunday."
   }
  },
  "picks": [
   {
    "block": "we1",
-   "id": "a-ge-social-boardgames-networking-boardgaming-12-18",
-   "k": "Friday evening",
-   "why": "A relaxed bilingual board-game meetup in a café: an easy way to meet new people on a rainy night."
+   "id": "a-ge-marche-aux-puces-brocante-de-plainpalais-12-26",
+   "k": "Saturday morning",
+   "why": "Browse Geneva's big flea market on Plainpalais for vintage finds and post-Christmas bargains."
   },
   {
    "block": "we1",
-   "id": "c-ge-happy-market-12-18",
-   "k": "All weekend",
-   "why": "80+ makers' stalls, food and drinks at the Îlot 13 behind Cornavin, ideal for handmade gifts."
-  },
-  {
-   "block": "we1",
-   "id": "a-ge-marche-des-cre-ateur-ices-12-20",
-   "k": "Sunday",
-   "why": "Free indoor makers' market at La Comédie with 40+ local artisans and artists, a good rainy-day plan."
-  },
-  {
-   "block": "we1",
-   "id": "a-ge-french-conversation-sunday-18h-12-20",
-   "k": "Sunday evening",
-   "why": "Free, friendly French conversation in a hotel bar: practise French and meet other internationals."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-le-renc-art-12-21",
-   "k": "Monday evening",
-   "why": "A free open studio night to draw, paint or make things alongside others; bring your own project."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-tango-free-discovery-class-rive-12-22",
-   "k": "Tuesday evening",
-   "why": "A free beginner tango class: no partner or experience needed, a warm way to meet people."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-language-exchange-geneva-12-23",
-   "k": "Wednesday evening",
-   "why": "The popular free language exchange at the Halles de l'Île, full of newcomers keen to chat."
-  },
-  {
-   "block": "wd2",
-   "id": "a-ge-community-choir-free-12-24",
-   "k": "Thursday evening",
-   "why": "Sing carols with the free community choir at Holy Trinity before Christmas Eve dinner."
-  },
-  {
-   "block": "we1",
-   "id": "c-zh-heiliger-bimbam-12-10",
-   "k": "Fri–Sun",
-   "why": "Last weekend of Zurich's indoor design and craft market: local makers, DJs, street food and workshops."
-  },
-  {
-   "block": "we1",
-   "id": "a-zh-keramik-malworkshop-in-zu-rich-12-19",
+   "id": "a-ge-fanzin-l-de-la-fanzinothe-que-12-26",
    "k": "Saturday afternoon",
-   "why": "Paint your own ceramic piece in a relaxed studio workshop, a cosy indoor plan for a wet Saturday."
+   "why": "A creative zine and DIY-publishing afternoon: browse, swap and make your own."
   },
   {
    "block": "we1",
-   "id": "a-zh-connecting-festive-moments-12-19",
+   "id": "a-ge-making-christmas-memories-new-friends-in-12-26",
    "k": "Saturday evening",
-   "why": "The Illuminarium light festival in the Landesmuseum courtyard, with a bar, fondue chalet and DJs."
+   "why": "A cosy, relaxed evening in central Geneva to meet new people over the holidays."
   },
   {
    "block": "we1",
-   "id": "a-zh-hermanos-gutie-rrez-konzert-12-20",
+   "id": "a-ge-french-conversation-sunday-18h-12-27",
    "k": "Sunday evening",
-   "why": "The Swiss-Ecuadorian brothers' dreamy desert-guitar sound live at Kaufleuten."
+   "why": "Free, friendly French conversation in a hotel bar: practise and meet other internationals."
+  },
+  {
+   "block": "we1",
+   "id": "c-zh-flohmarkt-kanzlei-12-26",
+   "k": "Saturday morning",
+   "why": "Zurich's favourite Saturday flea market: vintage clothes, vinyl and curios. Dogs welcome."
+  },
+  {
+   "block": "we1",
+   "id": "a-zh-keramik-malworkshop-in-zu-rich-12-26",
+   "k": "Saturday afternoon",
+   "why": "Paint your own ceramic mug or plate in a relaxed hands-on workshop."
+  },
+  {
+   "block": "we1",
+   "id": "a-zh-connecting-festive-moments-12-26",
+   "k": "Saturday evening",
+   "why": "The Illuminarium's light projections and festive drinks in the Landesmuseum courtyard."
+  },
+  {
+   "block": "we1",
+   "id": "a-zh-the-nerdy-comedy-show-x-mas-sidequest-en-12-27",
+   "k": "Sunday evening",
+   "why": "A Christmas special of English stand-up about games, shows and geeky hobbies."
   },
   {
    "block": "wd2",
-   "id": "a-zh-speaking-together-your-weekly-language-e-12-21",
+   "id": "a-ge-le-renc-art-12-28",
    "k": "Monday evening",
-   "why": "A weekly language exchange in a friendly bar: practise German and meet other internationals."
+   "why": "A free open studio night to draw, paint or make things alongside others."
   },
   {
    "block": "wd2",
-   "id": "a-zh-christmas-card-watercolor-workshop-12-22",
+   "id": "a-ge-le-grand-gala-de-giuseppe-verdi-12-29",
    "k": "Tuesday evening",
-   "why": "Paint your own Christmas cards in watercolour with a professional instructor; all materials provided."
+   "why": "A grand evening of Verdi's best-loved opera arias and choruses at the Victoria Hall."
   },
   {
    "block": "wd2",
-   "id": "a-zh-intuitives-malen-12-23",
+   "id": "a-ge-pub-philosophy-in-english-12-30",
    "k": "Wednesday evening",
-   "why": "Free-flowing painting on large walls with a shared palette; no skills needed, just let go."
+   "why": "Friendly philosophy discussion in English at a pub near Cornavin, indoors on a rainy night."
   },
   {
    "block": "wd2",
-   "id": "a-zh-comedy-brew-english-stand-up-stayed-for--12-24",
-   "k": "Thursday evening",
-   "why": "Zurich's weekly English stand-up open mic, about ten comics a night from pros to first-timers."
+   "id": "c-ge-reveillon-bord-de-leau-12-31",
+   "k": "New Year's Eve",
+   "why": "Geneva's free lakeside New Year's Eve party with music, food stalls and the midnight countdown."
+  },
+  {
+   "block": "wd2",
+   "id": "a-zh-speaking-together-your-weekly-language-e-12-28",
+   "k": "Monday evening",
+   "why": "A weekly language exchange in a pub: chat, practise and meet people from everywhere."
+  },
+  {
+   "block": "wd2",
+   "id": "a-zh-aktzeichnen-life-drawing-in-kreis-4-12-29",
+   "k": "Tuesday evening",
+   "why": "A welcoming weekly life-drawing session, from quick sketches to longer poses."
+  },
+  {
+   "block": "wd2",
+   "id": "a-zh-play-boardgames-in-zu-rich-wiedikon-12-30",
+   "k": "Wednesday evening",
+   "why": "A friendly board-game night in English or German: a cosy indoor plan for a rainy evening."
+  },
+  {
+   "block": "wd2",
+   "id": "c-zh-silvesterzauber-12-31",
+   "k": "New Year's Eve",
+   "why": "Zurich's free lakeside New Year's Eve party with fireworks over the water after midnight."
   }
  ],
  "edits": {
-  "a-ge-community-choir-free-12-17": {
-   "desc": "A free, open community choir at Holy Trinity, the English church: songs from around the world, no experience or audition needed."
-  },
-  "a-ge-marche-des-cre-ateur-ices-12-20": {
-   "desc": "La Comédie's fourth makers' market, with over forty artisans and artists from the region selling handmade gifts. Free entry."
-  },
-  "a-ge-gli-angeli-gene-ve-oratorio-de-noe-l-12-20": {
-   "desc": "Gli Angeli Genève perform cantatas 1, 3, 5 and 6 of Bach's Christmas Oratorio in St Pierre Cathedral."
-  },
-  "a-ge-social-boardgames-networking-boardgaming-12-18": {
-   "desc": "A recurring bilingual (English/French) board-game meetup at Hungry Bear café; games provided, newcomers welcome."
-  },
-  "a-zh-keramik-malworkshop-in-zu-rich-12-19": {
-   "desc": "Paint your own ceramic piece in a relaxed afternoon workshop; materials and glazing included, no experience needed."
-  },
   "a-ge-language-exchange-geneva-12-23": {
    "desc": "A free bilingual language exchange at the Halles de l'Île: grab a drink and chat in French, English and more with friendly locals and newcomers."
   },
-  "a-zh-intuitives-malen-12-23": {
-   "desc": "Intuitive painting session on large painting walls with a shared colour palette; no drawing skills needed."
-  },
-  "a-zh-connecting-festive-moments-12-19": {
-   "desc": "The Illuminarium light festival in the Landesmuseum courtyard: free front area with bar, fondue chalet and food stands, paid immersive light shows, DJs until 11pm."
-  },
-  "a-zh-connecting-festive-moments-12-20": {
-   "desc": "The Illuminarium light festival in the Landesmuseum courtyard: free front area with bar, fondue chalet and food stands, paid immersive light shows."
-  },
-  "a-ge-disiz-12-18": {
-   "desc": "French rapper Disiz brings his 'On s'en rappellera' tour to the Arena; doors 18:30."
-  },
-  "a-zh-verknipt-12-19": {
-   "desc": "VERKNIPT, the Dutch hard-techno event, takes over the Hallenstadion for a big night of hard dance music."
-  },
-  "a-zh-ballet-of-lights-12-19": {
-   "desc": "A family-friendly ballet show with illuminated costumes and light effects in the Volkshaus Theatersaal."
-  },
-  "a-zh-stefanie-heinzmann-12-21": {
-   "desc": "Swiss soul-pop singer Stefanie Heinzmann plays the Volkshaus Theatersaal."
-  },
-  "a-ge-noe-l-au-mir-12-19": {
-   "desc": "A small, free Christmas market in the courtyard of the International Museum of the Reformation in the Old Town."
-  },
-  "a-ge-me-diter-au-mah-au-c-ur-de-la-tourmente--12-19": {
-   "desc": "A guided mindfulness meditation session among the artworks of the Musée d'art et d'histoire (in French)."
-  },
-  "a-zh-guided-tour-opera-house-12-19": {
-   "desc": "A one-hour backstage tour of the Zurich Opera House, from the stage to workshops and rehearsal rooms."
-  },
-  "a-zh-guided-tour-opera-house-12-20": {
-   "desc": "A one-hour backstage tour of the Zurich Opera House, from the stage to workshops and rehearsal rooms."
-  },
-  "a-zh-jan-willem-de-vriend-kebyart-saxophone-q-12-18": {
-   "desc": "Conductor Jan Willem de Vriend and the Kebyart Saxophone Quartet with the Tonhalle-Orchester Zürich."
-  },
-  "a-zh-festive-matinee-12-26": {
-   "desc": "A festive Boxing Day matinee concert at the Tonhalle, a gentle classical outing over the holidays."
-  },
-  "a-ge-mi-kai-l-aslan-ensemble-12-19": {
-   "desc": "Kurdish-Alevi musician Mikaîl Aslan and his ensemble play soulful Anatolian folk music at the Alhambra."
-  },
-  "a-ge-marche-des-cre-ateurs-12-19": {
-   "desc": "A seasonal pop-up shop of local artisans selling handmade jewellery, ceramics, textiles and gifts, open evenings."
-  },
-  "a-ge-marche-des-cre-ateurs-12-18": {
-   "desc": "A seasonal pop-up shop of local artisans selling handmade jewellery, ceramics, textiles and gifts, open evenings."
-  },
-  "a-zh-musikalischer-adventskalender-12-18": {
-   "desc": "A free 15-minute musical advent-calendar mini-concert in the Opera House foyer at 17:30."
-  },
-  "a-zh-stitching-on-sunday-12-20": {
-   "desc": "A relaxed social stitching meetup: bring your embroidery, knitting or sewing project and craft with others."
-  },
-  "a-zh-aktzeichnen-life-drawing-in-kreis-4-12-22": {
-   "desc": "Weekly life-drawing session in Kreis 4 with a nude model, from quick 2-minute poses to longer 30-minute poses; all levels."
-  },
-  "a-zh-kerzenziehen-2026-12-20": {
-   "desc": "Traditional candle dipping in a church hall: make your own beeswax or paraffin candles, paid by weight."
-  }
+  "a-zh-festive-matinee-12-26": "A Boxing Day morning concert by the Tonhalle-Orchester Zürich in the city's grand concert hall: a festive way to start the day after Christmas.",
+  "a-zh-new-year-s-eve-concert-with-wayne-marsha-12-30": "Wayne Marshall leads the Tonhalle-Orchester Zürich in a swinging New Year's Eve programme, from Gershwin to Bernstein.",
+  "a-zh-new-year-s-eve-concert-with-wayne-marsha-12-31": "Wayne Marshall leads the Tonhalle-Orchester Zürich in a swinging New Year's Eve programme, from Gershwin to Bernstein.",
+  "a-zh-guided-tour-opera-house-12-27": "A backstage tour of the Zurich Opera House: workshops, stage machinery and the auditorium, normally hidden from the audience.",
+  "a-zh-guided-tour-opera-house-01-03": "A backstage tour of the Zurich Opera House: workshops, stage machinery and the auditorium, normally hidden from the audience.",
+  "a-zh-stitching-on-sunday-12-27": "A relaxed Sunday meetup for embroidery, cross-stitch and knitting: bring your own project and chat with other makers in English.",
+  "a-zh-christmas-hike-spa-in-ticino-3h-mostly-f-12-26": "A day trip with a friendly group: an easy, mostly flat three-hour winter walk in Ticino, then time to unwind at a spa.",
+  "a-zh-ice-climbing-beginner-course-12-27": "A guided beginners' ice-climbing day in the mountains with equipment and instruction; no experience needed.",
+  "a-ge-les-noces-de-figaro-12-26": "Mozart's sparkling comic opera The Marriage of Figaro, staged by the Grand Théâtre at the Bâtiment des Forces Motrices on the Rhône.",
+  "a-ge-visite-guide-e-12-27": "A guided tour of the International Museum of the Reformation, in the old town by the cathedral.",
+  "a-ge-le-renc-art-12-28": "A free weekly open studio night at the Pavillon Bleu: come to draw, paint, write or make music alongside others; bring your own project.",
+  "a-ge-making-christmas-memories-new-friends-in-12-26": "A relaxed evening of conversation at a cosy spot in central Geneva, organised to help newcomers meet people over the holidays.",
+  "a-zh-keramik-malworkshop-in-zu-rich-12-26": "A hands-on ceramic-painting workshop: decorate your own mug, plate or bowl with guidance, then collect it after glazing.",
+  "a-ge-marche-aux-puces-brocante-de-plainpalais-12-26": "Geneva's huge flea market on the Plaine de Plainpalais, every Wednesday and Saturday: vintage clothes, furniture, books and bric-à-brac.",
+  "a-ge-fanzin-l-de-la-fanzinothe-que-12-26": "A festive afternoon of zines, DIY publishing and small-press crafts from Geneva's fanzine library: browse, swap and make your own.",
+  "a-zh-connecting-festive-moments-12-26": "The Illuminarium returns to the Landesmuseum courtyard with immersive light projections, music and festive drinks after dark.",
+  "a-zh-connecting-festive-moments-12-27": "The Illuminarium returns to the Landesmuseum courtyard with immersive light projections, music and festive drinks after dark.",
+  "a-zh-aktzeichnen-life-drawing-in-kreis-4-12-29": "A weekly life-drawing session with a nude model, from quick poses to longer ones; all levels welcome, bring your own materials.",
+  "a-zh-weihnachten-krippen-12-26": "The Landesmuseum's traditional nativity-scene exhibition, this year centred on the figure of the baby Jesus, with cribs from many countries.",
+  "a-ge-la-revue-genevoise-2026-12-26": "Geneva's 130-year-old satirical year-end revue, in French, in its new home at the Théâtre de la Plaine on Plainpalais.",
+  "a-ge-le-verre-au-dela-de-la-matie-re-les-coll-12-26": "The Musée Ariana shows contemporary glass art from CIRVA, the Marseille research centre where artists experiment with glass.",
+  "a-ge-noe-l-des-alpes-12-26": "Annecy's Christmas markets spread through the old town and lakeside gardens, with alpine food, crafts and lights; on until early January.",
+  "a-ge-les-fe-eriques-marche-de-noe-l-12-26": "Thonon-les-Bains' Christmas market on the Belvédère above Lake Geneva, open until New Year's Eve."
  },
  "drop": [
-  "a-ge-a-la-recherche-de-me-re-royaume-jeu-de-p-12-19",
-  "a-ge-a-la-recherche-de-me-re-royaume-jeu-de-p-12-20",
+  "a-ge-6v6-friday-indoor-games-12-25",
+  "a-ge-a-la-recherche-de-me-re-royaume-jeu-de-p-01-02",
+  "a-ge-a-la-recherche-de-me-re-royaume-jeu-de-p-01-03",
+  "a-ge-a-la-recherche-de-me-re-royaume-jeu-de-p-12-23",
   "a-ge-a-la-recherche-de-me-re-royaume-jeu-de-p-12-26",
   "a-ge-a-la-recherche-de-me-re-royaume-jeu-de-p-12-27",
-  "a-ge-a-noe-l-la-star-c-est-toi-12-20",
-  "a-ge-ateliers-nume-riques-de-de-cembre-perman-12-18",
-  "a-ge-car18-microsoft-ignite-2026-le-grand-de--12-17",
-  "a-ge-confectionne-ton-cadeau-12-18",
-  "a-ge-contes-d-hiver-12-20",
-  "a-ge-die-adventagenten-lo-sen-den-fall-12-19",
-  "a-ge-die-adventagenten-lo-sen-den-fall-12-20",
-  "a-ge-die-adventagenten-lo-sen-den-fall-12-26",
-  "a-ge-die-adventagenten-lo-sen-den-fall-12-27",
-  "a-ge-fit-run-fun-12-20",
-  "a-ge-friday-badminton-grottes-all-levels-12-18",
-  "a-ge-gala-de-noe-l-pour-petits-et-grands-12-20",
+  "a-ge-das-entfu-hrte-christkind-01-02",
+  "a-ge-das-entfu-hrte-christkind-01-03",
+  "a-ge-das-entfu-hrte-christkind-12-23",
+  "a-ge-das-entfu-hrte-christkind-12-26",
+  "a-ge-das-entfu-hrte-christkind-12-27",
+  "a-ge-fit-run-fun-12-27",
+  "a-ge-footing-du-dimanche-matin-au-bois-de-la--12-27",
   "a-ge-gene-ve-servette-hc-vs-ehc-kloten-12-23",
-  "a-ge-gene-ve-servette-hc-vs-fribourg-gotte-ro-12-19",
-  "a-ge-gene-ve-servette-hc-vs-zsc-lions-12-16",
-  "a-ge-harry-p-otter-und-die-zauberpru-fung-12-19",
-  "a-ge-harry-p-otter-und-die-zauberpru-fung-12-20",
-  "a-ge-harry-p-otter-und-die-zauberpru-fung-12-26",
-  "a-ge-harry-p-otter-und-die-zauberpru-fung-12-27",
-  "a-ge-le-petit-noe-l-des-ateliers-junior-12-17",
-  "a-ge-les-classiques-de-noe-l-casse-noisette-l-12-18",
+  "a-ge-gene-ve-servette-hc-vs-sc-bern-01-02",
+  "a-ge-la-petite-charlotte-fait-son-cirque-12-23",
+  "a-ge-la-petite-charlotte-fait-son-cirque-12-26",
+  "a-ge-la-petite-charlotte-fait-son-cirque-12-27",
+  "a-ge-le-verre-au-dela-de-la-matie-re-12-23",
   "a-ge-merry-christhash-12-23",
-  "a-ge-monday-pickleball-jonction-all-levels-12-21",
-  "a-ge-noe-l-au-quai-12-17",
-  "a-ge-noe-l-au-quai-12-18",
-  "a-ge-noe-l-au-quai-12-19",
-  "a-ge-noe-l-au-quai-12-20",
-  "a-ge-noe-l-au-quai-12-21",
-  "a-ge-noe-l-au-quai-12-22",
   "a-ge-noe-l-au-quai-12-23",
-  "a-ge-servette-fc-vs-bsc-young-boys-12-20",
-  "a-ge-soire-e-jeux-a-la-ludothe-que-la-marelle-12-18",
-  "a-ge-spectacle-mont-mame-mie-de-la-compagnie--12-19",
-  "a-ge-sunday-volleyball-plainpalais-4pm-all-le-12-20",
-  "a-ge-the-christmas-lights-and-fondue-hash-12-16",
-  "a-ge-thursday-ping-pong-rive-all-levels-12-17",
-  "a-ge-tuesday-badminton-grottes-all-levels-12-22",
-  "a-ge-tuesday-ping-pong-rive-all-levels-12-22",
-  "a-zh-20-minuten-the-show-12-16",
-  "a-zh-avalanche-safety-course-12-19",
-  "a-zh-build-your-business-website-or-app-with--12-16",
-  "a-zh-christmas-story-mut-hoffnung-12-21",
-  "a-zh-cityrunning-nord-12-22",
-  "a-zh-cityrunning-west-12-17",
-  "a-zh-easy-flat-short-run-no-excuses-12-18",
-  "a-zh-friday-badminton-for-higher-intermediate-12-18",
-  "a-zh-game-day-cevi-spielt-12-18",
-  "a-zh-geschichte-schweiz-flucht-und-migration-12-20",
-  "a-zh-ko-rper-und-atemtherapie-12-19",
-  "a-zh-lisa-eckhart-12-17",
-  "a-zh-mike-mu-ller-klassentreffen-12-18",
-  "a-zh-mini-day-12-19",
-  "a-zh-musikgeschichten-der-zauberschatz-im-rhe-12-19",
-  "a-zh-musikgeschichten-der-zauberschatz-im-rhe-12-20",
-  "a-zh-networking-event-drinks-links-in-zu-rich-12-16",
-  "a-zh-opensunday-aemtler-12-20",
-  "a-zh-patti-basler-philippe-kuhn-postmodern-ta-12-18",
-  "a-zh-physikalischer-zirkel-liebe-vertrauen-un-12-18",
-  "a-zh-physikalischer-zirkel-liebe-vertrauen-un-12-19",
-  "a-zh-physikalischer-zirkel-liebe-vertrauen-un-12-22",
-  "a-zh-physikalischer-zirkel-liebe-vertrauen-un-12-25",
-  "a-zh-physikalischer-zirkel-liebe-vertrauen-un-12-26",
-  "a-zh-privatunterricht-skifahren-einzel-und-gr-12-20",
+  "a-ge-nye-siamo-7u77i-2027-le-rez-x-le-zoo-x-l-12-31",
+  "a-ge-ru-ckbildungstraining-online-1-1-01-02",
+  "a-ge-ru-ckbildungstraining-online-1-1-12-23",
+  "a-ge-ru-ckbildungstraining-online-1-1-12-26",
+  "a-ge-sunday-badminton-at-queue-d-arve-12-27",
+  "a-ge-sunday-indoor-football-winner-stays-on-12-27",
+  "a-ge-volleyball-mixte-inte-rmediate-de-butant-12-28",
+  "a-ge-wednesday-intermediate-volleyball-plainp-12-23",
+  "a-ge-wednesday-volleyball-plainpalais-6pm-all-12-23",
+  "a-zh-all-you-can-eat-wednesday-12-23",
+  "a-zh-all-you-can-eat-wednesday-12-30",
+  "a-zh-allgemeine-ma-nnersprechstunde-fu-r-bezi-01-02",
+  "a-zh-allgemeine-ma-nnersprechstunde-fu-r-bezi-01-03",
+  "a-zh-allgemeine-ma-nnersprechstunde-fu-r-bezi-12-23",
+  "a-zh-allgemeine-ma-nnersprechstunde-fu-r-bezi-12-26",
+  "a-zh-allgemeine-ma-nnersprechstunde-fu-r-bezi-12-27",
+  "a-zh-am-session-open-level-play-01-02",
+  "a-zh-andersagenten-spezial-rettet-das-silvest-01-02",
+  "a-zh-andersagenten-spezial-rettet-das-silvest-01-03",
+  "a-zh-andersagenten-spezial-rettet-das-silvest-12-23",
+  "a-zh-andersagenten-spezial-rettet-das-silvest-12-26",
+  "a-zh-andersagenten-spezial-rettet-das-silvest-12-27",
+  "a-zh-ausstellung-das-versprechen-12-23",
+  "a-zh-b-arbie-in-not-12-23",
+  "a-zh-b-arbie-in-not-12-26",
+  "a-zh-b-arbie-in-not-12-27",
+  "a-zh-badminton-wednesday-12-23",
+  "a-zh-cityrunning-enge-12-23",
+  "a-zh-cityrunning-nord-12-29",
+  "a-zh-der-verschwundene-weihnachtsmann-01-02",
+  "a-zh-der-verschwundene-weihnachtsmann-01-03",
+  "a-zh-der-verschwundene-weihnachtsmann-12-23",
+  "a-zh-der-verschwundene-weihnachtsmann-12-26",
+  "a-zh-der-verschwundene-weihnachtsmann-12-27",
+  "a-zh-die-adventagenten-lo-sen-den-fall-01-02",
+  "a-zh-die-adventagenten-lo-sen-den-fall-01-03",
+  "a-zh-die-adventagenten-lo-sen-den-fall-12-23",
+  "a-zh-die-adventagenten-lo-sen-den-fall-12-26",
+  "a-zh-die-adventagenten-lo-sen-den-fall-12-27",
+  "a-zh-die-exfreundinnen-fast-im-kino-01-02",
+  "a-zh-die-exfreundinnen-fast-im-kino-12-29",
+  "a-zh-die-grosse-sparfuchsshow-01-08",
+  "a-zh-founders-running-club-zurich-12-26",
+  "a-zh-functional-defense-01-02",
+  "a-zh-harry-p-otter-und-die-zauberpru-fung-12-23",
+  "a-zh-harry-p-otter-und-die-zauberpru-fung-12-26",
+  "a-zh-harry-p-otter-und-die-zauberpru-fung-12-27",
+  "a-zh-kaya-yanar-01-23",
+  "a-zh-kreativ-erlebnis-fu-r-paare-gruppen-geme-12-23",
+  "a-zh-kreativ-erlebnis-fu-r-paare-gruppen-geme-12-26",
+  "a-zh-mithu-sanyal-literatur-01-12",
+  "a-zh-opensunday-aemtler-12-27",
+  "a-zh-plausch-to-ggeli-turnier-dyp-challenge-12-23",
+  "a-zh-plausch-to-ggeli-turnier-dyp-challenge-12-30",
+  "a-zh-pm-session-open-level-play-12-26",
+  "a-zh-post-x-mas-founders-builders-ai-tech-pow-12-26",
+  "a-zh-privatunterricht-skifahren-einzel-und-gr-12-23",
   "a-zh-privatunterricht-skifahren-einzel-und-gr-12-27",
-  "a-zh-rolf-miller-12-18",
-  "a-zh-romantik-special-im-seeblick-ho-henhotel-12-19",
-  "a-zh-romantik-special-im-seeblick-ho-henhotel-12-20",
-  "a-zh-romantik-special-im-seeblick-ho-henhotel-12-26",
-  "a-zh-romantik-special-im-seeblick-ho-henhotel-12-27",
-  "a-zh-simon-chen-12-18",
-  "a-zh-solino-der-treffpunkt-am-wochenende-12-19",
-  "a-zh-winter-zinal-12-18",
+  "a-zh-silvester-zauber-12-31",
+  "a-zh-silvesterkonzert-mit-wayne-marshall-12-31",
+  "a-zh-solino-der-treffpunkt-am-wochenende-12-26",
+  "a-zh-stossseufzer-in-bewegter-nacht-01-03",
   "a-zh-winter-zinal-12-25",
-  "a-zh-wintergartenverkauf-spezielle-chance-12-19",
-  "a-zh-zfg-sunday-smashes-social-badminton-in-z-12-20",
-  "a-zh-zh3-hash-1770-a-christmas-carol-hash-12-17",
-  "a-zh-zh3-hash-1771-sticky-drinks-12-20",
-  "a-zh-zirkus-chnopf-12-19",
+  "a-zh-wladimir-kaminer-literatur-01-17",
+  "a-zh-workshop-metamorphische-methode-12-23",
+  "a-zh-workshop-metamorphische-methode-12-26",
+  "a-zh-world-cup-fever-skills-zone-12-23",
+  "a-zh-world-cup-fever-skills-zone-12-26",
+  "a-zh-world-cup-fever-skills-zone-12-27",
+  "a-zh-zirkus-chnopf-12-26",
   "a-zh-zsc-lions-vs-ehc-biel-bienne-12-23",
-  "a-zh-zsc-lions-vs-sc-bern-12-18"
+  "a-zh-zsc-lions-vs-ev-zug-01-02"
  ],
  "add": [
   {
@@ -322,27 +279,6 @@
    "desc": "One of Switzerland's best-known Christmas markets, with over 150 chalets along the lakefront, a flying Santa and extra stalls up at Château de Chillon and Rochers-de-Naye."
   },
   {
-   "id": "c-zh-uetliberg-weihnachtsmarkt-11-07",
-   "city": "zh",
-   "day": "2026-11-07",
-   "dayEnd": "2026-12-20",
-   "when": "Weekends from Sat 7 Nov · Sat 12:00–20:00, Sun 10:00–18:00",
-   "title": "Uetliberger Weihnachtsmarkt — Christmas market on Zurich's mountain",
-   "url": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
-   "place": "Uto Kulm, Uetliberg, Zürich",
-   "trip": "≈ 25 min by S10",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "zh",
-   "desc": "Weekend-only Christmas market at the top of the Uetliberg, with craft stalls, mulled wine and views over the city; easy to combine with a short walk."
-  },
-  {
    "id": "c-zh-polarzauber-hb-11-19",
    "city": "zh",
    "day": "2026-11-19",
@@ -362,27 +298,6 @@
    ],
    "zone": "zh",
    "desc": "One of Europe's biggest indoor Christmas markets fills the main station hall around a giant decorated tree, with gift stalls, food and bars."
-  },
-  {
-   "id": "c-zh-bellevue-noel-11-19",
-   "city": "zh",
-   "day": "2026-11-19",
-   "dayEnd": "2026-12-23",
-   "when": "Thu 19 Nov – Wed 23 Dec · 11:00–22:00 (Sun to 20:00)",
-   "title": "Bellevue Noël — Christmas village on Sechseläutenplatz",
-   "url": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
-   "place": "Sechseläutenplatz, Zürich",
-   "trip": "Zurich",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "zh",
-   "desc": "The new name for the old Wienachtsdorf: a Christmas village in front of the Opera House with craft chalets, food, a fondue chalet and a bar open late."
   },
   {
    "id": "c-zh-muensterhof-weihnachtsmarkt-11-19",
@@ -406,69 +321,6 @@
    "desc": "A smaller, pretty Christmas market on the square by the Fraumünster church, with gifts, crafts and mulled wine."
   },
   {
-   "id": "c-zh-singing-christmas-tree-11-19",
-   "city": "zh",
-   "day": "2026-11-19",
-   "dayEnd": "2026-12-23",
-   "when": "Thu 19 Nov – Wed 23 Dec · weekdays from 16:00, weekends from 13:00",
-   "title": "Singing Christmas Tree & market, Werdmühleplatz",
-   "url": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
-   "place": "Werdmühleplatz, Zürich",
-   "trip": "Zurich",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "zh",
-   "desc": "Choirs sing from a giant tree-shaped stage several times a day, surrounded by a small market and a fondue chalet."
-  },
-  {
-   "id": "c-zh-weihnachtsmarkt-doerfli-11-19",
-   "city": "zh",
-   "day": "2026-11-19",
-   "dayEnd": "2026-12-23",
-   "when": "Thu 19 Nov – Wed 23 Dec · 11:00–21:00 (Fri–Sat to 22:00)",
-   "title": "Weihnachtsmarkt Dörfli in the Niederdorf",
-   "url": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
-   "place": "Niederdorfstrasse, Zürich",
-   "trip": "Zurich",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "zh",
-   "desc": "Christmas stalls along the cobbled old-town lanes of the Niederdorf, good for small gifts and a stroll."
-  },
-  {
-   "id": "c-zh-weihnachtsallee-11-19",
-   "city": "zh",
-   "day": "2026-11-19",
-   "dayEnd": "2026-12-23",
-   "when": "Thu 19 Nov – Wed 23 Dec · 11:00–22:00 (Sun to 20:00)",
-   "title": "Zürcher Weihnachtsallee at Europaallee",
-   "url": "https://www.swissactivities.com/en-ch/christmas-markets/zurich/",
-   "place": "Europaallee, Zürich",
-   "trip": "Zurich",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "zh",
-   "desc": "A Christmas avenue next to the main station with chalets, a Glühstube and a fondue chalet; opens 19 Nov at 16:00."
-  },
-  {
    "id": "c-ge-bo-noel-11-20",
    "city": "ge",
    "day": "2026-11-20",
@@ -488,69 +340,6 @@
    ],
    "zone": "45",
    "desc": "Lausanne's festive season: Christmas markets, light installations and bars spread across several squares in the city centre."
-  },
-  {
-   "id": "c-zh-basel-weihnachtsmarkt-11-26",
-   "city": "zh",
-   "day": "2026-11-26",
-   "dayEnd": "2026-12-23",
-   "when": "Thu 26 Nov – Wed 23 Dec · daily 11:00–20:30",
-   "title": "Basler Weihnachtsmarkt — Basel Christmas market",
-   "url": "https://www.bs.ch/weihnachtsmarkt",
-   "place": "Barfüsserplatz and Münsterplatz, Basel",
-   "trip": "≈ 55 min by train",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "90",
-   "desc": "One of Switzerland's most beautiful Christmas markets, spread over two old-town squares with crafts, food stalls and a festive atmosphere."
-  },
-  {
-   "id": "c-zh-winterthur-weihnachtsmarkt-11-26",
-   "city": "zh",
-   "day": "2026-11-26",
-   "dayEnd": "2026-12-23",
-   "when": "Thu 26 Nov – Wed 23 Dec · Mon–Thu 11:00–20:00, Fri–Sat to 20:30, Sun to 19:00",
-   "title": "Winterthurer Weihnachtsmarkt",
-   "url": "https://www.swissactivities.com/en-ch/christmas-markets/winterthur/",
-   "place": "Neumarkt, Altstadt, Winterthur",
-   "trip": "≈ 20 min by train",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "45",
-   "desc": "Christmas market in Winterthur's car-free old town, five minutes' walk from the station; crafts, mulled wine and festive lights."
-  },
-  {
-   "id": "c-zh-winterthur-wintermarkt-11-18",
-   "city": "zh",
-   "day": "2026-11-18",
-   "dayEnd": "2026-12-23",
-   "when": "Wed 18 Nov – Wed 23 Dec · Mon–Fri 16:00–22:00, Sat 11:00–22:00, Sun 11:00–20:00",
-   "title": "Winterthurer Wintermarkt",
-   "url": "https://www.swissactivities.com/en-ch/christmas-markets/winterthur/",
-   "place": "Teuchelweiherplatz, Winterthur",
-   "trip": "≈ 20 min by train",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "45",
-   "desc": "A relaxed winter market with food, drinks and fire pits, open late on weekday evenings; cashless payment only."
   },
   {
    "id": "c-zh-conelli-11-21",
@@ -614,48 +403,6 @@
    "desc": "Bern's Christmas markets in front of the cathedral and on Waisenhausplatz: handmade crafts, mulled wine and the UNESCO old town's arcades for rainy moments."
   },
   {
-   "id": "c-zh-luzern-weihnachtsmarkt-12-03",
-   "city": "zh",
-   "day": "2026-12-03",
-   "dayEnd": "2026-12-21",
-   "when": "Thu 3 – Mon 21 Dec · daily",
-   "title": "Lucerne Christmas market",
-   "url": "https://www.luzern.com",
-   "place": "Franziskanerplatz, Luzern",
-   "trip": "≈ 45 min by train",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "45",
-   "desc": "Lucerne's cosy Christmas market in the old town, with crafts, mulled wine and a short walk to the lake and Chapel Bridge."
-  },
-  {
-   "id": "c-zh-rapperswil-weihnachtsmarkt-12-03",
-   "city": "zh",
-   "day": "2026-12-03",
-   "dayEnd": "2026-12-20",
-   "when": "Thu 3 – Sun 20 Dec · Thu–Sun",
-   "title": "Rapperswil Christmas market",
-   "url": "https://www.rapperswil-zuerichsee.ch",
-   "place": "Old town, Rapperswil",
-   "trip": "≈ 35 min by train",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "fete"
-   ],
-   "zone": "45",
-   "desc": "A pretty lakeside Christmas market in Rapperswil's old town below the castle, open Thursday to Sunday."
-  },
-  {
    "id": "c-ge-annecy-noel-11-26",
    "city": "ge",
    "day": "2026-11-26",
@@ -677,26 +424,6 @@
    "desc": "Annecy's big Christmas market with around 200 chalets of Alpine food and crafts along the canals and lake; an easy day trip from Geneva."
   },
   {
-   "id": "c-zh-heiliger-bimbam-12-10",
-   "city": "zh",
-   "day": "2026-12-10",
-   "dayEnd": "2026-12-20",
-   "when": "Thu 10 – Sun 13 & Thu 17 – Sun 20 Dec · Thu–Fri 17:00–22:00, Sat 12:00–21:00, Sun 12:00–18:00",
-   "title": "Heiliger Bimbam! — design & craft Christmas market",
-   "url": "https://www.zuerich.com/de/besuchen/shopping/heiliger-bimbam-weihnachtsmarkt",
-   "place": "Halle 550, Birchstrasse 150, Zürich-Oerlikon",
-   "trip": "Zurich",
-   "price": "See website",
-   "indoor": true,
-   "cat": [
-    "marche",
-    "creatif",
-    "fete"
-   ],
-   "zone": "zh",
-   "desc": "An indoor Christmas market for art, design and handmade goods: local makers sell jewellery, vintage and sustainable gifts, with DJs, street food and workshops. Two long weekends; closed Mon–Wed."
-  },
-  {
    "id": "c-ge-marche-noel-fusterie-12-14",
    "city": "ge",
    "day": "2026-12-14",
@@ -716,47 +443,6 @@
    ],
    "zone": "ge",
    "desc": "The city's traditional pre-Christmas market on Place de la Fusterie, right by the shopping streets: craft stalls, gifts and seasonal food for last-minute presents."
-  },
-  {
-   "id": "c-ge-happy-market-12-18",
-   "city": "ge",
-   "day": "2026-12-18",
-   "dayEnd": "2026-12-20",
-   "when": "Fri 18 – Sun 20 Dec",
-   "title": "Happy Market — 80+ craft stalls at the Îlot 13",
-   "url": "https://www.geneve.ch/actualites/marches-noel-preparer-fetes",
-   "place": "Îlot 13, Les Grottes, Geneva",
-   "trip": "Geneva",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche",
-    "creatif",
-    "fete"
-   ],
-   "zone": "ge",
-   "desc": "A big alternative Christmas craft market in the Grottes neighbourhood behind Cornavin, with more than 80 makers' stands, food and drinks."
-  },
-  {
-   "id": "c-zh-flohmarkt-kanzlei-12-19",
-   "city": "zh",
-   "day": "2026-12-19",
-   "when": "Sat 19 · 08:00–16:00",
-   "title": "Flohmarkt Kanzlei — Zurich's Saturday flea market",
-   "url": "https://www.flohmarktkanzlei.ch",
-   "place": "Kanzleiareal, Kanzleistrasse 56, Zürich",
-   "trip": "Zurich",
-   "price": "Free",
-   "free": true,
-   "dog": true,
-   "indoor": false,
-   "cat": [
-    "marche"
-   ],
-   "zone": "zh",
-   "desc": "Zurich's best-loved weekly flea market in Kreis 4: vintage clothes, vinyl, furniture and curiosities, a good hunt for last-minute Christmas presents."
   },
   {
    "id": "c-zh-silvesterzauber-12-31",
@@ -793,6 +479,284 @@
    ],
    "zone": "ge",
    "desc": "The city's free New Year's Eve party on the lakefront: two stages of local DJs and bands, a quirky funfair, giant karaoke, 18 food trucks and fireworks over the harbour at midnight."
+  },
+  {
+   "id": "c-zh-flohmarkt-kanzlei-12-26",
+   "city": "zh",
+   "day": "2026-12-26",
+   "when": "Sat 26 · 08:00–16:00",
+   "title": "Flohmarkt Kanzlei — Zurich's Saturday flea market",
+   "url": "https://www.zuerich.com/en/visit/shopping/kanzlei-flea-market",
+   "place": "Kanzleiareal, Kanzleistrasse 56, Zürich",
+   "trip": "Zurich",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "marche"
+   ],
+   "zone": "zh",
+   "desc": "Zurich's best-known flea market, running every Saturday on the Kanzlei schoolyard: vintage clothes, vinyl, books, furniture and curios."
+  },
+  {
+   "id": "c-zh-flohmarkt-kanzlei-01-02",
+   "city": "zh",
+   "day": "2027-01-02",
+   "when": "Sat 2 · 08:00–16:00",
+   "title": "Flohmarkt Kanzlei — Zurich's Saturday flea market",
+   "url": "https://www.zuerich.com/en/visit/shopping/kanzlei-flea-market",
+   "place": "Kanzleiareal, Kanzleistrasse 56, Zürich",
+   "trip": "Zurich",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "marche"
+   ],
+   "zone": "zh",
+   "desc": "Zurich's best-known flea market, running every Saturday on the Kanzlei schoolyard: vintage clothes, vinyl, books, furniture and curios."
+  },
+  {
+   "id": "c-zh-dolder-eisdisco-12-27",
+   "city": "zh",
+   "day": "2026-12-27",
+   "when": "Sun 27 · 16:00–22:00",
+   "title": "Eisdisco Fireworks at the Dolder ice rink",
+   "url": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+   "place": "Dolder Kunsteisbahn, Adlisbergstrasse 36, Zürich",
+   "trip": "Zurich",
+   "price": "CHF 8",
+   "indoor": false,
+   "cat": [
+    "fete",
+    "corps"
+   ],
+   "zone": "zh",
+   "desc": "An ice disco on one of Europe's largest open-air rinks above the city, with music, lights and the Christmas tree on the ice. Skate hire on site."
+  },
+  {
+   "id": "c-zh-winterzauber-uetliberg-12-25",
+   "city": "zh",
+   "day": "2026-12-25",
+   "dayEnd": "2027-01-31",
+   "when": "Until Sun 31 Jan · daily",
+   "title": "Winterzauber on the Uetliberg",
+   "url": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+   "place": "Uto Kulm, Uetliberg, Zürich",
+   "trip": "≈ 25 min by S10",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete"
+   ],
+   "zone": "zh",
+   "desc": "Winter lights, street food and Bavarian curling at the top of Zurich's own mountain, with views over the city and lake; easy to combine with a walk."
+  },
+  {
+   "id": "c-zh-lucy-bahnhofstrasse-12-25",
+   "city": "zh",
+   "day": "2026-12-25",
+   "dayEnd": "2027-01-04",
+   "when": "Until Mon 4 Jan · every evening",
+   "title": "Lucy — the Bahnhofstrasse Christmas lights",
+   "url": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+   "place": "Bahnhofstrasse, Zürich",
+   "trip": "Zurich",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete",
+    "culture"
+   ],
+   "zone": "zh",
+   "desc": "Over 11,000 light crystals hang above Zurich's main shopping street until early January: a lovely free evening stroll, dog in tow."
+  },
+  {
+   "id": "c-zh-lilu-luzern-01-14",
+   "city": "zh",
+   "day": "2027-01-14",
+   "dayEnd": "2027-01-24",
+   "when": "Thu 14 – Sun 24 Jan · 18:00–22:00",
+   "title": "Lilu — Lucerne Light Festival",
+   "url": "https://www.luzern.com/en/poi/lilu-light-festival-lucerne",
+   "place": "Old town and lakefront, Lucerne",
+   "trip": "≈ 45 min by train",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete",
+    "culture"
+   ],
+   "zone": "45",
+   "desc": "Eleven evenings of light art across Lucerne's old town and lakefront, with projections on historic buildings. Free to walk; some shows and guided tours are ticketed."
+  },
+  {
+   "id": "c-ge-geneva-lux-01-15",
+   "city": "ge",
+   "day": "2027-01-15",
+   "dayEnd": "2027-01-31",
+   "when": "Fri 15 – Sun 31 Jan · 17:00–23:00",
+   "title": "Geneva Lux — winter light festival",
+   "url": "https://www.geneve.com/en/events/geneva-lux-7038741",
+   "place": "Rade de Genève, lakefront, Geneva",
+   "trip": "Geneva",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete",
+    "culture"
+   ],
+   "zone": "ge",
+   "desc": "The 13th Geneva Lux sets 22 light installations around the harbour and lakefront: a free evening walk through the city's winter light art."
+  },
+  {
+   "id": "c-zh-flohmarkt-kanzlei-12-26",
+   "city": "zh",
+   "day": "2026-12-26",
+   "when": "Sat 26 · 08:00–16:00",
+   "title": "Flohmarkt Kanzlei — Zurich's Saturday flea market",
+   "url": "https://www.zuerich.com/en/visit/shopping/kanzlei-flea-market",
+   "place": "Kanzleiareal, Kanzleistrasse 56, Zürich",
+   "trip": "Zurich",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "marche"
+   ],
+   "zone": "zh",
+   "desc": "Zurich's best-known flea market, running every Saturday on the Kanzlei schoolyard: vintage clothes, vinyl, books, furniture and curios."
+  },
+  {
+   "id": "c-zh-flohmarkt-kanzlei-01-02",
+   "city": "zh",
+   "day": "2027-01-02",
+   "when": "Sat 2 · 08:00–16:00",
+   "title": "Flohmarkt Kanzlei — Zurich's Saturday flea market",
+   "url": "https://www.zuerich.com/en/visit/shopping/kanzlei-flea-market",
+   "place": "Kanzleiareal, Kanzleistrasse 56, Zürich",
+   "trip": "Zurich",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "marche"
+   ],
+   "zone": "zh",
+   "desc": "Zurich's best-known flea market, running every Saturday on the Kanzlei schoolyard: vintage clothes, vinyl, books, furniture and curios."
+  },
+  {
+   "id": "c-zh-dolder-eisdisco-12-27",
+   "city": "zh",
+   "day": "2026-12-27",
+   "when": "Sun 27 · 16:00–22:00",
+   "title": "Eisdisco Fireworks at the Dolder ice rink",
+   "url": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+   "place": "Dolder Kunsteisbahn, Adlisbergstrasse 36, Zürich",
+   "trip": "Zurich",
+   "price": "CHF 8",
+   "indoor": false,
+   "cat": [
+    "fete",
+    "corps"
+   ],
+   "zone": "zh",
+   "desc": "An ice disco on one of Europe's largest open-air rinks above the city, with music, lights and the Christmas tree on the ice. Skate hire on site."
+  },
+  {
+   "id": "c-zh-winterzauber-uetliberg-12-25",
+   "city": "zh",
+   "day": "2026-12-25",
+   "dayEnd": "2027-01-31",
+   "when": "Until Sun 31 Jan · daily",
+   "title": "Winterzauber on the Uetliberg",
+   "url": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+   "place": "Uto Kulm, Uetliberg, Zürich",
+   "trip": "≈ 25 min by S10",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete"
+   ],
+   "zone": "zh",
+   "desc": "Winter lights, street food and Bavarian curling at the top of Zurich's own mountain, with views over the city and lake; easy to combine with a walk."
+  },
+  {
+   "id": "c-zh-lucy-bahnhofstrasse-12-25",
+   "city": "zh",
+   "day": "2026-12-25",
+   "dayEnd": "2027-01-04",
+   "when": "Until Mon 4 Jan · every evening",
+   "title": "Lucy — the Bahnhofstrasse Christmas lights",
+   "url": "https://www.newlyswissed.com/zurich-between-christmas-and-new-year/",
+   "place": "Bahnhofstrasse, Zürich",
+   "trip": "Zurich",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete",
+    "culture"
+   ],
+   "zone": "zh",
+   "desc": "Over 11,000 light crystals hang above Zurich's main shopping street until early January: a lovely free evening stroll, dog in tow."
+  },
+  {
+   "id": "c-zh-lilu-luzern-01-14",
+   "city": "zh",
+   "day": "2027-01-14",
+   "dayEnd": "2027-01-24",
+   "when": "Thu 14 – Sun 24 Jan · 18:00–22:00",
+   "title": "Lilu — Lucerne Light Festival",
+   "url": "https://www.luzern.com/en/poi/lilu-light-festival-lucerne",
+   "place": "Old town and lakefront, Lucerne",
+   "trip": "≈ 45 min by train",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete",
+    "culture"
+   ],
+   "zone": "45",
+   "desc": "Eleven evenings of light art across Lucerne's old town and lakefront, with projections on historic buildings. Free to walk; some shows and guided tours are ticketed."
+  },
+  {
+   "id": "c-ge-geneva-lux-01-15",
+   "city": "ge",
+   "day": "2027-01-15",
+   "dayEnd": "2027-01-31",
+   "when": "Fri 15 – Sun 31 Jan · 17:00–23:00",
+   "title": "Geneva Lux — winter light festival",
+   "url": "https://www.geneve.com/en/events/geneva-lux-7038741",
+   "place": "Rade de Genève, lakefront, Geneva",
+   "trip": "Geneva",
+   "price": "Free",
+   "free": true,
+   "dog": true,
+   "indoor": false,
+   "cat": [
+    "fete",
+    "culture"
+   ],
+   "zone": "ge",
+   "desc": "The 13th Geneva Lux sets 22 light installations around the harbour and lakefront: a free evening walk through the city's winter light art."
   }
  ]
 }
